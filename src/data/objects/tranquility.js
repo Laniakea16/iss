@@ -4,17 +4,17 @@ export const module = {
   name: 'Tranquility (Node 3)',
   en: 'Node 3 — yaşam destek, hijyen ve egzersiz düğümü',
   meta: [['Fırlatma', '8 Şubat 2010 · STS-130'], ['Boy × çap', '≈ 6,7 m × 4,5 m'], ['Kütle', '≈ 19 ton'], ['Bağlı olduğu yer', 'Unity’nin iskele kapağı']],
-  lead: 'İstasyonun “hizmet katı”. İçilen suyu, solunan havayı ve kas–kemik sağlığını ayakta tutan donanımın büyük bölümü bu modülde toplanır.',
+  lead: 'İstasyonun “hizmet katı”. İçilen suyu geri kazanan, havayı temizleyen ve kas–kemik sağlığını koruyan donanımın önemli bir bölümü bu modüldedir.',
   facts: [
-    'Su geri kazanımı, oksijen üretimi ve karbondioksit giderme rafları buradadır.',
-    'ABD tarafının iki tuvaleti (WHC ve yeni nesil UWMS) ile T2 koşu bandı ve ARED direnç cihazı da bu modüldedir.',
+    'Su geri kazanım rafları ve karbondioksit giderme donanımının bir bölümü buradadır. Oksijen üretim rafı Eylül 2022’de Destiny’ye taşındı.',
+    'ABD tarafının tuvaleti WHC, denemeleri süren yeni nesil tuvalet UWMS, T2 koşu bandı ve ARED direnç egzersizi cihazı da bu modüldedir.',
     'Dört yan kapağına Cupola (nadir), Leonardo (ileri), BEAM (kıç) ve Bishop hava kilidi (uç) bağlıdır.',
   ],
-  nurse: 'Bir hemşire için burası hem “tesisat dairesi” hem “spor salonu”: sıvı dengesi, boşaltım, hijyen ve egzersiz gibi temel bakım alanlarının donanımı aynı koridorda.',
+  nurse: 'Bir hemşire için burası hem “tesisat dairesi” hem “spor salonu”: sıvı dengesi, boşaltım, hijyen ve egzersiz gibi temel bakım alanlarının donanımı aynı koridorda toplanır.',
   didYouKnow: 'NASA’nın 2009’daki adlandırma anketinde en çok oyu sunucu Stephen Colbert’in adı aldı. Modüle, Apollo 11’in indiği Sükûnet Denizi’nin adı verildi; Colbert’in adı ise koşu bandında (COLBERT) yaşıyor.',
   sources: [
     { t: 'NASA — Tranquility (Node 3) modülü', u: 'https://www.nasa.gov/international-space-station/tranquility-module/' },
-    { t: 'ESA — Node 3 Tranquility', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Node-3_Tranquility' },
+    { t: 'ESA — Presenting Node-3 and Cupola', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Node-3_Cupola/Presenting_Node-3_and_Cupola' },
   ],
 };
 
@@ -26,19 +26,19 @@ export default {
     en: 'Waste and Hygiene Compartment',
     cat: 'yasam',
     code: 'NOD3F4',
-    lead: 'İstasyonun ABD tarafındaki tuvalet. Yerçekimi olmadığı için atıkları su değil, hava akımı taşır: fan çalışır, atık emilerek toplanır.',
+    lead: 'İstasyonun ABD tarafındaki tuvaleti. Yer çekimi olmadığı için atıkları su değil, hava akımı taşır: fan çalışır, atık emilerek toplanır.',
     facts: [
       'Toplama düzeneği, Zvezda’daki Rus ASU tuvaletinden türetilmiştir ve RSC Energia tarafından üretilmiştir.',
       'İdrar, kişiye özel huni takılan bir hortumla emilir; korozyonu ve çökelmeyi önleyen asidik bir ön işlem sıvısıyla karıştırılıp idrar işleme ünitesine gönderilir.',
       'Katı atık, hava akımıyla sızdırmaz bir kaba (Rusça kısaltmasıyla KTO) çekilir; dolan kaplar kargo aracıyla atmosferde yakılır.',
-      'Kabin bir perde/kapıyla kapanır; kullanıcı tutamaklar ve ayak bantlarıyla kendini sabitler.',
+      'Kabin bir perdeyle ya da kapıyla kapanır; kullanıcı tutamaklar ve ayak bantlarıyla kendini sabitler.',
     ],
-    how: 'Huni ve oturak takıldığında fan devreye girer. Hava akımı, yerçekiminin Dünya’da yaptığı işi yapar: sıvıyı ve katıyı vücuttan uzaklaştırıp ayrı hatlara yönlendirir.',
+    how: 'Huni ve oturak takıldığında fan devreye girer. Hava akımı, yer çekiminin Dünya’da yaptığı işi yapar: sıvıyı ve katıyı vücuttan uzaklaştırıp ayrı hatlara yönlendirir.',
     nurse: 'Boşaltım izlemi uzayda da temel hemşirelik gözlemidir. Uçuşun ilk günlerinde idrar retansiyonu bildirilmiştir; sıvı alımı, kabızlık, idrar yolu enfeksiyonu belirtileri ve böbrek taşı riski (kemik yıkımıyla artan idrar kalsiyumu) bu kabinin başında değerlendirilir.',
     didYouKnow: 'Buradan toplanan idrar, zemindeki raflarda damıtılıp arıtılarak yeniden içme suyuna dönüşür.',
     sources: [
       { t: 'NASA (ICES-2021-035) — ISS Waste and Hygiene Compartment: idrar toplama ve ön işlem', u: 'https://ntrs.nasa.gov/api/citations/20210015724/downloads/ICES%20WHC%202021_final.pdf' },
-      { t: 'ESA — Waste and Hygiene Compartment', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Waste_and_Hygiene_Compartment' },
+      { t: 'ESA — Waste and Hygiene Compartment', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Node-3_Cupola/Waste_and_Hygiene_Compartment' },
     ],
   },
   uwms: {
@@ -54,12 +54,13 @@ export default {
       'Kadın astronotların geri bildirimiyle huni ve oturak yeniden tasarlandı: idrar ve dışkı aynı anda toplanabiliyor.',
       'Kapağı kaldırmak hava akımını kendiliğinden başlatır; bu, kokunun kabine yayılmasını da azaltır.',
     ],
-    nurse: 'Cinsiyete duyarlı tasarım burada somut bir örnek: önceki sistemler erkek anatomisine göre biçimlenmişti. Bakım donanımının kullanıcıya uyması, uyumu ve hijyeni doğrudan etkiler.',
-    didYouKnow: 'Aynı tuvaletin bir benzeri, Ay’ın çevresinde dolaşacak Orion kapsülü için de üretildi.',
+    nurse: 'Bu tuvalet, cinsiyete duyarlı tasarımın somut bir örneğidir: önceki sistemler erkek anatomisine göre biçimlenmişti. Bakım donanımının kullanıcıya uyması, uyumu ve hijyeni doğrudan etkiler.',
+    didYouKnow: 'Aynı tuvaletin bir benzeri, Nisan 2026’da Ay’ın çevresini dolaşıp dönen Artemis II görevinde Orion kapsülünde kullanıldı.',
     sources: [
       { t: 'Phys.org / AP (2020) — NASA tests new $23M titanium space toilet', u: 'https://phys.org/news/2020-10-potty-nasa-23m-titanium-space.html' },
       { t: 'McKinley ve ark. (ICES-2024-071) — Exploration Toilet hardware status', u: 'https://ntrs.nasa.gov/api/citations/20240004480/downloads/ICES-2024-071%20Exploration%20Toilet%20%20Status%20%20final.pdf' },
       { t: 'Space.com (2020) — Antares launches new astronaut toilet', u: 'https://www.space.com/nasa-space-toilet-launches-on-antares-cygnus-ng-14' },
+      { t: 'NASA (2026) — Artemis II Flight Update: Crew and Ground Teams Successfully Troubleshoot Orion’s Toilet', u: 'https://www.nasa.gov/blogs/missions/2026/04/02/artemis-ii-flight-update-crew-and-ground-teams-successfully-troubleshoot-orions-toilet/' },
     ],
   },
   t2: {
@@ -96,7 +97,7 @@ export default {
       'Önlem alınmazsa yük taşıyan kemiklerde ayda yaklaşık %1–1,5 kemik kaybı olur.',
     ],
     how: 'Çubuğu ittiğinizde pistonlar vakuma karşı çalışır; kuvvet hareket boyunca neredeyse sabit kalır. Volanlar ise hareketin başında ve sonunda serbest ağırlığın ataletini taklit eder.',
-    nurse: 'Osteoporoz ve sarkopeniyi önlemede dirençli egzersizin gücünü gösteren en iyi doğal deney budur. Program kişiye özeldir; hemşire/CMO ağrıyı, sırt ve bel yakınmalarını ve yaralanmaları izler, yük kayıtları yerdeki egzersiz uzmanlarına gider.',
+    nurse: 'Osteoporoz ve sarkopeniyi önlemede direnç egzersizinin gücünü gösteren çarpıcı bir doğal deneydir. Program kişiye özeldir; Mürettebat Sağlık Görevlisi (CMO) ve yerdeki uçuş hekimleri ağrıyı, sırt ve bel yakınmalarını ve yaralanmaları izler, yük kayıtları yerdeki egzersiz uzmanlarına gider.',
     didYouKnow: 'Günde 2,5 saate kadar egzersiz (hazırlık ve temizlik dâhil), haftada 6 gün: astronotun iş takvimindeki en uzun “sağlık randevusu” budur.',
     sources: [
       { t: 'Smith ve ark. (2012) J Bone Miner Res — Dirençli egzersiz ve beslenmenin kemiğe yararı (PMID 22549960)', u: 'https://doi.org/10.1002/jbmr.1647' },
@@ -121,7 +122,7 @@ export default {
     nurse: 'Su güvenliği bir halk sağlığı konusudur: mürettebat düzenli olarak su örneği alır, toplam organik karbon ve mikrop sayımı yapar. Hidrasyon, böbrek taşı önlemenin de ilk basamağıdır.',
     didYouKnow: 'Astronotların deyişiyle: “Bugünün kahvesi, yarının kahvesidir.”',
     sources: [
-      { t: 'NASA (2023) — Water recovery milestone on ISS: %98', u: 'https://phys.org/news/2023-06-nasa-recovery-milestone-international-space.html' },
+      { t: 'NASA (2023) — NASA achieves water recovery milestone on International Space Station', u: 'https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station' },
       { t: 'Boyce ve ark. — Brine Processor Assembly 2023–24 işletme raporu (ICES)', u: 'https://doi.org/10.32865/2346/98776' },
       { t: 'Williamson ve Wilson (2026) — UPA purge pump performance recovery (ICES)', u: 'https://doi.org/10.32865/2346/109058' },
     ],
@@ -134,13 +135,14 @@ export default {
     lead: 'Suyu elektrikle hidrojen ve oksijene ayırır (elektroliz). Oksijen kabine verilir; mürettebat geri kazanılmış suyu bu kez “soluyarak” kullanır.',
     facts: [
       'En yüksek üretim hızı günde yaklaşık 9 kg oksijen; bir insan günde kabaca 0,8 kg tüketir.',
-      'Nisan 2025’e kadar toplam 14,6 ton oksijen üretti.',
+      'Nisan 2025’e kadar toplam 14,6 ton oksijen üretti. Raf Eylül 2022’de Tranquility’den Destiny’ye taşındı; modeldeki yeri eski konumudur.',
       'Açığa çıkan hidrojen, Sabatier reaktöründe mürettebatın verdiği karbondioksitle birleştirilip yeniden suya dönüştürülebilir; fazlası uzaya atılır.',
       'Rus tarafında aynı işi Zvezda’daki Elektron yapar; yedekte oksijen mumları (katı yakıtlı üreteçler) bulunur.',
     ],
     nurse: 'Kabin havası, hastane odasındaki duvar oksijeni gibi “hazır” değildir; üretilir. Oksijen ve karbondioksit kısmi basınçları sürekli izlenir; baş ağrısı, uyku bozukluğu gibi yakınmalar çevre verileriyle birlikte yorumlanır.',
     sources: [
-      { t: 'NASA (ICES) — ISS Oxygen Generation Assembly işletme durumu', u: 'https://ntrs.nasa.gov/search?q=Oxygen%20Generation%20Assembly%20ISS%20status' },
+      { t: 'Takada ve ark. (2025) — Status of the Advanced Oxygen Generation Assembly (ICES-2025-345)', u: 'https://ntrs.nasa.gov/api/citations/20250005808/downloads/ICES_2025_345%20AOGA%20Status%205%2022%2025.pdf' },
+      { t: 'NASA (2022) — ISS Daily Summary Report – 9/06/2022', u: 'https://www.nasa.gov/blogs/stationreport/2022/09/06/iss-daily-summary-report-9-06-2022' },
       { t: 'NASA — Environmental Control and Life Support System (ECLSS)', u: 'https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/' },
     ],
   },
@@ -156,7 +158,7 @@ export default {
       'Law ve ark. (2014): CO₂ her 1 mmHg arttığında baş ağrısı bildirme olasılığı yaklaşık iki katına çıkıyor.',
       'Ağırlıksız ortamda sıcak hava yükselmez; havalandırma yetersizse uyuyan kişinin yüzü çevresinde CO₂ “cebi” oluşabilir.',
     ],
-    nurse: 'Açıklanamayan baş ağrısı, yorgunluk ya da dikkat azalmasında ilk sorulardan biri: “Bugün CO₂ kaçtı?” Çevre verisi, yaşamsal bulgu kadar önemlidir. Uyku kabinlerinin havalandırması bu yüzden kritik sayılır.',
+    nurse: 'Açıklanamayan baş ağrısı, yorgunluk ya da dikkat azalmasında ilk bakılacak değerlerden biri o günkü CO₂ düzeyidir. Çevre verisi, yaşamsal bulgu kadar önemlidir. Uyku kabinlerinin havalandırması bu yüzden kritik sayılır.',
     didYouKnow: 'Uzay hekimliği, CO₂ sınırını yıllar içinde mürettebatın baş ağrısı kayıtlarına bakarak aşağı çekti: kanıta dayalı çevre sağlığının küçük bir örneği.',
     sources: [
       { t: 'Law ve ark. (2014) J Occup Environ Med — ISS’te CO₂ ile baş ağrısı ilişkisi (PMID 24806559)', u: 'https://doi.org/10.1097/JOM.0000000000000158' },
@@ -174,9 +176,10 @@ export default {
       'Ağırlıksız ortamda alev küre biçimindedir ve duman yükselmez; bu yüzden dedektörler havalandırma kanallarına yerleştirilmiştir.',
       'Kapakların çevresindeki yeşilimsi şeritler karanlıkta parlar: elektrik kesilirse çıkış yolunu gösterir. Işıkları kapatıp bakın.',
     ],
-    nurse: 'Duman soluma, kimyasal maruziyet ve dekompresyon, uzay hemşiresinin acil bakım senaryolarıdır. Tatbikatlar düzenli yapılır; herkes maskesinin ve en yakın “cankurtaran” aracın yerini ezbere bilir.',
+    nurse: 'Duman soluma, kimyasal maruziyet ve dekompresyon, hemşirelik bilgisinin uzaydaki acil bakım senaryolarıdır. İstasyonda bu bakımı, uçuş hekimlerinin yönlendirmesiyle Mürettebat Sağlık Görevlileri (CMO) verir. Tatbikatlar düzenli yapılır; herkes maskesinin ve en yakın “cankurtaran” aracın yerini ezbere bilir.',
     sources: [
-      { t: 'NASA — ISS Emergency Procedures / Fire safety', u: 'https://www.nasa.gov/missions/station/iss-research/fire-safety-research/' },
+      { t: 'Clements, NASA NTRS (2011) — ISS Fine Water Mist Portable Fire Extinguisher', u: 'https://ntrs.nasa.gov/citations/20110012300' },
+      { t: 'NASA NTRS (2012) — ISS Fine Water Mist Portable Fire Extinguisher', u: 'https://ntrs.nasa.gov/citations/20120018019' },
     ],
   },
 };
