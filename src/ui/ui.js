@@ -230,6 +230,9 @@ export function createUI(root, app, data) {
     nurseOn = on; st.nurse = on;
     el.wrap.classList.toggle('nurse-on', on);
     el.nurseBox.hidden = !on;
+    // görev listesine yer açmak için harita katlanır; moddan çıkınca eski hâline döner
+    if (on) { st.mapWasOpen = st.mapOpen; st.mapOpen = false; } else if (st.mapWasOpen !== undefined) { st.mapOpen = st.mapWasOpen; st.mapWasOpen = undefined; }
+    el.mapBox.classList.toggle('closed', !st.mapOpen);
     app.setNurse(on);
     markModes();
     if (!on && st.card && st.card.type === 'task') closeCard(true);
