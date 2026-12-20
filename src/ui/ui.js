@@ -10,7 +10,12 @@ const SEG_LABEL = { usos: 'ABD segmenti (NASA)', esa: 'Avrupa (ESA)', jaxa: 'Jap
 
 export function createUI(root, app, data) {
   const cats = data.cats;
-  const st = { card: null, modal: null, tour: -1, mapOpen: true, hot: [], hotEls: [], nurseOpen: true };
+  // Ortam: Android uygulaması mı, telefon boyutunda (sıkışık) ekran mı, parmakla mı kullanılıyor?
+  const inApp = document.documentElement.classList.contains('in-app');
+  const mq = (q) => (window.matchMedia ? window.matchMedia(q) : { matches: false });
+  const mqCompact = mq('(max-height: 540px), (max-width: 700px)'), mqCoarse = mq('(pointer: coarse)');
+  const st = { card: null, modal: null, tour: -1, mapOpen: !mqCompact.matches, hot: [], hotEls: [], nurseOpen: true, compact: mqCompact.matches, coarse: mqCoarse.matches, muteCard: false, tourCard: null, hinted: {} };
+  let nurseOn = false;
   const objName = (id) => (data.objects[id] && data.objects[id].name) || id;
   const modName = (id) => (data.modules[id] && data.modules[id].name) || (MOD[id] && MOD[id].label) || id;
 
@@ -28,12 +33,12 @@ export function createUI(root, app, data) {
         <button data-mode="nurse" class="nurse">${ICON.cross}<span>Uzay Hemşiresi</span></button>
       </nav>
       <div class="tools">
-        <button class="tbtn text" data-act="tour" title="Rehberli tur (T)">${ICON.play}<span>Rehberli Tur</span></button>
-        <button class="tbtn text" data-act="astro" title="Astronomi ve tıp arasındaki köprüler">${ICON.star}<span>Astronomi ↔ Tıp</span></button>
-        <button class="tbtn text" data-act="facts" title="İstasyonun künyesi">${ICON.info}<span>Künye</span></button>
-        <button class="tbtn" data-act="markers" title="İşaretçileri göster / gizle (H)">${ICON.pin}</button>
-        <button class="tbtn" data-act="help" title="Yardım ve kısayollar (?)">${ICON.help}</button>
-        <button class="tbtn" data-act="fs" title="Tam ekran (F)">${ICON.full}</button>
+        <button class="tbtn text" data-act="tour" data-s="Tur" title=""Rehberli tur (T)">${ICON.play}<span>Rehberli Tur</span></button>
+        <button class="tbtn text" data-act="astro" data-s="Astro·Tıp" title=""Astronomi ve tıp arasındaki köprüler">${ICON.star}<span>Astronomi ↔ Tıp</span></button>
+        <button class="tbtn text" data-act="facts" data-s="Künye" title=""İstasyonun künyesi">${ICON.info}<span>Künye</span></button>
+        <button class="tbtn" data-act="markers" data-s="İşaretler" title=""İşaretçileri göster / gizle (H)">${ICON.pin}</button>
+        <button class="tbtn" data-act="help" data-s="Yardım" title=""Yardım ve kısayollar (?)">${ICON.help}</button>
+        <button class="tbtn" data-act="fs" data-s="Tam ekran" title=""Tam ekran (F)">${ICON.full}</button>
       </div>
     </header>
 
@@ -46,7 +51,7 @@ export function createUI(root, app, data) {
         </div>
       </section>
       <section class="panel nursebox" hidden>
-        <div class="panel-head static"><span class="eyebrow teal">Uzay hemşiresi ne yapar?</span></div>
+        <button class="panel-head" data-act="nurse-toggle"><span class="eyebrow teal">Uzay hemşiresi ne yapar?</span>${ICON.chev}</button>
         <div class="panel-body nurse-body"></div>
       </section>
     </aside>
@@ -75,6 +80,7 @@ export function createUI(root, app, data) {
       </div>
     </div>
 
+    <div class="stick" hidden aria-hidden="true"><i></i></div>
     <div class="hint"></div>
     <div class="tourbar" hidden></div>
     <div class="hotspots"></div>
@@ -88,7 +94,26 @@ export function createUI(root, app, data) {
     wrap: $('.ui-wrap'), card: $('.card'), map: $('.map'), mapRead: $('.map-read'), hot: $('.hotspots'), tip: $('.tooltip'), modal: $('.modal'), modalC: $('.modal-content'),
     fade: $('.fade'), plCode: $('.pl-code'), plB: $('.pl-text b'), plS: $('.pl-text span'), lights: $('.lights'), orbit: $('.orbit'), orbitRead: $('.orbit-read'),
     hint: $('.hint'), tour: $('.tourbar'), nurseBox: $('.nursebox'), nurseBody: $('.nurse-body'), mapBox: $('.mapbox'),
+    modes: $('.modes'), tools: $('.tools'), stick: $('.stick'),
   };
+  el.wrap.classList.toggle('compact', st.compact); el.wrap.classList.toggle('coarse', st.coarse);
+  el.mapBox.classList.toggle('closed', !st.mapOpen); el.wrap.classList.toggle('map-open', st.mapOpen);
+
+  // ───────────────────────── Sıkışık ekran yardımcıları ─────────────────────────
+  function setMapOpen(on) { st.mapOpen = on; el.mapBox.classList.toggle('closed', !on); el.wrap.classList.toggle('map-open', on); }
+  function setNurseOpen(on) { st.nurseOpen = on; el.nurseBox.classList.toggle('closed', !on); el.wrap.classList.toggle('nurse-list', nurseOn && on); updateShift(); }
+  /** Telefon boyutunda kart, görev listesi ve tur şeridi ekranın büyük bölümünü örter: sahnenin ortasını açıkta kalan alana kaydır. */
+  function updateShift() {
+    if (!st.compact) { app.setViewShift(0, 0); return; }
+    const W = app.size.w, H = app.size.h;
+    const free = { l: 0, r: W, t: 0, b: H };
+    if (!el.card.hidden) { if (el.card.offsetWidth >= W * 0.7) free.b = Math.min(free.b, el.card.offsetTop); else free.r = Math.min(free.r, el.card.offsetLeft); }
+    if (st.tour >= 0 && !el.tour.hidden) free.b = Math.min(free.b, el.tour.offsetTop);
+    else if (nurseOn && st.nurseOpen && !el.nurseBox.hidden) { const n = el.nurseBox.getBoundingClientRect(); if (n.width < W * 0.7) free.l = Math.max(free.l, n.right); }
+    if (free.b < H) free.t = Math.max(el.modes.getBoundingClientRect().bottom, el.tools.getBoundingClientRect().bottom) + 4;
+    if (free.r - free.l < 90 || free.b - free.t < 70) { app.setViewShift(0, 0); return; }
+    app.setViewShift(W / 2 - (free.l + free.r) / 2, H / 2 - (free.t + free.b) / 2);
+  }
 
   // ───────────────────────── Harita ─────────────────────────
   const NS = 'http://www.w3.org/2000/svg';
@@ -132,6 +157,7 @@ export function createUI(root, app, data) {
   function goModule(id) {
     if (app.state.busy) return;
     if (st.tour >= 0) tourStop();
+    if (st.compact && st.mapOpen) setMapOpen(false);
     if (app.state.mode === 'exterior') { app.selectExterior('module', id); return; }
     app.goToModule(id).then(() => {}); showModuleCard(id);
   }
@@ -143,8 +169,19 @@ export function createUI(root, app, data) {
   function openCard(html, cls = '') {
     el.card.className = `card ${cls}`; el.card.innerHTML = `<button class="x" data-act="card-close" aria-label="Kapat">${ICON.close}</button>${html}`;
     el.card.hidden = false; el.card.scrollTop = 0; el.wrap.classList.add('has-card');
+    if (st.compact && nurseOn && st.nurseOpen) setNurseOpen(false); else updateShift();
   }
-  function closeCard(silent) { el.card.hidden = true; st.card = null; el.wrap.classList.remove('has-card'); if (!silent) app.clearSelection(); }
+  function closeCard(silent) {
+    el.card.hidden = true; st.card = null; el.wrap.classList.remove('has-card');
+    if (st.compact && nurseOn && !st.nurseOpen && st.tour < 0) setNurseOpen(true); else updateShift();
+    if (!silent) app.clearSelection();
+  }
+  /** Kartı kullanıcı kapattığında: görev sahnesi de kapanır (sıkışık ekranda tur sürerken açılan görev kartı hariç). */
+  function dismissCard() {
+    const keepTask = st.tour >= 0 && st.tourCard && st.tourCard.type === 'task';
+    closeCard(keepTask);
+    if (app.state.task && !keepTask) app.showTask(null);
+  }
 
   function showObjectCard(id) {
     const d = data.objects[id];
@@ -225,17 +262,18 @@ export function createUI(root, app, data) {
       <button class="nurse-about" data-act="nurse-about">${ICON.info}<span>Uzay hemşireliği: tarihçe ve bugün</span></button>
       ${groups.map((g) => `<div class="nurse-group"><div class="ng-h">${esc(g.name)}</div>${g.items.map((t) => `<button class="nurse-task" data-task="${esc(t.id)}"><b>${esc(t.title)}</b><small>${esc(t.short || '')}</small></button>`).join('')}</div>`).join('')}`;
   }
-  let nurseOn = false;
   function setNurse(on) {
     nurseOn = on; st.nurse = on;
     el.wrap.classList.toggle('nurse-on', on);
     el.nurseBox.hidden = !on;
     // görev listesine yer açmak için harita katlanır; moddan çıkınca eski hâline döner
-    if (on) { st.mapWasOpen = st.mapOpen; st.mapOpen = false; } else if (st.mapWasOpen !== undefined) { st.mapOpen = st.mapWasOpen; st.mapWasOpen = undefined; }
-    el.mapBox.classList.toggle('closed', !st.mapOpen);
+    if (on) { st.mapWasOpen = st.mapOpen; st.mapOpen = false; } else if (st.mapWasOpen !== undefined) { st.mapOpen = st.mapWasOpen && !st.compact; st.mapWasOpen = undefined; }
+    setMapOpen(st.mapOpen);
+    st.nurseOpen = !(st.compact && st.card); el.nurseBox.classList.toggle('closed', !st.nurseOpen); el.wrap.classList.toggle('nurse-list', on && st.nurseOpen);
     app.setNurse(on);
     markModes();
     if (!on && st.card && st.card.type === 'task') closeCard(true);
+    updateShift();
   }
   function showAbout() {
     const n = data.nurse || {}; const a = n.about || {};
@@ -279,6 +317,14 @@ export function createUI(root, app, data) {
       <p class="fine">${esc((data.about || {}).credits || '')}</p>`, 'wide');
   }
   function showHelp() {
+    if (st.coarse) return openModal(`<div class="eyebrow">Yardım</div><h2>Nasıl kullanılır?</h2>
+      <div class="help">
+        <div><h3>Dış görünüm</h3><ul class="facts"><li>Tek parmakla sürükleyerek istasyonun çevresinde dönün; iki parmağınızı açıp kapatarak yaklaşıp uzaklaşın.</li><li>Bir modüle ya da etikete dokunun; kartındaki <b>İçeri gir</b> düğmesiyle içine girin.</li><li>Alttaki düğmelerle gündüz, gün doğumu ve gece arasında geçin.</li></ul></div>
+        <div><h3>İç tur</h3><ul class="facts"><li>Tek parmakla sürükleyerek çevrenize bakın.</li><li>Sol alttaki <b>çubuğu</b> iterek o yöne süzülün; iki parmağınızı açıp kapatarak da ileri-geri gidebilirsiniz.</li><li>Nesnelere ya da renkli işaretçilere dokunun: bilgi kartı açılır.</li><li>Kapak işaretçilerine (ok) ya da haritaya dokunarak modül değiştirin.</li><li>Alttaki düğmelerle aydınlatmayı değiştirin, el fenerini açın.</li></ul></div>
+        <div><h3>Üst çubuk</h3><ul class="facts"><li><b>Tur:</b> rehberli tur; ok düğmeleriyle durak değiştirin.</li><li><b>Astro·Tıp:</b> astronomi ile tıp arasındaki köprüler.</li><li><b>Künye:</b> istasyonun sayılarla özeti.</li><li><b>İşaretler:</b> işaretçileri gösterir ya da gizler.</li>${inApp ? '<li>Telefonun <b>geri</b> tuşu açık kartı, pencereyi ya da turu kapatır; dış görünümde iki kez basınca uygulamadan çıkılır.</li>' : ''}</ul></div>
+      </div>
+      <p class="fine">${esc((data.about || {}).disclaimer || '')}</p>
+      <div class="cta"><button data-act="sources">${ICON.info}<span>Kaynakça</span></button></div>`, 'wide');
     openModal(`<div class="eyebrow">Yardım</div><h2>Nasıl kullanılır?</h2>
       <div class="help">
         <div><h3>Dış görünüm</h3><ul class="facts"><li>Sürükleyerek istasyonun çevresinde dönün, tekerlekle yaklaşın.</li><li>Bir modüle ya da etikete tıklayın; kartındaki <b>İçeri gir</b> düğmesiyle içine girin.</li><li>Alttaki <b>Yörünge</b> düğmeleriyle gündüz, gün doğumu ve gece arasında geçin.</li></ul></div>
@@ -296,13 +342,18 @@ export function createUI(root, app, data) {
     if (!steps.length || tourBusy) return;
     i = Math.max(0, Math.min(steps.length - 1, i));
     st.tour = i; const s = steps[i]; const g = s.go || {};
+    // Telefon boyutunda kart tur şeridiyle birlikte sahneyi kapatır: otomatik açılmaz, şeritteki düğmeyle açılır
+    const cardOf = g.task ? { type: 'task', id: g.task } : g.object ? { type: 'object', id: g.object } : g.part ? { type: g.partType || 'part', id: g.part } : (g.module && g.card) ? { type: 'module', id: g.module } : null;
+    st.tourCard = st.compact ? cardOf : null;
+    if (st.compact && st.card) closeCard(true);
     el.wrap.classList.add('tour-on');
     el.tour.hidden = false;
     el.tour.innerHTML = `<button class="tb-nav" data-act="tour-prev" ${i === 0 ? 'disabled' : ''} aria-label="Önceki durak">${ICON.left}</button>
-      <div class="tb-main"><div class="tb-top"><span class="tb-count">${String(i + 1).padStart(2, '0')} / ${String(steps.length).padStart(2, '0')}</span><span class="tb-kicker">${esc(s.kicker || 'Rehberli tur')}</span></div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><div class="tb-prog"><i style="width:${((i + 1) / steps.length) * 100}%"></i></div></div>
+      <div class="tb-main"><div class="tb-top"><span class="tb-count">${String(i + 1).padStart(2, '0')} / ${String(steps.length).padStart(2, '0')}</span><span class="tb-kicker">${esc(s.kicker || 'Rehberli tur')}</span>${st.tourCard ? `<button class="tb-card" data-act="tour-card">${ICON.info}<span>Bilgi kartı</span></button>` : ''}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><div class="tb-prog"><i style="width:${((i + 1) / steps.length) * 100}%"></i></div></div>
       <button class="tb-nav" data-act="tour-next" ${i === steps.length - 1 ? 'disabled' : ''} aria-label="Sonraki durak">${ICON.right}</button>
       <button class="tb-x" data-act="tour-stop" title="Turu bitir (Esc)">${ICON.close}</button>`;
-    tourBusy = true;
+    tourBusy = true; st.muteCard = st.compact;
+    updateShift();
     try {
       closeModal();
       if (!g.task && app.state.task) app.showTask(null);   // önceki görevin figürlerini ve ışığını bırak
@@ -316,17 +367,25 @@ export function createUI(root, app, data) {
         if (g.ext) app.rigExt.flyTo({ ...g.ext, target: g.ext.target ? new app.kit.THREE.Vector3(...g.ext.target) : undefined }, 1.6);
         if (g.part) { app.selectExterior(g.partType || 'part', g.part, { fly: false }); }
         else app.clearSelection();
-      } else if (g.task) { await app.showTask(g.task); showTaskCard(g.task); }
+      } else if (g.task) { await app.showTask(g.task); if (!st.compact) showTaskCard(g.task); }
       else if (g.object) { await app.select(g.object); }
       else if (g.module) {
         if (st.card) closeCard(true);
         const v = g.view ? { pos: new app.kit.THREE.Vector3(...g.view.pos), look: new app.kit.THREE.Vector3(...g.view.look) } : undefined;
         if (app.state.mode !== 'interior') await app.setMode('interior', { module: g.module, view: v }); else await app.goToModule(g.module, { view: v });
-        if (g.card) showModuleCard(g.module);
+        if (g.card && !st.compact) showModuleCard(g.module);
       }
-    } finally { tourBusy = false; }
+    } finally { tourBusy = false; st.muteCard = false; updateShift(); }
   }
-  function tourStop() { st.tour = -1; el.tour.hidden = true; el.wrap.classList.remove('tour-on'); if (app.state.orbitRate !== 1) app.setOrbitRate(1); syncDock(); }
+  function tourStop() {
+    st.tour = -1; st.tourCard = null; el.tour.hidden = true; el.wrap.classList.remove('tour-on'); if (app.state.orbitRate !== 1) app.setOrbitRate(1); syncDock();
+    if (st.compact && nurseOn && !st.card && !st.nurseOpen) setNurseOpen(true); else updateShift();
+  }
+  function openTourCard() {
+    const c = st.tourCard; if (!c) return;
+    if (c.type === 'task') showTaskCard(c.id); else if (c.type === 'object') showObjectCard(c.id);
+    else if (c.type === 'module') showModuleCard(c.id, app.state.mode === 'exterior'); else showPartCard(c.id);
+  }
 
   // ───────────────────────── İşaretçiler ─────────────────────────
   function rebuildHotspots() {
@@ -363,7 +422,8 @@ export function createUI(root, app, data) {
         if (placed.some((q) => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0)) vis = false; else placed.push(r);
       }
       if (vis && inside && it.hs.kind === 'object') { // aynı yere düşen noktaları yan yana aç (tıklanabilir kalsınlar)
-        for (let k = 0; k < 6 && placed.some((q) => Math.abs(q.x - it.x) < 24 && Math.abs(q.y - it.y) < 24); k++) it.y += 26;
+        const gap = st.coarse ? 36 : 24;
+        for (let k = 0; k < 6 && placed.some((q) => Math.abs(q.x - it.x) < gap && Math.abs(q.y - it.y) < gap); k++) it.y += gap + 2;
         placed.push({ x: it.x, y: it.y });
       }
       if (vis) {
@@ -390,6 +450,7 @@ export function createUI(root, app, data) {
     $('[data-act="lapse"]').classList.toggle('on', app.state.orbitRate > 1);
     $('[data-act="markers"]').classList.toggle('on', app.state.markers);
     el.hot.hidden = !app.state.markers;
+    el.stick.hidden = !(st.coarse && inside);
     el.wrap.classList.toggle('dark', inside && app.state.light === 'kapali');
   }
   function placard() {
@@ -398,10 +459,13 @@ export function createUI(root, app, data) {
       el.plCode.textContent = m.code; el.plB.textContent = d.name || m.label; el.plS.textContent = d.role || SEG_LABEL[m.group] || '';
     } else { el.plCode.textContent = 'LEO'; el.plB.textContent = 'Alçak Dünya yörüngesi'; el.plS.textContent = '≈ 400 km · ≈ 27.600 km/sa'; }
   }
+  const hintText = () => (st.coarse
+    ? (app.state.mode === 'interior' ? 'Sürükle: bak · Sol alttaki çubuk: ilerle · Nesneye dokun: bilgi' : 'Sürükle: döndür · İki parmak: yaklaş · Modüle dokun: bilgi')
+    : (app.state.mode === 'interior' ? 'Sürükle: bak · Tekerlek / W-S: ilerle · Nesneye tıkla: bilgi' : 'Sürükle: döndür · Tekerlek: yaklaş · Modüle tıkla: bilgi'));
   function hint() {
-    el.hint.textContent = app.state.mode === 'interior'
-      ? 'Sürükle: bak · Tekerlek / W-S: ilerle · Nesneye tıkla: bilgi'
-      : 'Sürükle: döndür · Tekerlek: yaklaş · Modüle tıkla: bilgi';
+    el.hint.textContent = hintText();
+    // Telefon boyutunda kalıcı ipucuna yer yok: her kipte bir kez, kısa süreli gösterilir
+    if (st.compact && st.coarse && app.ready && !st.hinted[app.state.mode]) { st.hinted[app.state.mode] = true; toast(hintText()); }
   }
   let orbitT = 0;
   function orbitRead(dt) {
@@ -432,7 +496,7 @@ export function createUI(root, app, data) {
     } catch (e) { toast('Tam ekran bu ortamda kullanılamıyor. Tarayıcının kendi tam ekran kısayolunu (F11) deneyin.'); }
   }
   let toastT = 0;
-  function toast(msg) { el.hint.textContent = msg; el.hint.classList.add('toast'); clearTimeout(toastT); toastT = setTimeout(() => { el.hint.classList.remove('toast'); hint(); }, 4200); }
+  function toast(msg) { el.hint.textContent = msg; el.hint.classList.add('toast'); clearTimeout(toastT); toastT = setTimeout(() => { el.hint.classList.remove('toast'); el.hint.textContent = hintText(); }, 4200); }
 
   root.addEventListener('click', (e) => {
     const t = e.target.closest('button, [data-id]'); if (!t || !root.contains(t)) return;
@@ -449,7 +513,7 @@ export function createUI(root, app, data) {
     if (ds.task) { app.showTask(ds.task); showTaskCard(ds.task); return; }
     if (ds.go) { try { runGo(JSON.parse(ds.go)); } catch (err) { console.error(err); } return; }
     switch (ds.act) {
-      case 'card-close': closeCard(); if (app.state.task) app.showTask(null); break;
+      case 'card-close': dismissCard(); break;
       case 'modal-close': closeModal(); break;
       case 'obj-prev': app.selectNext(-1); break;
       case 'obj-next': app.selectNext(1); break;
@@ -458,6 +522,7 @@ export function createUI(root, app, data) {
       case 'tour-prev': tourGo(st.tour - 1); break;
       case 'tour-next': tourGo(st.tour + 1); break;
       case 'tour-stop': tourStop(); break;
+      case 'tour-card': openTourCard(); break;
       case 'facts': showFacts(); break;
       case 'astro': showAstro(); break;
       case 'sources': showSources(); break;
@@ -466,7 +531,8 @@ export function createUI(root, app, data) {
       case 'markers': app.setMarkers(); break;
       case 'flash': app.toggleFlashlight(); break;
       case 'lapse': app.setOrbitRate(app.state.orbitRate > 1 ? 1 : 120); break;
-      case 'map-toggle': st.mapOpen = !st.mapOpen; el.mapBox.classList.toggle('closed', !st.mapOpen); break;
+      case 'map-toggle': setMapOpen(!st.mapOpen); break;
+      case 'nurse-toggle': setNurseOpen(!st.nurseOpen); break;
       case 'nurse-about': showAbout(); break;
       default: break;
     }
@@ -485,7 +551,7 @@ export function createUI(root, app, data) {
   }
 
   app.keyFilter = (e) => {
-    if (e.key === 'Escape') { if (st.modal) closeModal(); else if (st.card) { closeCard(); if (app.state.task) app.showTask(null); } else if (st.tour >= 0) tourStop(); return true; }
+    if (e.key === 'Escape') { if (st.modal) closeModal(); else if (st.card) dismissCard(); else if (st.tour >= 0) tourStop(); return true; }
     if (st.modal) return true;
     if (st.tour >= 0) {
       if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); tourGo(st.tour + 1); return true; }
@@ -513,6 +579,7 @@ export function createUI(root, app, data) {
   app.on('nurse', () => markModes());
   app.on('select', (s) => {
     if (!s) { if (st.card && st.card.type !== 'task') closeCard(true); markMap(); return; }
+    if (st.muteCard) { if (st.card) closeCard(true); markMap(); return; }
     if (s.type === 'object') showObjectCard(s.id);
     else if (s.type === 'module') { showModuleCard(s.id, app.state.mode === 'exterior'); markMap(); }
     else showPartCard(s.id);
@@ -525,6 +592,53 @@ export function createUI(root, app, data) {
   app.on('hovermove', (x, y) => { el.tip.style.transform = `translate3d(${x + 14}px,${y + 16}px,0)`; });
   app.on('frame', (dt) => { placeHotspots(); if (app.state.mode === 'exterior') orbitRead(dt); });
 
+  // ───────────────────────── Sanal çubuk (dokunmatik) ─────────────────────────
+  (function bindStick() {
+    const s = el.stick, knob = s.firstElementChild; let id = null, cx = 0, cy = 0;
+    const set = (dx, dy) => {
+      const r = s.offsetWidth * 0.34 || 30, d = Math.hypot(dx, dy), k = d > r ? r / d : 1; dx *= k; dy *= k;
+      knob.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
+      const nx = dx / r, ny = dy / r, dead = 0.18;
+      app.setStick(Math.abs(ny) < dead ? 0 : -ny, Math.abs(nx) < dead ? 0 : nx);
+    };
+    const end = (e) => { if (id === null || (e && e.pointerId !== undefined && e.pointerId !== id)) return; id = null; knob.style.transform = ''; s.classList.remove('on'); app.setStick(0, 0); };
+    s.addEventListener('pointerdown', (e) => {
+      if (id !== null) return;
+      id = e.pointerId; const b = s.getBoundingClientRect(); cx = b.left + b.width / 2; cy = b.top + b.height / 2;
+      try { s.setPointerCapture(id); } catch (err) { /* yoksay */ }
+      s.classList.add('on'); set(e.clientX - cx, e.clientY - cy); e.preventDefault();
+    });
+    s.addEventListener('pointermove', (e) => { if (e.pointerId === id) set(e.clientX - cx, e.clientY - cy); });
+    s.addEventListener('pointerup', end); s.addEventListener('pointercancel', end); s.addEventListener('lostpointercapture', end);
+    s.addEventListener('contextmenu', (e) => e.preventDefault());
+    window.addEventListener('blur', () => end());
+    app.on('mode', () => end());
+  })();
+
+  // ───────────────────────── Geri tuşu (Android uygulaması) ─────────────────────────
+  // true: arayüz bir şeyi kapattı; false: kapatacak bir şey yok (uygulama çıkışı sorar)
+  window.__issBack = () => {
+    if (st.modal) { closeModal(); return true; }
+    if (st.card) { dismissCard(); return true; }
+    if (st.tour >= 0) { tourStop(); return true; }
+    if (app.state.busy) return true;
+    if (nurseOn || app.state.mode !== 'exterior') { setModeBtn('exterior'); return true; }
+    return false;
+  };
+
+  // ───────────────────────── Ekran boyutu / yönü değişimi ─────────────────────────
+  const onMedia = () => {
+    st.compact = mqCompact.matches; st.coarse = mqCoarse.matches;
+    el.wrap.classList.toggle('compact', st.compact); el.wrap.classList.toggle('coarse', st.coarse);
+    if (st.compact && st.mapOpen) setMapOpen(false);
+    syncDock(); el.hint.textContent = hintText(); updateShift();
+  };
+  for (const m of [mqCompact, mqCoarse]) { if (m.addEventListener) m.addEventListener('change', onMedia); else if (m.addListener) m.addListener(onMedia); }
+  let shiftRaf = 0;
+  window.addEventListener('resize', () => { cancelAnimationFrame(shiftRaf); shiftRaf = requestAnimationFrame(updateShift); });
+
   buildNurse(); markModes(); syncDock(); placard(); hint(); rebuildHotspots(); markMap();
+  const firstHint = () => { if (!app.ready) return setTimeout(firstHint, 500); if (st.tour < 0 && !st.modal) hint(); };
+  if (st.compact && st.coarse) setTimeout(firstHint, 1200);
   return { tourGo, tourStop, showFacts, showAstro, showHelp, showSources, showModuleCard, showObjectCard, showTaskCard, setNurse, setModeBtn, closeCard, closeModal, state: st };
 }

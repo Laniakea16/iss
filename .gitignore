@@ -2,3 +2,4 @@ node_modules/
 research/raw/
 .DS_Store
 /shot.png
+build/

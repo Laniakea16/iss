@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ISS 3B Tur</string>
+    <string name="back_again">Çıkmak için geri tuşuna bir kez daha basın</string>
+    <string name="no_webview">Android System WebView bulunamadı ya da şu anda güncelleniyor. Lütfen biraz sonra yeniden deneyin.</string>
+    <string name="no_browser">Bağlantıyı açacak bir tarayıcı bulunamadı.</string>
+    <string name="renderer_restarted">Görüntü yeniden başlatıldı.</string>
+</resources>

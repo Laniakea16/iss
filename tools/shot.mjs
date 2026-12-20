@@ -2,7 +2,8 @@
 // Tek kare:  node tools/shot.mjs <çıktı.png> [--q "mod=tranquility&isik=genel"] [--pos x,y,z --look x,y,z] [--eval "js"]
 // Seri kare: node tools/shot.mjs <önek> --seq "mod:unity,obj:whc,task:kpr,view:1;0;0>2;0;0,light:kapali,ext"
 //            (sayfa bir kez yüklenir; her adım için <önek>-<sıra>-<ad>.png yazılır)
-// Ortak:     [--w 1440 --h 810] [--wait 1200] [--noui] [--dpr 1] [--port 8765]
+// Ortak:     [--w 1440 --h 810] [--wait 1200] [--noui] [--dpr 1] [--port 8765] [--mobile]
+//            --mobile: dokunmatik telefon öykünmesi (pointer: coarse); seri adımlarında "tap:<seçici>" ve "click:<seçici>" arayüze dokunur
 // --pos/--look ve view: DÜNYA koordinatıdır; modül yerel koordinatı için "lview:<modül>:x;y;z>x;y;z" kullanın.
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -26,7 +27,8 @@ for (let tries = 0; tries < 600 && !slot; tries++) {
 const release = () => { if (slot) { try { rmdirSync(slot); } catch { /* yok */ } slot = null; } };
 process.on('exit', release); process.on('SIGINT', () => { release(); process.exit(130); }); process.on('SIGTERM', () => { release(); process.exit(143); });
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: +opt('dpr', 1) });
+const mobile = a.includes('--mobile');
+const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: +opt('dpr', 1), ...(mobile ? { hasTouch: true, isMobile: true } : {}) });
 const errors = [];
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') { const t = m.text(); if (!/GPU stall|ReadPixels/.test(t)) errors.push(`[${m.type()}] ${t}`); } });
 page.on('pageerror', (e) => errors.push(`[pageerror] ${e.message}`));
@@ -61,6 +63,8 @@ if (seq) {
       else if (kind === 'light') await page.evaluate((k) => window.__iss.setLight(k), arg);
       else if (kind === 'ext') await page.evaluate(() => window.__iss.setMode('exterior', { instant: true }));
       else if (kind === 'card0') await page.evaluate(() => window.__iss.clearSelection());
+      else if (kind === 'tap') await page.locator(arg).first().tap({ timeout: 5000 });
+      else if (kind === 'click') await page.locator(arg).first().click({ timeout: 5000 });
       else { errors.push('[seq] bilinmeyen adım: ' + step); continue; }
       if (kind === 'light' || kind === 'card0') continue;
     } catch (e) { errors.push(`[seq ${step}] ` + e.message.split('\n')[0]); continue; }

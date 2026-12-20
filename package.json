@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
+    "apk": "node tools/build-apk.mjs",
     "serve": "node tools/serve.mjs"
   },
   "devDependencies": {

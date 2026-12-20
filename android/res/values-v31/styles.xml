@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12 ve sonrası: açılış ekranının zemini uygulamanın zemin rengiyle aynı -->
+    <style name="AppTheme" parent="AppThemeBase">
+        <item name="android:windowSplashScreenBackground">@color/bg</item>
+    </style>
+</resources>

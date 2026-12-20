@@ -6,12 +6,15 @@ Tarayıcıda çalışan, tıklanabilir bir Uluslararası Uzay İstasyonu (ISS) m
 
 **Sunumda (internet gerekmez):** `dist/uzay-istasyonu-3b.html` dosyasına çift tıklayın. Tek dosyadır; Chrome, Edge ya da Firefox’un güncel bir sürümü yeterlidir. Dosyayı USB belleğe kopyalayıp başka bir bilgisayarda da açabilirsiniz.
 
+**Android telefonda:** `dist/uzay-istasyonu-3b.apk` dosyasını telefona indirip açın (Android 8.0 ve üstü). Uygulama mağaza dışından geldiği için Android, dosyayı açtığınız uygulamaya (Chrome, Dosyalar, WhatsApp…) “bilinmeyen uygulama yükleme” izni vermenizi ister; Play Protect uyarı gösterirse “Yine de yükle” seçilir. Uygulama hiçbir izin istemez ve internetsiz çalışır. Ayrıntılar: [Android uygulaması](#android-uygulaması-apk).
+
 **Geliştirme için:**
 
 ```bash
 npm install
 npm run serve      # http://127.0.0.1:8765
 npm run build      # dist/uzay-istasyonu-3b.html dosyasını yeniden üretir
+npm run apk        # dist/uzay-istasyonu-3b.apk dosyasını yeniden üretir (bkz. Android uygulaması)
 ```
 
 ## Neler var?
@@ -42,6 +45,18 @@ npm run build      # dist/uzay-istasyonu-3b.html dosyasını yeniden üretir
 | `?` | Yardım |
 | `Esc` | Açık pencereyi, kartı ya da turu kapat |
 
+**Dokunmatik ekranda** (telefon ve tablet):
+
+| Hareket | İşlev |
+| --- | --- |
+| Tek parmakla sürükle | Dışarıda istasyonu döndür · içeride etrafa bak |
+| İki parmağı aç / kıstır | Dışarıda yaklaş / uzaklaş · içeride ileri / geri süzül |
+| Dokun | Modülü ya da nesneyi seç, bilgi kartını aç |
+| Sol alttaki çubuk | İçeride süzül (ileri, geri, sağa, sola) |
+| Telefonun geri tuşu ya da hareketi | Açık pencereyi, kartı ya da turu kapat; iç turdan dışarı çık; iki kez art arda: uygulamadan çık |
+
+Telefon boyutundaki ekranlarda harita ve görev listesi katlanır, rehberli turda bilgi kartı tur şeridindeki “Bilgi kartı” düğmesiyle açılır.
+
 ## İçerik hakkında
 
 - Metinlerdeki sayı, tarih ve iddialar yayımlanmış kaynaklara dayanır; her kartın altında kaynakları, Yardım penceresinde tüm kaynakça bulunur.
@@ -57,14 +72,34 @@ src/data/                bütün metinler: modüller, nesneler, hemşirelik gör
 src/world/               3B dünya: dış görünüm, modül içleri, sahneler, figürler
 src/ui/                  kartlar, harita, tur çubuğu, pencereler
 src/core/                kamera, ışık ve uygulama durumu
+android/                 Android sarmalayıcısı: bildirim, simge ve tema kaynakları, MainActivity.java
 tools/                   derleme, yerel sunucu ve denetim betikleri
 research/                içerik için derlenen araştırma notları
-dist/                    çevrimdışı tek dosyalık sürüm
+dist/                    çevrimdışı tek dosyalık sürüm (.html) ve Android paketi (.apk)
 ```
+
+## Android uygulaması (APK)
+
+`dist/uzay-istasyonu-3b.apk`, çevrimdışı sayfayı yatay ve tam ekran açan küçük bir sarmalayıcıdır (WebView). İzin istemez, internete bağlanmaz; kaynakçadaki bağlantılar telefonun tarayıcısında açılır.
+
+**Kurulum:** dosyayı telefona aktarın (e-posta, Drive, USB…), dokunup açın ve kurulumu onaylayın. Gerekenler: Android 8.0 ya da üstü ve güncel “Android System WebView” (Play Store kendiliğinden günceller).
+
+**Yeniden üretmek için** Gradle ya da Android Studio gerekmez:
+
+```bash
+sudo apt-get install aapt zipalign apksigner default-jdk-headless   # Ubuntu / Debian
+node tools/build-apk.mjs --setup   # ilk kez: android.jar ile D8’i indirir, özetlerini denetler, sonra derler
+npm run apk                        # sonraki derlemeler
+```
+
+- Kaynaklar `android/` klasöründedir: `AndroidManifest.xml`, `res/` (simge, tema, metinler) ve tek sınıflık `MainActivity.java`.
+- Paket, `ISS_APK_KEYSTORE` (ve `ISS_APK_KEYSTORE_PASS`) ile gösterilen anahtarla imzalanır; tanımlı değilse `~/.cache/iss-apk-toolchain/` altında bir anahtar üretilir. **Anahtar depoda tutulmaz.** Android bir güncellemeyi ancak aynı anahtarla imzalanmışsa eskisinin üzerine kurar; başka bir bilgisayarda üretilen paketi kurmadan önce telefondaki eski uygulamayı kaldırmak gerekir.
+- Sürüm adı ve sürüm kodu `package.json` içindeki `version` alanından türetilir.
 
 ## Denetimler
 
 ```bash
 node tools/validate-data.mjs   # metinlerin şeması, uzunlukları ve kimlik eşleşmeleri
 node tools/smoke.mjs           # uçtan uca tarayıcı testi (yerel sunucu açıkken; yaklaşık 12 dakika)
+node tools/touch-test.mjs      # telefon boyutunda dokunmatik test: sürükleme, kıstırma, çubuk, geri tuşu (yerel sunucu açıkken)
 ```

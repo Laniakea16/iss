@@ -51,6 +51,8 @@ export class App extends Emitter {
     this._raf = 0; this._last = 0; this._frameMs = 16; this._slow = 0; this._fast = 0;
     this._pointer = { x: 0, y: 0, down: false, drag: false, id: null, sx: 0, sy: 0, t: 0, dirty: false, pts: new Map(), pinch: 0 };
     this._tmp = new THREE.Vector3(); this._tmp2 = new THREE.Vector3();
+    this._stick = { f: 0, r: 0 };                 // dokunmatik sanal çubuk
+    this._shift = { x: 0, y: 0, tx: 0, ty: 0 };   // görüş merkezi kayması (piksel)
   }
 
   async init(onProgress = () => {}) {
@@ -59,6 +61,9 @@ export class App extends Emitter {
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
     renderer.autoClear = false;
     this.maxPR = Math.min(window.devicePixelRatio || 1, 2); this.pr = this.maxPR;
+    // Telefon ve tabletlerde çözünürlük 1,0'ın altına inmesin (bulanıklaşır) ve yavaş cihazda daha çabuk uyum sağlasın
+    const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    this.minPR = coarse ? Math.min(1, this.maxPR) : 0.6; this._adaptN = coarse ? 50 : 90;
     renderer.setPixelRatio(this.pr);
     this.camera = new THREE.PerspectiveCamera(FOV_EXT, 1, 0.5, 3000);
 
@@ -153,12 +158,22 @@ export class App extends Emitter {
     this.size.w = w; this.size.h = h;
     this.renderer.setPixelRatio(this.pr);
     this.renderer.setSize(w, h, false);
-    this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
+    this.camera.aspect = w / h; this._applyShift();
+  }
+  /** Görüş merkezini piksel cinsinden kaydırır: açık kart ya da tur şeridi sahnenin ortasını örtmesin (x>0: sahne sola, y>0: yukarı). */
+  setViewShift(x = 0, y = 0, instant = false) {
+    const s = this._shift; s.tx = x; s.ty = y;
+    if (instant) { s.x = x; s.y = y; this._applyShift(); }
+  }
+  _applyShift() {
+    const s = this._shift, c = this.camera, w = this.size.w, h = this.size.h;
+    if (Math.abs(s.x) < 0.5 && Math.abs(s.y) < 0.5) { if (c.view && c.view.enabled) c.clearViewOffset(); else c.updateProjectionMatrix(); }
+    else c.setViewOffset(w, h, s.x, s.y, w, h);
   }
   _adaptQuality(ms) {
     this._frameMs += (ms - this._frameMs) * 0.05;
     if (this._frameMs > 30) { this._slow++; this._fast = 0; } else if (this._frameMs < 13) { this._fast++; this._slow = 0; } else { this._slow = this._fast = 0; }
-    if (this._slow > 90 && this.pr > 0.6) { this.pr = Math.max(0.6, this.pr * 0.85); this._slow = 0; this.resize(); }
+    if (this._slow > this._adaptN && this.pr > this.minPR) { this.pr = Math.max(this.minPR, this.pr * 0.85); this._slow = 0; this.resize(); }
     else if (this._fast > 240 && this.pr < this.maxPR) { this.pr = Math.min(this.maxPR, this.pr * 1.12); this._fast = 0; this.resize(); }
   }
 
@@ -172,6 +187,14 @@ export class App extends Emitter {
     this.space.tick(dt, st.orbitRate);
     const inside = st.mode === 'interior';
     if (inside) this.rigInt.update(dt); else this.rigExt.update(dt, this._pointer.drag);
+    const sh = this._shift;
+    if (sh.x !== sh.tx || sh.y !== sh.ty) {
+      const k = 1 - Math.exp(-dt * 7);
+      sh.x += (sh.tx - sh.x) * k; sh.y += (sh.ty - sh.y) * k;
+      if (Math.abs(sh.tx - sh.x) < 0.5) sh.x = sh.tx;
+      if (Math.abs(sh.ty - sh.y) < 0.5) sh.y = sh.ty;
+      this._applyShift();
+    }
     this.camera.updateMatrixWorld(true);
     if (this._pointer.dirty) { this._pointer.dirty = false; this._hover(); }
     // dış sahne ışıkları
@@ -530,9 +553,10 @@ export class App extends Emitter {
     el.addEventListener('contextmenu', (e) => e.preventDefault());
     const keymap = { KeyW: ['f', 1], KeyS: ['f', -1], KeyA: ['r', -1], KeyD: ['r', 1], KeyQ: ['u', -1], KeyE: ['u', 1], ArrowUp: ['f', 1], ArrowDown: ['f', -1], ArrowLeft: ['yaw', 1], ArrowRight: ['yaw', -1] };
     this._held = new Set();
-    const sync = () => {
+    const sync = this._syncKeys = () => {
       const k = this.rigInt.keys; k.f = k.r = k.u = k.yaw = k.pitch = 0;
       for (const code of this._held) { const m = keymap[code]; if (m) k[m[0]] += m[1]; }
+      k.f += this._stick.f; k.r += this._stick.r;
       k.fast = this._held.has('ShiftLeft') || this._held.has('ShiftRight');
     };
     window.addEventListener('keydown', (e) => {
@@ -545,6 +569,12 @@ export class App extends Emitter {
     });
     window.addEventListener('keyup', (e) => { this._held.delete(e.code); sync(); });
     window.addEventListener('blur', () => { this._held.clear(); sync(); });
+  }
+  /** Sanal çubuk (dokunmatik): f ileri(+)/geri(−), r sağ(+)/sol(−); değerler −1..1. */
+  setStick(f = 0, r = 0) {
+    this._stick.f = clamp(f, -1, 1); this._stick.r = clamp(r, -1, 1);
+    if ((f || r) && this.state.mode === 'interior' && !this.state.busy) { if (this.rigInt.glide) this.rigInt.cancelGlide(); this.emit('userinput'); }
+    this._syncKeys();
   }
 
   // ───────────────────────── Tanılama ─────────────────────────

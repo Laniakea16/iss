@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ön plan: yalınlaştırılmış istasyon (kafes kiriş, sekiz güneş kanadı, basınçlı modüller, radyatörler) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Uyarlanabilir simgenin güvenli alanı ortadaki 66 dp çaplı dairedir; çizim ona sığacak kadar küçültülür. -->
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.84" android:scaleY="0.84">
+        <path android:fillColor="#C9D3E3" android:pathData="M27,47.6h54v2.8h-54z" />
+        <path android:fillColor="#FFB020"
+            android:pathData="M27,32h6v14h-6z M35.5,32h6v14h-6z M66.5,32h6v14h-6z M75,32h6v14h-6z M27,52h6v14h-6z M35.5,52h6v14h-6z M66.5,52h6v14h-6z M75,52h6v14h-6z" />
+        <path android:fillColor="#9D6A0C"
+            android:pathData="M29.6,32h0.8v14h-0.8z M38.1,32h0.8v14h-0.8z M69.1,32h0.8v14h-0.8z M77.6,32h0.8v14h-0.8z M29.6,52h0.8v14h-0.8z M38.1,52h0.8v14h-0.8z M69.1,52h0.8v14h-0.8z M77.6,52h0.8v14h-0.8z" />
+        <path android:fillColor="#E3E9F2" android:pathData="M44.5,52h3v8h-3z M60.5,52h3v8h-3z" />
+        <path android:fillColor="#F6F8FB"
+            android:pathData="M53,35.5h2a2.6,2.6 0 0,1 2.6,2.6v21.8a2.6,2.6 0 0,1 -2.6,2.6h-2a2.6,2.6 0 0,1 -2.6,-2.6v-21.8a2.6,2.6 0 0,1 2.6,-2.6z" />
+        <path android:fillColor="#F6F8FB" android:pathData="M46,46.2h16v5.6h-16z" />
+        <path android:fillColor="#35D6C4" android:pathData="M52.6,41h2.8v2.8h-2.8z" />
+    </group>
+</vector>

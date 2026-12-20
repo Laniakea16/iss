@@ -212,7 +212,11 @@ export async function createSpace() {
   function sync(mainCamera, pixelRatio) {
     camera.quaternion.copy(mainCamera.quaternion);
     camera.position.copy(mainCamera.position).multiplyScalar(0.001);
-    camera.fov = mainCamera.fov; camera.aspect = mainCamera.aspect; camera.updateProjectionMatrix();
+    camera.fov = mainCamera.fov; camera.aspect = mainCamera.aspect;
+    const v = mainCamera.view;   // görüş merkezi kaydırılmışsa arka plan da aynı kaymayı izler
+    if (v && v.enabled) camera.setViewOffset(v.fullWidth, v.fullHeight, v.offsetX, v.offsetY, v.width, v.height);
+    else if (camera.view && camera.view.enabled) camera.clearViewOffset();
+    else camera.updateProjectionMatrix();
     starMat.uniforms.scale.value = pixelRatio * (50 / mainCamera.fov) * 1.15;
   }
   function tick(dt, rate) {
