@@ -69,7 +69,7 @@ export default {
     facts: [
       'Sistem iki koldan oluşur: büyük yükleri taşıyan Ana Kol (10 m, yaklaşık 780 kg) ve ince işler için Küçük İnce Kol.',
       'JAXA, Ana Kol’un en çok 7.000 kg’lık yükü taşıyabileceğini belirtir. Küçük İnce Kol’un uzunluğu kaynaklarda 1,5–2,2 m arasında değişir.',
-      'Konsol Mart 2008’de (STS-123), Ana Kol Haziran 2008’de, Küçük İnce Kol Eylül 2009’da fırlatıldı.',
+      'Konsol Mart 2008’de (STS-123), Ana Kol Mayıs 2008’de (STS-124), Küçük İnce Kol Eylül 2009’da fırlatıldı.',
       'Kol, Açık Platform’daki yükleri ve yedek parçaları değiştirir; hava kilidinden çıkan tablayı da o alır.',
     ],
     how: 'Biri öteleme, diğeri dönme hareketini veren iki el kumandası kolun ucunu üç boyutta yönlendirir. Operatör, kameraların görüntüsünden ve kolun durumunu gösteren ekrandan hareketi izler.',
@@ -126,7 +126,7 @@ export default {
       'JAXA, GHF’yi üç ısıtma bloğu olan bir vakum fırını olarak tanımlar; sıcaklık 1.600 °C’ye kadar denetlenebilir.',
       'Raf, HTV’nin (Japon kargo aracı) ikinci uçuşuyla istasyona getirildi.',
       'Isıtma blokları arasındaki sıcaklık farkı (gradyan), numunenin bir ucundan öbür ucuna doğru kontrollü katılaşmayı sağlar.',
-      'Axiom-3 görevinde (2024) TÜBİTAK MAM’ın UYNA alaşım deneyi, Kibō’daki başka bir fırında, Elektrostatik Havada Tutma Fırını’nda (ELF) yürütüldü.',
+      'Ax-3 görevinde (2024) TÜBİTAK MAM’ın UYNA alaşım deneyi, Kibō’daki başka bir fırında, Elektrostatik Havada Tutma Fırını’nda (ELF) yürütüldü.',
     ],
     sources: [
       { t: 'JAXA — Gradient Heating Furnace (GHF)', u: 'https://iss.jaxa.jp/en/kiboexp/pm/ghf/' },

@@ -300,13 +300,13 @@ export const NURSE = {
       group: 'Acil durumlar',
       where: { module: 'destiny', object: 'cmrs' },
       title: 'Ağırlıksızlıkta KPR',
-      short: 'Evetts-Russomano, amut yöntemi ve CMRS üzerinde canlandırma',
+      short: 'Evetts-Russomano, amuda kalkma ve CMRS üzerinde canlandırma',
       lead: 'Göğse bastırdığınızda siz de geriye itilirsiniz. Ağırlıksızlıkta göğüs basısı için kurtarıcı kendini sabitlemeli ya da özel bir pozisyon almalıdır. Mürettebat acil durumları istasyonda prova eder; kardiyopulmoner resüsitasyon (KPR) mankenle de çalışılmıştır.',
       steps: [
         'İlk anda Evetts-Russomano (ER) yöntemi: kurtarıcı bacaklarını hastanın gövdesine dolayarak onu kendine sabitler ve kollarıyla bastırır.',
         'Bir simülasyonda ER, 2005 kılavuzuna göre yaklaşık 3 dakika yeterli bası sağladı; bugünkü 5–6 cm hedefine ulaşmayabilir. Bu sürede CMRS kurulur.',
         'Tıbbi sedye (CMRS), istasyon yapısına yaklaşık 2 dakikada bağlanır; hasta gövde ve baş kayışlarıyla sabitlenir.',
-        'İleri yaşam desteğinde amut (handstand) yöntemi: kurtarıcı ayaklarını karşı yüzeye dayar, düz kollarla göğse bastırır.',
+        'İleri yaşam desteğinde amuda kalkma (handstand) yöntemi: kurtarıcı ayaklarını karşı yüzeye dayar, düz kollarla göğse bastırır.',
         'Otomatik eksternal defibrilatör (OED; İngilizce kaynaklarda AED) bağlanır, ilki 2008’de geldi; CMRS defibrilasyonda elektrik yalıtımı sağlar.',
         'Solunum desteği balon-valf-maske (AMBU) ve oksijenle verilir; damar yolu açılamazsa tibial intraosseöz yol yedektir.',
       ],
@@ -315,7 +315,7 @@ export const NURSE = {
         ['Erişkinde hedef: 5–6 cm bası derinliği, dakikada 100–120 bası.', 'Elle yapılan basılar çoğu simülasyon çalışmasında bu derinliğe ulaşmıyor.'],
         ['Mavi kod verilir, ekip dakikalar içinde gelir.', 'Ekip istasyondakilerden ibarettir; yerdeki uçuş hekimi sesli destek verir.'],
       ],
-      evidence: 'Hinkelbein ve ark. (2020, DGLRM/ESAM kılavuzu, 88 çalışma): temel yaşam desteğinde ER, ileri yaşam desteğinde CMRS üzerinde amut yöntemi önerilir. Rehnberg ve ark. (2014): ortalama derinlik ER’de 37,4 mm, amutta 49,3 mm. 2025’te parabolik uçuşta, hasta ve kurtarıcı süzülürken elle amut 34,5 mm, mekanik bası cihazı 53 mm derinlik sağladı.',
+      evidence: 'Hinkelbein ve ark. (2020, DGLRM/ESAM kılavuzu, 88 çalışma): temel yaşam desteğinde ER, ileri yaşam desteğinde CMRS üzerinde amuda kalkma yöntemi önerilir. Rehnberg ve ark. (2014): ortalama derinlik ER’de 37,4 mm, amuda kalkma yönteminde 49,3 mm. 2025’te parabolik uçuşta, hasta ve kurtarıcı süzülürken elle amuda kalkma yöntemi 34,5 mm, mekanik bası cihazı 53 mm derinlik sağladı.',
       note: 'Öğrencilere sorun: “Kurtarıcı sizseniz kendinizi nereye sabitlersiniz?” Temel ilke değişmez: hızlı, derin ve kesintisiz bası. Değişen yalnızca bu basıyı yaratan kuvvetin kaynağıdır.',
       sources: [
         { t: 'Hinkelbein ve ark. (2020) Scand J Trauma Resusc Emerg Med — Cardiopulmonary resuscitation (CPR) during spaceflight: a guideline for CPR in microgravity (PMID 33138865)', u: 'https://link.springer.com/article/10.1186/s13049-020-00793-y' },
@@ -529,7 +529,7 @@ export const NURSE = {
       {
         h: 'Türkiye',
         p: [
-          'Türkiye’nin ilk astronotu Alper Gezeravcı, Axiom Mission 3 ile 18 Ocak–9 Şubat 2024 arasında uçtu ve istasyonda 13 deney yürüttü. Sağlıkla ilgili olanlar: bağışıklık hücrelerini inceleyen MİYELOİD (Hacettepe Üniversitesi), kan örnekleriyle genetik ve hematolojik değişiklikleri araştıran MESSAGE (Üsküdar Üniversitesi), uçuş öncesi ve sonrası alınan kan, idrar ve tükürük örneklerini inceleyen METABOLOM, ses üzerinden solunum sorunlarını araştıran VocalCORD ve yapay zekâ destekli Oksijen Satürasyonu deneyi.',
+          'Türkiye’nin ilk astronotu Alper Gezeravcı, Axiom Mission 3 (Ax-3) ile 18 Ocak–9 Şubat 2024 arasında uçtu ve istasyonda 13 deney yürüttü. Sağlıkla ilgili olanlar: bağışıklık hücrelerini inceleyen MİYELOİD (Hacettepe Üniversitesi), kan örnekleriyle genetik ve hematolojik değişiklikleri araştıran MESSAGE (Üsküdar Üniversitesi), uçuş öncesi ve sonrası alınan kan, idrar ve tükürük örneklerini inceleyen METABOLOM, ses üzerinden solunum sorunlarını araştıran VocalCORD ve yapay zekâ destekli Oksijen Satürasyonu deneyi.',
           'İlk bilimsel çıktılar yayımlanmaya başladı: Tavukçuoğlu ve ark. (2026, iScience) uçuş sonrasında düşük yoğunluklu nötrofillerde artış bildirdi. Aday astronotların sağlık değerlendirmesinden Sağlık Bilimleri Üniversitesi Hava ve Uzay Hekimliği Anabilim Dalı sorumluydu. İkinci astronot Tuva Cihangir Atasever, 8 Haziran 2024’te Virgin Galactic ile alt yörünge uçuşu yaptı.',
           'Türkçe hemşirelik literatüründe “uzay hemşireliği” henüz çok sınırlı: DergiPark’ta bu konuya ayrılmış bir makale bulamadık; terim, gelişmekte olan uzmanlık alanları arasında anılıyor. Uzay tıbbı üzerine Türkçe derlemeler var (ör. Ekşi ve ark., 2019, “Uzay ve Tıp: Neredeyiz? Ne Yapmalıyız?”). Bazı üniversitelerde “Hava ve Uzay Hemşireliği” seçmeli dersi ve konferanslar duyuruldu; bunların kapsamını doğrulayamadık.',
         ],

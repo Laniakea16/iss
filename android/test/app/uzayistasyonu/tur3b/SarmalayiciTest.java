@@ -320,6 +320,61 @@ public class SarmalayiciTest {
     }
 
     @Test
+    public void ikiHizliGeriGecYanit() throws Exception {
+        MainActivity a = kur().setup().get();
+        WebView w = web(a);
+        back(a);                                               // 1. basış: sayfa meşgul, yanıt gecikiyor
+        ValueCallback<String> ilk = shadowOf(w).getLastEvaluatedJavascriptCallback();
+        idle(800);                                             // zaman aşımı: çıkış uyarısı gösterildi
+        assertEquals(a.getString(R.string.back_again), ShadowToast.getTextOfLatestToast());
+        back(a);                                               // 2. basış: ekranda bir şey değişmediği için yeniden basıldı
+        ValueCallback<String> ikinci = shadowOf(w).getLastEvaluatedJavascriptCallback();
+        assertNotSame(ilk, ikinci);
+        idle(200);
+        ilk.onReceiveValue("true");                            // 1. basış aslında bir kartı kapatmış
+        ikinci.onReceiveValue("false");                        // 2. basışta kapatacak bir şey kalmamış
+        assertFalse("kart kapandıysa ikinci basış çıkış sayılmaz", a.isFinishing());
+        idle(1000);
+        assertFalse(a.isFinishing());
+        back(a);                                               // uyarıdan sonraki basış ise çıkar
+        shadowOf(w).getLastEvaluatedJavascriptCallback().onReceiveValue("false");
+        assertTrue(a.isFinishing());
+    }
+
+    @Test
+    public void ikiHizliGeriYanitGelmeden() throws Exception {
+        MainActivity a = kur().setup().get();
+        WebView w = web(a);
+        back(a);
+        ValueCallback<String> ilk = shadowOf(w).getLastEvaluatedJavascriptCallback();
+        idle(800);
+        back(a);
+        idle(200);
+        ilk.onReceiveValue("true");                            // geç yanıt: uyarı geri alınır
+        idle(800);                                             // 2. basışın zaman aşımı: yeniden yalnızca uyarır
+        assertFalse(a.isFinishing());
+        assertEquals(a.getString(R.string.back_again), ShadowToast.getTextOfLatestToast());
+    }
+
+    @Test
+    public void gorunurkenKayipHemenKurulur() {
+        ActivityController<MainActivity> c = kur().setup();
+        MainActivity a = c.get();
+        c.pause();                                             // duraklatılmış ama görünür (bölünmüş ekran, üstte iletişim kutusu)
+        WebView w = web(a);
+        assertTrue(shadowOf(w).getWebViewClient().onRenderProcessGone(w, kayip()));
+        WebView yeni = web(a);
+        assertNotNull("görünür pencere boş kalmaz", yeni);
+        assertNotSame(w, yeni);
+        assertEquals(START, shadowOf(yeni).getLastLoadedUrl());
+        c.stop();
+        assertTrue("arka plana geçince yeni sayfa da duraklatılır", shadowOf(yeni).wasOnPauseCalled());
+        c.start().resume();
+        assertSame(yeni, web(a));
+        assertTrue(shadowOf(yeni).wasOnResumeCalled());
+    }
+
+    @Test
     public void yasamDongusu() throws Exception {
         ActivityController<MainActivity> c = kur().setup();
         MainActivity a = c.get();

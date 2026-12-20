@@ -218,7 +218,7 @@ export default {
     lead: 'İstasyonun modüllerine dağıtılmış iki acil durum donanımı: taşınabilir yangın söndürücü ve taşınabilir solunum cihazı (PBA). Üç büyük acil durum yangın, basınç kaybı ve zehirli atmosferdir.',
     facts: [
       'PBA, bir maske ve yaklaşık 15 dakikalık oksijen şişesinden oluşur.',
-      'NASA’nın 2011 tarihli bir kaynağına göre ABD tarafında (Columbus ve Kibo dâhil) karbondioksitli söndürücüler kullanılır.',
+      'NASA’nın 2011 tarihli bir kaynağına göre ABD tarafında (Columbus ve Kibō dâhil) karbondioksitli söndürücüler kullanılır.',
       'NASA, CO₂’li söndürücülere zehirsiz bir alternatif olarak su sisi söndürücüsü geliştirdi (Clements, 2011).',
     ],
     nurse: 'Duman soluma, kimyasal maruziyet ve dekompresyon, gelecekteki bir uzay hemşiresinin hazırlıklı olması gereken acil bakım senaryolarıdır. Tatbikatlar düzenli yapılır; herkes maskesinin ve söndürücünün yerini ezbere bilmelidir.',

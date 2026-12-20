@@ -101,12 +101,12 @@ export const PARTS = {
     ],
   },
   'kibo-ef': {
-    name: 'Kibo açık deney platformu (EF)',
+    name: 'Kibō açık deney platformu (EF)',
     en: 'JEM Exposed Facility',
-    lead: 'Japon Kibo modülünün ucunda, uzayın boşluğuna açık bir “veranda”. Buradaki deneyler doğrudan uzay ortamına maruz kalır.',
+    lead: 'Japon Kibō modülünün ucunda, uzayın boşluğuna açık bir “veranda”. Buradaki deneyler doğrudan uzay ortamına maruz kalır.',
     facts: [
-      '15 Temmuz 2009’da fırlatıldı; Kibo laboratuvarının dış ucuna bağlıdır.',
-      'Deneyler Kibo’nun küçük hava kilidinden dışarı verilir ve Kibo’nun kendi robot kolu (JEMRMS) tarafından yerleştirilir ya da değiştirilir.',
+      '15 Temmuz 2009’da fırlatıldı; Kibō laboratuvarının dış ucuna bağlıdır.',
+      'Deneyler Kibō’nun küçük hava kilidinden dışarı verilir ve Kibō’nun kendi robot kolu (JEMRMS) tarafından yerleştirilir ya da değiştirilir.',
       'JAXA’ya göre 10 deney yükü barındırabilir (eski belgelerde 12 konum); her birine güç, soğutma ve iletişim sağlanır.',
       'X ışını gökyüzü monitörü MAXI ve kozmik ışın teleskobu CALET gibi astronomi aletleri burada çalışıyor.',
       'Aynı hava kilidinden küp uydular da (J-SSOD) uzaya bırakılır.',
@@ -165,7 +165,7 @@ export const PARTS = {
       'Basınçlı bir kargo modülü ile itki ve güç sağlayan bir servis modülünden oluşur.',
       'Cygnus XL sürümünün kargo modülü 1,6 m daha uzundur ve yaklaşık %33 daha fazla yük taşır.',
       'Ayrıldıktan sonra mürettebatın doldurduğu çöple birlikte kontrollü biçimde atmosfere girer ve yanar.',
-      'Yeni nesil UWMS tuvaleti (NG-14, 2020), Astrobee robotları (NG-11) ve Columbus’taki CASA uyku kabini (NG-15) Cygnus’la geldi.',
+      'Yeni nesil UWMS tuvaleti (NG-14, 2020), ilk iki Astrobee robotu (NG-11) ve Columbus’taki CASA uyku kabini (NG-15) Cygnus’la geldi.',
       'Cygnus da istasyonu yükseltebilir: ilk tam yükseltmeyi Haziran 2022’de NG-17 göreviyle yaptı. Kargo Dragon da 2024’ten beri bu işi yapabiliyor.',
     ],
     sources: [

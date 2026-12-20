@@ -88,14 +88,14 @@ dist/                    çevrimdışı tek dosyalık sürüm (.html) ve Android
 
 ```bash
 sudo apt-get install aapt zipalign apksigner default-jdk-headless   # Ubuntu / Debian
-node tools/build-apk.mjs --setup   # ilk kez: android.jar ile D8’i indirir, özetlerini denetler, imza anahtarı yoksa üretir, sonra derler
+node tools/build-apk.mjs --setup --new-key   # ilk kez: android.jar ile D8’i indirir, özetlerini denetler, imza anahtarı üretir, derler
 npm run apk                        # sonraki derlemeler
 ```
 
 - Kaynaklar `android/` klasöründedir: `AndroidManifest.xml`, `res/` (simge, tema, metinler) ve tek sınıflık `MainActivity.java`.
-- Paket, `ISS_APK_KEYSTORE` (ve `ISS_APK_KEYSTORE_PASS`) ile gösterilen anahtarla imzalanır; tanımlı değilse `~/.config/iss-apk/imza.keystore` kullanılır. Anahtar yoksa derleme durur; yenisi yalnızca `--setup` ya da `--new-key` ile üretilir. **Anahtar depoda tutulmaz; anahtar dosyasını ve yanındaki `.parola` dosyasını yedekleyin.** Android bir güncellemeyi ancak aynı anahtarla imzalanmışsa eskisinin üzerine kurar; başka bir anahtarla imzalanan paketi kurmadan önce telefondaki eski uygulamayı kaldırmak gerekir.
+- Paket, `ISS_APK_KEYSTORE` (ve `ISS_APK_KEYSTORE_PASS`) ile gösterilen anahtarla imzalanır; tanımlı değilse `~/.config/iss-apk/imza.keystore` kullanılır. Anahtar yoksa derleme durur; yenisi yalnızca `--new-key` ile üretilir (elinizde anahtar varsa önce onu yerine koyun, `--new-key` yazmayın). Betiğin ilk sürümünün araç önbelleğinde bıraktığı anahtar (`~/.cache/iss-apk-toolchain/imza.keystore`, varsa `.parola` dosyasıyla), `ISS_APK_KEYSTORE` tanımlı değilse ve `~/.config/iss-apk/` altında anahtar yoksa ilk derlemede oraya kopyalanır. **Anahtar depoda tutulmaz; anahtar dosyasını ve yanındaki `.parola` dosyasını yedekleyin.** Android bir güncellemeyi ancak aynı anahtarla imzalanmışsa eskisinin üzerine kurar; başka bir anahtarla imzalanan paketi kurmadan önce telefondaki eski uygulamayı kaldırmak gerekir.
 - Betik Linux ve macOS’ta çalışır (Windows’ta WSL içinde). Paket, imza ve içerik denetimlerinden geçmeden `dist/` altına yazılmaz.
-- Sürüm adı ve sürüm kodu `package.json` içindeki `version` alanından türetilir (1.0.1 → 10001). Android, sürüm kodu daha küçük olan paketi kurulu uygulamanın üzerine kurmaz.
+- Sürüm adı ve sürüm kodu `package.json` içindeki `version` alanından türetilir (1.0.2 → 10002). Android, sürüm kodu daha küçük olan paketi kurulu uygulamanın üzerine kurmaz.
 - `android/test/` altındaki sınamalar sarmalayıcıyı Android’in kendi çatı sınıflarıyla (Robolectric; Android 8–16) çalıştırır: açılış, tam ekran, geri tuşu, dış bağlantılar, WebView işleminin çökmesinden kurtulma. Derleme betiği bunları derlemez; çalıştırma notu dosyanın başındadır.
 
 ## Denetimler

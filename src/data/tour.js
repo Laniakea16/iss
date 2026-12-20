@@ -58,7 +58,7 @@ export const TOUR = [
   },
   {
     kicker: 'Hemşirelik gözüyle', title: 'Kemiğin ve kasın ilacı: egzersiz',
-    text: 'Ağırlık taşıyan kemikler yükten kurtulunca, önlem alınmazsa ayda yaklaşık %1–1,5 oranında mineral yoğunluğu kaybedebilir. Karşı önlem, haftada altı gün, hazırlık dâhil günde 2,5 saate varan egzersizdir: ARED ile direnç egzersizi, T2 koşu bandında koşu, CEVIS ile bisiklet.',
+    text: 'Ağırlık taşıyan kemikler yükten kurtulunca, önlem alınmazsa ayda yaklaşık %1–1,5 oranında mineral yoğunluğu kaybedebilir. Karşı önlem, haftada altı gün, hazırlık dâhil günde 2,5 saate varan egzersizdir: ARED ile direnç egzersizi, T2 koşu bandında koşu, CEVIS’in yerini 2023’te alan FERGO ile bisiklet.',
     go: { nurse: true, task: 'egzersiz' },
   },
   {
@@ -67,7 +67,7 @@ export const TOUR = [
     go: { nurse: true, task: 'psikososyal' },
   },
   {
-    kicker: 'Kibo', title: 'Kozmik ışınlar ve doz izlemi',
+    kicker: 'Kibō', title: 'Kozmik ışınlar ve doz izlemi',
     text: 'Yörüngede atmosferin kalkanı yoktur; Dünya’nın manyetik alanı ise yalnızca kısmen korur. Altı aylık bir görevde alınan doz, kaynağa ve Güneş döngüsüne göre yaklaşık 40–160 mSv’dir; yeryüzünde doğal kaynaklardan yılda ortalama 2,4 mSv alırız. Her astronot kişisel dozimetre taşır ve dozlar kariyer boyunca kayıt altında tutulur.',
     go: { nurse: true, task: 'radyasyon' },
   },

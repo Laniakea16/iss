@@ -1,6 +1,6 @@
 {
   "name": "iss-3b-uzay-hemsiresi",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Uluslararası Uzay İstasyonu - etkileşimli 3B tur ve uzay hemşireliği modu",
   "type": "module",

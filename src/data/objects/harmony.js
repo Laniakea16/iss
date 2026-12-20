@@ -3,10 +3,10 @@
 export const module = {
   name: 'Harmony (Node 2)',
   en: 'Node 2 — bağlantı düğümü ve uyku kabinleri',
-  meta: [['Fırlatma', '23 Ekim 2007 · STS-120'], ['Boy × çap', '≈ 6,7 m × 4,5 m'], ['Kütle', '≈ 14,3–14,5 ton'], ['Bağlantılar', 'Destiny, Columbus, Kibo, PMA-2']],
+  meta: [['Fırlatma', '23 Ekim 2007 · STS-120'], ['Boy × çap', '≈ 6,7 m × 4,5 m'], ['Kütle', '≈ 14,3–14,5 ton'], ['Bağlantılar', 'Destiny, Columbus, Kibō, PMA-2']],
   lead: 'İstasyonun kavşağı: ABD, Avrupa ve Japonya laboratuvarlarını birbirine bağlar. ABD segmentinin dört kalıcı uyku kabini de bu modüldedir.',
   facts: [
-    'Arkada Destiny, sancakta Columbus, iskelede Kibo, önde PMA-2 bulunur; tavan (zenit) ve zemin (nadir) portları ise gelen araçlar içindir.',
+    'Arkada Destiny, sancakta Columbus, iskelede Kibō, önde PMA-2 bulunur; PMA-2’nin ucu ile tavan (zenit) ve zemin (nadir) portları gelen araçlar içindir.',
     'Dört kalıcı uyku kabini (CQ) 5. raf bölmesinde, iskele, sancak, zemin ve tavana halka biçiminde dizilidir.',
     'Ön port (PMA-2 + IDA-2) ve zenit portu (PMA-3 + IDA-3), ticari mürettebat araçlarının kenetlendiği iki limandır.',
   ],

@@ -64,8 +64,8 @@ public final class MainActivity extends Activity {
     private Toast exitToast;
     private int rendererRestarts;
     private long lastRestartAt;
-    private boolean resumed;
-    private boolean rebuildOnResume;
+    private boolean started;
+    private boolean rebuildOnStart;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -164,9 +164,10 @@ public final class MainActivity extends Activity {
                 web = null;
                 view.destroy();
                 if (isFinishing() || isDestroyed()) return true;
-                if (!resumed) {
-                    // Arka plandayken sonlandırıldı (bellek baskısı): sayfa, uygulamaya dönülünce yeniden kurulur
-                    rebuildOnResume = true;
+                if (!started) {
+                    // Görünmezken (arka planda) sonlandırıldı: sayfa, uygulamaya dönülünce yeniden kurulur.
+                    // Duraklatılmış ama görünür pencerede (bölünmüş ekran, üstte iletişim kutusu) hemen kurulur.
+                    rebuildOnStart = true;
                     return true;
                 }
                 // Yalnızca art arda gelen çökmeler sayılır; aralıklı kayıplar her seferinde kurtarılır
@@ -217,8 +218,9 @@ public final class MainActivity extends Activity {
             @Override
             public void onReceiveValue(String value) {
                 if (answered[0]) {
-                    // Yanıt zaman aşımından sonra geldi: sayfa yine de bir şey kapattıysa çıkış uyarısı geri alınır
-                    if (seq == backSeq && "true".equals(value)) disarmExit();
+                    // Yanıt zaman aşımından sonra geldi: sayfa yine de bir şey kapattıysa çıkış uyarısı geri alınır.
+                    // Arada yeniden geri basılmış olsa da geçerlidir (yanıtlar sırayla gelir): o basış çıkış sayılmaz.
+                    if ("true".equals(value)) disarmExit();
                     return;
                 }
                 answered[0] = true;
@@ -258,23 +260,33 @@ public final class MainActivity extends Activity {
     // ───────────────────────── Yaşam döngüsü ─────────────────────────
 
     @Override
-    protected void onResume() {
-        super.onResume();
-        resumed = true;
-        if (web != null) {
-            web.onResume();
-        } else if (rebuildOnResume && !isFinishing()) {
-            rebuildOnResume = false;
+    protected void onStart() {
+        super.onStart();
+        started = true;
+        if (web == null && rebuildOnStart && !isFinishing()) {
+            rebuildOnStart = false;
             createWebView();
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) web.onResume();
         hideSystemBars();
     }
 
     @Override
     protected void onPause() {
-        resumed = false;
         if (web != null) web.onPause();
         super.onPause();
+    }
+
+    @Override
+    protected void onStop() {
+        started = false;
+        if (web != null) web.onPause();   // duraklatılmışken yeniden kurulmuş sayfa da arka planda çalışmasın
+        super.onStop();
     }
 
     @Override

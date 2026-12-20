@@ -223,17 +223,19 @@ export default {
     cat: 'egzersiz',
     lead: 'Rus segmentinin sabit bisikleti. Kozmonotlar aerobik antrenman için pedal çevirir; aynı cihaz tıbbi efor testlerinde de kullanılır.',
     facts: [
-      'VELO (VB-3) Zvezda’dadır; ABD tarafındaki CEVIS bisikleti ise Destiny laboratuvarındadır.',
+      'VELO (VB-3) Zvezda’dadır; ABD tarafındaki CEVIS bisikleti ise Destiny’deydi ve 2023’te yerini FERGO’ya bıraktı.',
       'Yerdeki tıbbi operatörler Gamma-1M ile birlikte VB-3 ve Chibis oturumlarından gelen verileri izler.',
       'Uzun uçuşlarda tepe oksijen tüketimi (VO₂peak) önlemlere rağmen ortalama %7,4 düşer (46 astronot, Scott ve ark. 2023).',
       'VELO’nun teknik özellikleri (yük aralığı, devir) açık kaynaklarda bulunamadı.',
     ],
     nurse: 'Aerobik egzersiz kalp-damar kondisyonunu korur; efor testinde nabız, tansiyon ve EKG izlenir. Hemşire gözüyle: egzersiz öncesi değerlendirme, belirti sorgulama ve efor sonrası toparlanma, Dünya’daki kardiyak rehabilitasyonla aynı mantığı taşır.',
-    didYouKnow: 'ABD tarafındaki CEVIS 25–350 W arasında yük ayarlar ve titreşim yalıtımlı bir sistemde “yüzer”; amaç pedal çevirmenin istasyonu sarsmasını önlemektir.',
+    didYouKnow: 'ABD tarafında 2023’e kadar kullanılan CEVIS 25–350 W arasında yük ayarlıyor ve titreşim yalıtımlı bir sistemde “yüzüyordu”; amaç pedal çevirmenin istasyonu sarsmasını önlemekti.',
     sources: [
       { t: 'Kozlovskaya ve ark. (2015) Aerosp Med Hum Perform — ISS’te Rus karşı önlem sistemleri', u: 'https://doi.org/10.3357/AMHP.EC04.2015' },
       { t: 'TEMOS (2004) — Telemedicine ve Rus tıbbi izlem', u: 'https://www.egms.de/static/resources/reports/temos2004/TEMOS.pdf' },
       { t: 'Scott ve ark. (2023) npj Microgravity — Egzersiz karşı önlemlerinin etkileri', u: 'https://doi.org/10.1038/s41526-023-00256-5' },
+      { t: 'Danish Aerospace (2023) — New Danish-produced ergometer becomes operational on the ISS', u: 'https://danishaerospace.com/en/news/new-danishproduced-ergometer-becomes-operational-on-the-iss' },
+      { t: 'ESA (2023) — FERGO bike installed on the International Space Station', u: 'https://www.esa.int/ESA_Multimedia/Images/2023/11/FERGO_bike_installed_on_the_International_Space_Station' },
     ],
   },
   'rus-tibbi': {

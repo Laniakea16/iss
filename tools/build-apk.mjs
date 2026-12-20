@@ -12,9 +12,9 @@
 // ve ardından derlemeye geçer.
 //
 // İmza: paket, ISS_APK_KEYSTORE ile gösterilen anahtarla (varsayılan ~/.config/iss-apk/imza.keystore) imzalanır.
-// Anahtar yoksa yalnızca "--setup" ya da "--new-key" ile yenisi üretilir; sessizce üretilmez, çünkü farklı bir
-// anahtarla imzalanmış sürüm telefondaki eskisinin üzerine kurulamaz (önce eski uygulamayı kaldırmak gerekir).
-// Anahtar depoya KONMAZ; anahtar dosyasını ve yanındaki .parola dosyasını yedekleyin.
+// Anahtar yoksa derleme durur; yenisi yalnızca "--new-key" ile üretilir ("--setup" anahtar üretmez). Sessizce
+// üretilmez, çünkü farklı bir anahtarla imzalanmış sürüm telefondaki eskisinin üzerine kurulamaz (önce eski uygulamayı
+// kaldırmak gerekir). Anahtar depoya KONMAZ; anahtar dosyasını ve yanındaki .parola dosyasını yedekleyin.
 import { execFileSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, chmodSync, copyFileSync, utimesSync } from 'node:fs';
@@ -86,7 +86,7 @@ function checkTools() {
   const missing = ['aapt2', 'zipalign', 'apksigner', 'javac', 'java', 'jar', 'keytool'].filter((c) => !has(c));
   if (missing.length) throw new Error(`Eksik araç: ${missing.join(', ')}\n  Ubuntu/Debian: apt-get install -y aapt zipalign apksigner default-jdk-headless`);
   for (const f of Object.values(FILES)) {
-    if (!existsSync(f.path)) throw new Error(`Eksik dosya: ${f.path}\n  Önce: node tools/build-apk.mjs --setup`);
+    if (!existsSync(f.path)) throw new Error(`Eksik dosya: ${f.path}\n  Önce: node tools/build-apk.mjs --setup${argv.includes('--new-key') ? ' --new-key' : ''}`);
     if (sha256(f.path) !== f.sha256) throw new Error(`SHA-256 uyuşmuyor: ${f.path}`);
   }
 }
@@ -95,9 +95,17 @@ function keystore() {
   const ks = resolve(process.env.ISS_APK_KEYSTORE || join(KEY_DIR, 'imza.keystore'));
   const passFile = ks + '.parola';
   let pass = process.env.ISS_APK_KEYSTORE_PASS;
+  // Betiğin ilk sürümü anahtarı araç önbelleğinde tutuyordu: oradaysa kalıcı yerine kopyalanır (aynı imza sürsün)
+  const old = join(TOOLCHAIN, 'imza.keystore');
+  if (!existsSync(ks) && !process.env.ISS_APK_KEYSTORE && existsSync(old)) {
+    mkdirSync(dirname(ks), { recursive: true, mode: 0o700 });
+    copyFileSync(old, ks); chmodSync(ks, 0o600);
+    if (existsSync(old + '.parola')) { copyFileSync(old + '.parola', passFile); chmodSync(passFile, 0o600); }
+    console.log(`İmza anahtarı eski yerinden kopyalandı: ${old} → ${ks}`);
+  }
   if (!existsSync(ks)) {
     if (process.env.ISS_APK_KEYSTORE) throw new Error(`İmza anahtarı bulunamadı: ${ks}`);
-    if (!argv.includes('--setup') && !argv.includes('--new-key')) {
+    if (!argv.includes('--new-key')) {
       throw new Error(`İmza anahtarı yok: ${ks}\n  İlk derlemeyse "--new-key" ekleyin.\n  Telefonda önceki bir sürüm kuruluysa onu imzalayan anahtarı (ve .parola dosyasını) buraya geri koyun`
         + ` ya da ISS_APK_KEYSTORE ile gösterin; yeni anahtarla imzalanan paket eskisinin üzerine kurulamaz.`);
     }
@@ -164,6 +172,7 @@ function build() {
 }
 
 try {
+  if (!argv.includes('--new-key')) keystore();   // anahtar yoksa araçları indirmeden önce, açık bir iletiyle dur
   if (argv.includes('--setup')) await setup();
   build();
 } catch (e) {
