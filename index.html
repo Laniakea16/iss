@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Uluslararası Uzay İstasyonu — 3B Etkileşimli Tur ve Uzay Hemşireliği</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Uluslararası Uzay İstasyonu'nun (ISS) içini ve dışını gezebileceğiniz, her nesnenin tıklanabildiği 3B etkileşimli tur. 'Astronomi ve Tıp' sunumu için: uzay hemşiresinin görevleri, yaşam ve sağlık donanımı.">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="gl" tabindex="0" aria-label="Uluslararası Uzay İstasyonu 3B sahnesi"></canvas>
+  <div id="ui"></div>
+  <div id="loading">
+    <div class="ld">
+      <div class="eyebrow">Astronomi ve Tıp</div>
+      <h1>Uluslararası Uzay İstasyonu</h1>
+      <p>3B etkileşimli tur · yaşam, sağlık ve uzay hemşireliği</p>
+      <div class="ld-bar"><i id="ld-bar"></i></div>
+      <div class="ld-status" id="ld-status">Yükleniyor…</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
