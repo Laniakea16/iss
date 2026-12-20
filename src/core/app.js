@@ -385,10 +385,13 @@ export class App extends Emitter {
   async showTask(id) {
     const st = this.state;
     for (const g of this.scenes.values()) g.visible = false;
+    const task = id ? (this.data.nurse.tasks || []).find((t) => t.id === id) : null;
+    // görevin kendi aydınlatması varsa (ör. uyku düzeni → loş ışık) uygula; görevden çıkınca eskiye dön
+    if (this._taskLightPrev != null && !(task && task.light)) { this.setLight(this._taskLightPrev); this._taskLightPrev = null; }
     st.task = id;
     if (!id) { this.emit('task', null); return; }
-    const task = (this.data.nurse.tasks || []).find((t) => t.id === id);
     if (!task) return;
+    if (task.light && LIGHT_MODES[task.light]) { if (this._taskLightPrev == null) this._taskLightPrev = st.light; this.setLight(task.light); }
     const sc = this.scenes.get(task.scene || id);
     if (sc) sc.visible = true;
     this.emit('task', id);

@@ -277,6 +277,19 @@ kbd { font-family: var(--font-d); font-weight: 600; font-size: 14px; background:
 /* ── Kaydırma çubukları ── */
 .card, .modal-box, .nurse-body { scrollbar-width: thin; scrollbar-color: rgba(160, 190, 255, 0.3) transparent; }
 
+/* ── Projeksiyon çözünürlükleri (1280×720, 1366×768): alt şerit üst üste binmesin ── */
+.panel-head .eyebrow { white-space: nowrap; flex: none; }
+@media (max-width: 1500px) {
+  .dock-label { font-size: 0; letter-spacing: 0; gap: 0; } .dock-label svg { width: 18px; height: 18px; }
+  .orbit-read { display: none; }
+  .placard { max-width: 23vw; }
+  .hint { max-width: 21vw; font-size: 12px; }
+}
+@media (max-width: 1320px) {
+  .brand-text span { display: none; }
+  .tbtn.text { padding: 0 10px 0 8px; font-size: 14px; }
+  .modes button { padding: 7px 13px 7px 10px; font-size: 16px; }
+}
 /* ── Dar ekranlar ── */
 @media (max-width: 1180px) {
   .tbtn.text span { display: none; } .tbtn.text { padding: 0 9px; }
