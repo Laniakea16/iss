@@ -1,2 +1,196 @@
-// harmony modülündeki nesnelerin bilgi kartları.
-export default {};
+// Harmony (Node 2): modül kartı + modüldeki nesnelerin bilgi kartları.
+// Modül kartı alanları: name, en, meta [[etiket, değer]], lead, facts[], nurse, didYouKnow, sources[{t,u}]
+export const module = {
+  name: 'Harmony (Node 2)',
+  en: 'Node 2 — bağlantı düğümü ve uyku kabinleri',
+  meta: [['Fırlatma', '23 Ekim 2007 · STS-120'], ['Boy × çap', '≈ 6,7 m × 4,5 m'], ['Kütle', '≈ 14,3–14,5 ton'], ['Bağlantılar', 'Destiny, Columbus, Kibo, PMA-2']],
+  lead: 'İstasyonun kavşağı: ABD, Avrupa ve Japonya laboratuvarlarını birbirine bağlar. Mürettebatın dört uyku kabini de bu modüldedir.',
+  facts: [
+    'Arkada Destiny, sancakta Columbus, iskelede Kibo, önde PMA-2 bulunur; tavan (zenit) ve zemin (nadir) portları ise gelen araçlar içindir.',
+    'Dört kalıcı uyku kabini (CQ) 5. raf bölmesinde, iskele, sancak, zemin ve tavana halka biçiminde dizilidir.',
+    'Ön port (PMA-2 + IDA-2) ve zenit port (PMA-3 + IDA-3), ticari mürettebat araçlarının kenetlendiği iki limandır.',
+  ],
+  nurse: 'Bu modül bir hemşire için “yatak odası koridoru” gibidir: uyku, mahremiyet, ışık ve gürültü kontrolü gibi temel bakım gereksinimleri burada tasarımın ta kendisi. Ayrıca göz muayenesi gibi izlem işlemleri için de bir çalışma köşesi içerir.',
+  didYouKnow: 'Dört uyku kabini sayesinde ABD segmentindeki mürettebat altı kişiye çıkabildi.',
+  sources: [
+    { t: 'NASA — Harmony (Node 2) modülü', u: 'https://nasa.gov/international-space-station/harmony-module' },
+    { t: 'ESA — Node 2 Connecting Module', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Node_2_Connecting_Module' },
+  ],
+};
+
+// Nesne kartları.
+// Alanlar: name, en, cat (yasam|saglik|egzersiz|bilim|sistem|guvenlik|gozlem), code, lead, facts[], how, nurse, didYouKnow, sources[{t,u}]
+export default {
+  cq: {
+    name: 'Uyku kabini (CQ)',
+    en: 'Crew Quarters — sleep station',
+    cat: 'yasam',
+    lead: 'Astronotun “yatak odası”: raf boyutunda, kapısı kapanan özel bir kabin. Işığı, sesi ve bakışları dışarıda bırakır; içinde uyku tulumu, havalandırma ve okuma ışığı vardır.',
+    facts: [
+      'Harmony’deki dört kabin 5. raf bölmesinde halka biçiminde dizilidir: iskele, sancak, zemin ve tavan.',
+      'İlk iki kabin Kasım 2008’de ULF2 uçuşuyla geldi; dördü iki yıllık bir sürede yerine oturdu.',
+      'İç hacim yaklaşık 2,1 m³. Tasarım raporuna göre arka duvar ve tavan, radyasyon kalkanı olarak yaklaşık 6,5 cm yüksek yoğunluklu polietilen içerir.',
+      'Kabin içi gürültü sınırı NC-40, yani yaklaşık bir halk kütüphanesi sessizliği; bunun için hacmin %13’ü ses yalıtımına ayrıldı.',
+      'Kabin, Harmony’nin kabin havasıyla havalandırılır; iki fan, taze havayı uyuyan kişinin baş hizasına taşır.',
+    ],
+    how: 'Kabin, klima ünitesinden değil modülün kabin havasından beslenir. Havalandırma kanalları gürültülü koridora açıldığı için ses yalıtımı tasarımın en zor kısımlarından biri oldu.',
+    nurse: 'Uyku hijyeni uzayda da bakımın parçası: ışığı, sesi ve ısıyı denetlemek, uykuyu bölen etkenleri azaltmak. Hemşire gözüyle sorular şunlar: yeterince uyudu mu, uyku ilacı kullanıyor mu, kabinin havalandırması yeterli mi?',
+    didYouKnow: 'Kabinde yatak yok: astronot, duvara bağlı bir uyku tulumunun içinde havada süzülerek uyur.',
+    sources: [
+      { t: 'Broyan ve ark. (2008) SAE — ISS USOS Crew Quarters Development', u: 'https://ntrs.nasa.gov/api/citations/20080013462/downloads/20080013462.pdf' },
+      { t: 'Broyan (2010) AIAA — ISS Crew Quarters Ventilation and Acoustic Design Implementation', u: 'https://ntrs.nasa.gov/api/citations/20100017014/downloads/20100017014.pdf' },
+    ],
+  },
+  'cq-diger': {
+    name: 'Diğer üç uyku kabini',
+    en: 'Crew Quarters — closed cabins',
+    cat: 'yasam',
+    lead: 'Halkanın geri kalan üç kabini kapalı. Dışarıdan hepsi aynı: bir kapı, bir havalandırma ızgarası ve birkaç gösterge ışığı.',
+    facts: [
+      'Kabinler iskele, sancak, zemin ve tavan konumlarındadır; her birinin “baş yukarı” yönü yerel olarak ayrı tanımlanır.',
+      'Havalandırma kanalları gürültülü koridora açılır; bu yüzden kabinlerin akustik korumasına büyük özen gösterildi.',
+      'Columbus’ta ayrıca CASA adlı bir uyku birimi vardır; ESA bunu Harmony’deki dört kabine ek bir birim olarak tanıtır.',
+      'Kabinler raf boyutundadır; koridora doğru çıkıntı yapan “şişkin” ve “açılır” hacimleri vardır. İç yüzeyleri akustik battaniyelerle kaplıdır.',
+    ],
+    nurse: 'Kapalı kapı mahremiyet demektir; ama kapı ardında uyku sorunu yaşayan biri de olabilir. Ekip içi psikososyal bakımda uyku düzeni, çalışma saatleri kadar sorgulanması gereken bir gösterge.',
+    didYouKnow: 'Güneş parçacığı fırtınalarında Harmony’deki kabinler, daha iyi korunan bölgeler arasında sayılır; 2024’teki bir fırtınada ABD tarafındaki mürettebat kabinlerinde uyudu.',
+    sources: [
+      { t: 'Broyan ve ark. (2008) SAE — ISS USOS Crew Quarters Development', u: 'https://ntrs.nasa.gov/api/citations/20080013462/downloads/20080013462.pdf' },
+      { t: 'ESA (2021) — Sleeping crew quarters in Columbus', u: 'https://www.esa.int/ESA_Multimedia/Images/2021/12/Sleeping_crew_quarters_in_Columbus' },
+      { t: 'Space.com — ISS astronauts take cover from radiation as solar storms spark auroras', u: 'https://www.space.com/space-exploration/international-space-station/iss-astronauts-take-cover-from-radiation-as-solar-storms-spark-auroras-across-the-planet' },
+    ],
+  },
+  'uyku-tulumu': {
+    name: 'Uyku tulumu',
+    en: 'Crew sleeping bag (tethered)',
+    cat: 'yasam',
+    lead: 'Ağırlıksız ortamda yatak gerekmez ama sabitlenmek gerekir. Tulum kabinin duvarına bağlanır; uyuyan kişi havada sürüklenip bir havalandırmaya ya da duvara çarpmaz.',
+    facts: [
+      'Kabinin donanımı arasında bağlanmış uyku tulumu, ayarlanabilir ışık, kontrollü havalandırma ve çok sayıda tutucu sayılır.',
+      'Astronotlar 8,5 saatlik planlı uykuya karşı gecede ortalama yaklaşık 6,1 saat uyur (Barger ve ark., 2014).',
+      'Sirkadiyen ritme uyumlu gecelerde ortalama 6,4 saat, uyumsuz gecelerde 5,4 saat uyunmuştur (Flynn-Evans ve ark., 2016).',
+      'Uykuyu destekleyen ilaç kullanımı, Dünya’daki yetişkin poliklinik kullanımının yaklaşık 10 katıdır (Wotring, 2015).',
+    ],
+    nurse: 'Uyku süresi ve ilaç kullanımı, hemşirelik değerlendirmesinde yaşam bulguları kadar önemli veridir. Planlanan 8,5 saat ile gerçekleşen yaklaşık 6 saat arasındaki fark; yorgunluk, dikkat ve ruh hâli için izlenmesi gereken bir risktir.',
+    didYouKnow: 'Günlük kaydı olan 16 mürettebattan 12’si (%75), uçuşta uyku ilacı kullandığını bildirdi.',
+    sources: [
+      { t: 'Barger ve ark. (2014) Lancet Neurol — Astronotlarda uyku yetersizliği ve hipnotik kullanımı (PMID 25127232)', u: 'https://doi.org/10.1016/S1474-4422(14)70122-X' },
+      { t: 'Flynn-Evans ve ark. (2016) npj Microgravity — Uzay uçuşunda sirkadiyen uyumsuzluk', u: 'https://doi.org/10.1038/npjmgrav.2015.19' },
+      { t: 'Wotring (2015) FASEB J — ISS’te ABD mürettebatının ilaç kullanımı', u: 'https://doi.org/10.1096/fj.14-264838' },
+    ],
+  },
+  'cq-kisisel': {
+    name: 'Kişisel köşe',
+    en: 'Personal space inside the Crew Quarters',
+    cat: 'yasam',
+    lead: 'Kabin hem uyku odası hem de istasyondaki tek özel alan: dizüstü bilgisayar, aile fotoğrafları, kulaklık ve giysi çantası burada durur.',
+    facts: [
+      'Kabin; uyku, kişisel dinlenme ve haberleşme ile kişisel eşyaların saklanması için tasarlandı.',
+      'Her kabinde yaklaşık 0,1 m³’lük kişisel depolama alanı vardır.',
+      'Yan “hizmet duvarında” elektrik bağlantıları, dizüstü masası ve aydınlatma bulunur; kullanıcı alanı kişiselleştirebilir.',
+      'NASA’ya göre aileyle görüntülü görüşmeler haftalık ve bayramlarda yapılır; bakım paketlerinde fotoğraf, dergi ve sevilen atıştırmalıklar bulunur.',
+    ],
+    nurse: 'Kişisel eşya, izolasyon ve dar alanda ruh sağlığını destekler. Aile fotoğrafları ve görüşmeler psikososyal bakımın parçasıdır; bir hemşire, kişinin bu alanı kullanıp kullanmadığına bakarak içe kapanma ya da geri çekilme işaretlerini fark edebilir.',
+    didYouKnow: 'Mürettebatın yerdeki davranış sağlığı uzmanlarıyla yaptığı özel görüşmelerde uyku ve ekip ilişkileri de konuşulur.',
+    sources: [
+      { t: 'Broyan ve ark. (2008) SAE — ISS USOS Crew Quarters Development', u: 'https://ntrs.nasa.gov/api/citations/20080013462/downloads/20080013462.pdf' },
+      { t: 'NASA — Living in Space: Family Video Conference', u: 'https://www.nasa.gov/video-detail/living-in-space-family-holiday-video-conference/' },
+      { t: 'NASA — Behavioral Health and Performance Operations Overview', u: 'https://ntrs.nasa.gov/api/citations/20250011491/downloads/BHP%20Operations%20Overview_Navy_Revised.pdf' },
+    ],
+  },
+  'goz-seti': {
+    name: 'Göz muayene seti',
+    en: 'Eye examination set — OCT, fundoscope, tonometer',
+    cat: 'saglik',
+    lead: 'Uzun uçuşlarda gözün arkasında değişiklikler görülür. Bu set göz dibini ve göz içi basıncını inceler; en önemli cihaz, retinanın kesitini çıkaran OCT’dir.',
+    facts: [
+      'OCT (optik koherans tomografi), 2013’ten beri ISS’te. NASA bunu uzay uçuşuyla ilişkili nöro-oküler sendromu (SANS) izlemenin ana aracı sayar.',
+      'NASA’ya göre ISS astronotlarının yaklaşık %70’inde gözün arkasında bir miktar şişlik görülür. Nedeni kesin değil, uçuşta doğrulanmış bir önlem yok.',
+      'Macias ve ark. (2020): 11 astronotta ortalama 170 günlük uçuşta optik sinir başı dokusu yaklaşık 35,7 µm kalınlaştı; uçuş sonrası göz ekseni 0,08 mm kısaldı.',
+      'Bir NASA raporunda 64 astronottan 52’sinde (%81) en az bir SANS bulgusu saptandı.',
+    ],
+    how: 'OCT’de kişi çenesini ve alnını dayanağa koyup sabit bakar; cihaz ışığın göz katmanlarından yansımasını ölçerek kesit görüntü oluşturur. Ağırlıksızlıkta hem cihazın hem kişinin sabitlenmesi gerekir.',
+    nurse: 'Görme ve duyu değerlendirmesi hemşirelik muayenesinin temelidir. Bulanık görme, yakını görmede değişiklik ya da baş ağrısı gibi yakınmalar uzun uçuşta kaydedilmeli ve bildirilmelidir. Muayene sırasında sabitleme ve net yönlendirme, görüntü kalitesini belirler.',
+    didYouKnow: 'Uçuşta uzağı görme yönünde kayma olabileceği için istasyona önceden hazırlanmış “öngörü gözlükleri” (space anticipation glasses) gönderilir.',
+    sources: [
+      { t: 'NASA — Risk of Spaceflight Associated Neuro-ocular Syndrome', u: 'https://www.nasa.gov/directorates/esdmd/hhp/risk-of-spaceflight-associated-neuro-ocular-syndrome/' },
+      { t: 'Brunstetter (2023) NASA — Crewmember SANS Overview', u: 'https://ntrs.nasa.gov/api/citations/20230006218/downloads/Brunstetter%20-%20Crewmember%20SANS%20Overview%20-%20Export%20Control%20-FINAL%20-%2001May23.pdf' },
+      { t: 'Macias ve ark. (2020) JAMA Ophthalmol — Optik sinir başı ve koroid değişiklikleri (PMID 32239198)', u: 'https://doi.org/10.1001/jamaophthalmol.2020.0673' },
+    ],
+  },
+  'harmony-bakim': {
+    name: 'Bakım çalışma alanı (MWA)',
+    en: 'Maintenance Work Area',
+    cat: 'sistem',
+    lead: 'Taşınabilir bir tezgâh: katlanır çalışma yüzeyi, alet kiti ve onarım sırasında çıkan küçük parçacıkları tutan bir muhafaza.',
+    facts: [
+      'MWA üç ana parçadan oluşur: çalışma yüzeyi, muhafaza (containment) sistemi ve alet-donanım kiti.',
+      'Çalışma yüzeyi masa gibi katlanır; iki ayrılabilir kolu vardır.',
+      'Muhafaza, onarım sırasında oluşan küçük parçacıkları tutmak için tasarlanmıştır. Ağırlıksızlıkta toz ve talaş çökmez, havada kalır.',
+      'NASA’ya göre ABD segmentinin farklı yerlerinde kurulabilen taşınabilir bir platformdur.',
+      'Harmony’de Kate Rubins, HemoCue ile mikroyerçekiminde ilk gerçek zamanlı kan sayımlarını yaptı (2020–21); cihaz bu alanda fotoğraflanmıştır.',
+    ],
+    how: 'Alet ve parçalar bantlarla ve cırt cırtlarla sabitlenir; çünkü bırakılan her şey süzülüp gider. Muhafaza ise parçacıkların kabin havasına karışmasını önler.',
+    nurse: 'Hemşire için tezgâh “temiz alan” sorusunu hatırlatır: işlem yapılan yüzeyin hijyeni, parçacık ve kontaminasyon kontrolü. Ağırlıksızlıkta sıvı ve parçacıklar yüzeyde kalmaz, havaya karışır; bu yüzden muhafaza, enfeksiyon kontrolü açısından da öğreticidir.',
+    sources: [
+      { t: 'NASA Glenn — Maintenance Work Area', u: 'https://www.nasa.gov/glenn/glenn-expertise-space-exploration/physical-sciences-program/science-facilities-on-the-iss/maintenance-work-area' },
+      { t: 'ISS National Laboratory — Maintenance Work Area', u: 'https://issnationallab.org/?p=42226' },
+      { t: 'Lewandowski ve ark. (2024) Front. Space Technol. — Future spaceflight medical systems at NASA', u: 'https://doi.org/10.3389/frspt.2024.1384457' },
+    ],
+  },
+  'harmony-limanlar': {
+    name: 'Zenit ve nadir limanları',
+    en: 'Zenith (PMA-3 / IDA-3) and Nadir (CBM) ports',
+    cat: 'sistem',
+    lead: 'Tavandaki ve zemindeki iki kapalı kapı, Harmony’nin araçlara açılan kapılarıdır. Zenit limanı mürettebat araçlarının, nadir limanı kargo araçlarının bağlandığı yerdir.',
+    facts: [
+      'PMA-3 adaptörü 26 Mart 2017’de zenit portuna taşındı; üzerine 2019’da (Ağustos ayı) IDA-3 kenetleme adaptörü takıldı.',
+      'İstasyonun ticari mürettebat araçlarına açık iki limanı vardır: Harmony’nin önü (PMA-2 + IDA-2) ve zenit (PMA-3 + IDA-3).',
+      'Nadir portu, kargo araçlarının (HTV, Dragon, Cygnus ve eski MPLM’ler) bağlandığı yerdir.',
+      'Harmony’nin altı ortak kenetleme mekanizması (CBM) vardır: iki eksenel, dört radyal. CBM kapağı 50 × 50 inç, yani yaklaşık 127 cm’lik bir karedir.',
+    ],
+    nurse: 'Kapının ötesindeki araç, tıbbi tahliyenin de yoludur. Hemşire için bu, tahliye ölçütlerini, hasta devrini ve taşıma sırasında izlemi içeren bir senaryodur: hasta stabilize edilir, araç hazırlanır, bilgi eksiksiz aktarılır.',
+    didYouKnow: 'Ocak 2026’daki ISS tarihinin ilk tıbbi tahliyesinde Crew-11 Dragon’u, Harmony’nin uzaya bakan (zenit) portundan ayrıldı; mürettebat yaklaşık 10,5 saat sonra denize indi.',
+    sources: [
+      { t: 'NASA OCHMO — Vehicle Hatches', u: 'https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-028-vehicle-hatches.pdf' },
+      { t: 'Space.com — Docking port relocated at space station to support commercial spacecraft', u: 'https://www.space.com/36223-docking-port-relocated-at-space-station-to-support-commercial-spacecraft.html' },
+      { t: 'Spaceflight Now (2026) — Crew 11 safely splashes down after shortened mission', u: 'https://spaceflightnow.com/2026/01/15/crew-11-safely-splashes-down-after-shortened-mission/' },
+    ],
+  },
+  'harmony-avionik': {
+    name: 'Aviyonik raflar',
+    en: 'Avionics racks',
+    cat: 'sistem',
+    lead: 'Harmony’nin elektronik donanımı raflarda toplanır. Modül, ABD, Avrupa ve Japon laboratuvarlarını bağlarken elektrik ve veri hatlarını da aktaran bir “hizmet düğümü” gibi çalışır.',
+    facts: [
+      'Harmony’de toplam sekiz raf yeri vardır: dördü aviyonik, dördü depolama ya da uyku kabini içindir.',
+      'Raflara giden tesisat zemin ayaklıklarından (standoff) geçer; raflar dört ön köşe bağlantısıyla yerine oturur.',
+      'Standart raf (ISPR) yaklaşık 2 m yüksekliğinde, 1,05 m genişliğindedir ve yaklaşık 700 kg yük taşıyabilir.',
+    ],
+    nurse: 'Bakım donanımı elektrik ve veriye bağımlıdır: monitör, görüntüleme cihazı ve kayıt sistemi kesintisiz güç ister. Hemşire için bu, “cihaz ya da kayıt sistemi çalışmazsa bakım nasıl sürer?” sorusunu hatırlatır.',
+    didYouKnow: 'Harmony, ESA’nın Avrupa sanayisiyle yaptığı sözleşmeyle NASA için üretildi; ana yüklenici Alcatel Alenia Space’ti.',
+    sources: [
+      { t: 'ESA — Node 2 Connecting Module', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Node_2_Connecting_Module' },
+      { t: 'Broyan ve ark. (2008) SAE — ISS USOS Crew Quarters Development', u: 'https://ntrs.nasa.gov/api/citations/20080013462/downloads/20080013462.pdf' },
+      { t: 'Wikipedia — International Standard Payload Rack', u: 'https://en.wikipedia.org/wiki/International_Standard_Payload_Rack' },
+    ],
+  },
+  'harmony-acil': {
+    name: 'Acil durum donanımı',
+    en: 'Portable Fire Extinguisher · Portable Breathing Apparatus',
+    cat: 'guvenlik',
+    lead: 'Taşınabilir yangın söndürücü ve solunum cihazı. İstasyonda üç acil durum sınıfı vardır: yangın, hızlı basınç kaybı ve zehirli atmosfer.',
+    facts: [
+      'Üç acil durum sınıfı vardır: yangın, hızlı basınç kaybı ve zehirli atmosfer (örneğin soğutma hattından amonyak sızması).',
+      'ABD modüllerinde CO₂’li, Rus modüllerinde su-köpüklü söndürücüler kullanılır (2011); 2020’de kabin yangınları için su sisi, raflar için CO₂ anılmaktadır.',
+      'Taşınabilir solunum cihazının (PBA) oksijen tüpü yaklaşık 15 dakikalıktır; hortumu yaklaşık 9 m (30 ft) uzunluğundadır.',
+      'Söndürücü boşaltıldıktan sonra mürettebat, kapakları kapatarak ilgili modülü izole eder.',
+    ],
+    nurse: 'Duman soluma, kimyasal maruziyet ve ani basınç kaybı, uzay hemşiresinin akla getirdiği acil bakım senaryolarıdır. Önce kendi güvenliğini sağlamak, sonra bakım vermek: solunum cihazını takmayı bilmek bu zincirin ilk halkasıdır.',
+    sources: [
+      { t: 'Whitaker (2003) NASA — Overview of ISS US Fire Detection and Suppression', u: 'https://ntrs.nasa.gov/api/citations/20030053429/downloads/20030053429.pdf' },
+      { t: 'NASA (2020) — ISS yangın müdahalesi', u: 'https://ntrs.nasa.gov/api/citations/20200011599/downloads/20200011599.pdf' },
+      { t: 'NASA-STD-3001 Technical Brief — Fire Protection', u: 'https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-008-fire-protection.pdf' },
+    ],
+  },
+};
