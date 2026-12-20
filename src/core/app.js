@@ -304,7 +304,7 @@ export class App extends Emitter {
     let v = opts.view || null;
     if (!v) {
       const viaLink = this.graph.adj[cur] && this.graph.adj[cur].find((x) => x.to === id);
-      if (viaLink && cur !== id) {
+      if (viaLink && cur !== id && !(MOD[id].entry && MOD[id].entry.fixed)) {
         const mod = MOD[id], o = openings(mod).find((q) => q.to === cur);
         const n = dirToWorld(mod, this.kit.FACE_N[o.face]);
         const depth = o.face[0] === 'x' ? modX1(mod) - modX0(mod) : (o.face[0] === 'y' ? o.seg.hy : o.seg.hz) * 2;

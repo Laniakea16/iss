@@ -55,6 +55,7 @@ export const MODULES = [
     axis: 'y', dir: -1, up: 'x', origin: [-7.6, -2.1, -7.9],
     segs: [{ x0: -0.65, x1: 0.65, hy: 0.8, hz: 0.8 }],
     ext: { r: 1.48, x0: -0.75, x1: 0.75 },
+    entry: { pos: [-0.3, 0, 0.3], look: [0.4, 0.3, -0.8], fixed: true },   // ufka doğru: Dünya'nın kenarı ve istasyon görünsün
   },
   {
     id: 'leonardo', label: 'Leonardo (PMM)', group: 'usos', style: 'usos', code: 'PMM1',

@@ -14,6 +14,7 @@ float vnoise(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
   return mix(mix(mix(hash31(i), hash31(i+vec3(1,0,0)), f.x), mix(hash31(i+vec3(0,1,0)), hash31(i+vec3(1,1,0)), f.x), f.y),
              mix(mix(hash31(i+vec3(0,0,1)), hash31(i+vec3(1,0,1)), f.x), mix(hash31(i+vec3(0,1,1)), hash31(i+vec3(1,1,1)), f.x), f.y), f.z); }
 float fbm(vec3 p){ float a = 0.5, s = 0.0; for(int i=0;i<5;i++){ s += a*vnoise(p); p = p*2.03 + vec3(17.1, 3.7, 9.2); a *= 0.5; } return s; }
+float fbm3(vec3 p){ float a = 0.5, s = 0.0; for(int i=0;i<3;i++){ s += a*vnoise(p); p = p*2.03 + vec3(17.1, 3.7, 9.2); a *= 0.5; } return s / 0.875; }
 `;
 
 export function assetUrl(name) {
@@ -58,7 +59,12 @@ export async function createSpace() {
         float ocean = smoothstep(0.015, 0.09, albedo.b - max(albedo.r, albedo.g) * 0.92);
         // ayrıntı gürültüsü: düşük çözünürlüklü dokuyu yakından bakınca canlandırır
         float d1 = fbm(vO * 90.0), d2 = fbm(vO * 420.0 + 11.0);
-        albedo *= mix(0.86, 1.14, d1) * mix(0.94, 1.06, d2);
+        // çok ince ayrıntı yalnızca yakından (piksel başına düşen alan küçükken) eklenir; uzaktan titreşim yapmasın
+        float k3 = 1.0 - smoothstep(0.12, 0.5, length(fwidth(vO * 1100.0)));
+        float d3 = mix(0.5, fbm3(vO * 1100.0 + 3.0), k3);
+        float land = 1.0 - ocean;
+        albedo *= mix(0.86, 1.14, d1) * mix(0.92, 1.08, d2) * (1.0 + (d3 - 0.5) * (0.10 + 0.46 * land));
+        albedo = mix(albedo, albedo * vec3(1.10, 1.0, 0.84), land * clamp((d2 - 0.5) * 1.2 + (d3 - 0.5) * 0.8, -0.5, 0.5));
         albedo = mix(albedo, albedo * vec3(0.55, 0.78, 1.0), ocean * 0.25);
         // bulutlar: gerçek uydu bulut haritası + ince işlemsel ayrıntı
         vec2 cuv = vUv + vec2(time * 0.000012, 0.0);
@@ -66,6 +72,11 @@ export async function createSpace() {
         float cd = fbm(vO * 160.0 + vec3(time * 0.004, 0.0, 0.0));
         float cd2 = fbm(vO * 640.0 + 5.0);
         float c = smoothstep(0.18, 0.78, c0 * (0.62 + 0.75 * cd) + (cd - 0.5) * 0.22 + (cd2 - 0.5) * 0.10);
+        // küçük kümülüs kümeleri (birkaç km): alçaktan bakarken görüntüye keskinlik katar
+        float kc = 1.0 - smoothstep(0.1, 0.45, length(fwidth(vO * 520.0)));
+        float cu = fbm3(vO * 520.0 + 31.0);
+        float cuZone = smoothstep(0.5, 0.68, fbm3(vO * 60.0 + 7.0)) * (0.25 + 0.75 * smoothstep(0.03, 0.35, c0));
+        c = max(c, smoothstep(0.55, 0.8, cu) * cuZone * 0.8 * kc);
         float diff = max(ndl, 0.0);
         vec3 col = albedo * (diff * 1.25 + 0.012);
         vec3 Hh = normalize(sunDir + V);

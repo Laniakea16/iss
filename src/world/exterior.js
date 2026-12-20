@@ -235,7 +235,14 @@ export function buildExterior() {
   cellTex.wrapS = cellTex.wrapT = THREE.RepeatWrapping; cellTex.repeat.set(2, 8);
   const backTex = canvasTexture(128, 256, (g, W, H) => { g.fillStyle = '#b8752a'; g.fillRect(0, 0, W, H); g.strokeStyle = 'rgba(70,35,5,0.6)'; for (let y = 0; y < H; y += 12) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } });
   backTex.wrapS = backTex.wrapT = THREE.RepeatWrapping; backTex.repeat.set(1, 6);
-  const mCell = M(0xffffff, 0.35, 0.3, { map: cellTex }), mBack = M(0xffffff, 0.5, 0.5, { map: backTex }), mRosa = M(0x0c1322, 0.3, 0.4);
+  const rosaTex = canvasTexture(256, 256, (g, W, H) => {
+    g.fillStyle = '#070b14'; g.fillRect(0, 0, W, H);
+    for (let y = 0; y < H; y += 32) for (let x = 0; x < W; x += 16) { g.fillStyle = `rgb(${8 + ((x + y) % 48 ? 3 : 0)},${12 + ((x * 5 + y) % 9)},${24 + ((x + y * 3) % 14)})`; g.fillRect(x + 1, y + 1, 14, 30); }
+    g.fillStyle = 'rgba(150,160,180,0.35)'; for (let x = 0; x < W; x += 64) g.fillRect(x, 0, 1.5, H);
+  });
+  rosaTex.wrapS = rosaTex.wrapT = THREE.RepeatWrapping; rosaTex.repeat.set(6, 2);
+  // hücreler mat ve koyu: Güneş'e dönükken parlayıp beyaza kaçmasın
+  const mCell = M(0xdfe6ff, 0.62, 0.05, { map: cellTex, envMapIntensity: 0.35 }), mBack = M(0xffffff, 0.6, 0.25, { map: backTex, envMapIntensity: 0.5 }), mRosa = M(0xffffff, 0.58, 0.05, { map: rosaTex, envMapIntensity: 0.3 });
   function wing(len = 34, dir = 1) { // yerel +X boyunca uzanır; ön yüz (hücreler) yerel -Y'ye bakar
     const g = new THREE.Group();
     g.add(boxM(1.4, 1.0, 1.0, mats.white, 0.7 * dir, 0, 0));
