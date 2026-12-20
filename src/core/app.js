@@ -48,7 +48,7 @@ export class App extends Emitter {
     this.tweens = new Tweens();
     this.graph = buildGraph();
     this.size = { w: 1, h: 1 };
-    this._raf = 0; this._last = 0; this._frameMs = 16; this._slow = 0; this._fast = 0;
+    this._raf = 0; this._last = 0; this._frameMs = 16; this._slow = 0; this._fast = 0; this._long = 0;
     this._pointer = { x: 0, y: 0, down: false, drag: false, id: null, sx: 0, sy: 0, t: 0, dirty: false, pts: new Map(), pinch: 0 };
     this._tmp = new THREE.Vector3(); this._tmp2 = new THREE.Vector3();
     this._stick = { f: 0, r: 0 };                 // dokunmatik sanal çubuk
@@ -181,7 +181,10 @@ export class App extends Emitter {
   _frame(now) {
     const ms = now - this._last; this._last = now;
     const dt = Math.min(0.05, Math.max(0.001, ms / 1000));
-    if (!document.hidden) this._adaptQuality(ms);
+    // Tek tük uzun aralar (arka plandan dönüş, yükleme takılması) kalite ölçümüne girmez; yoksa her dönüşte çözünürlük
+    // düşerdi. Art arda süren uzun kareler ise gerçekten yavaş bir cihazdır: sınırlanmış süreyle ölçüme katılır.
+    if (ms >= 250 && ++this._long <= 3) this._slow = this._fast = 0;
+    else { if (ms < 250) this._long = 0; if (!document.hidden) this._adaptQuality(Math.min(ms, 250)); }
     const st = this.state;
     this.tweens.tick(dt);
     this.space.tick(dt, st.orbitRate);
@@ -510,19 +513,22 @@ export class App extends Emitter {
   _bindInput() {
     const el = this.canvas, p = this._pointer;
     el.style.touchAction = 'none';
+    const span = () => { const [a, b] = [...p.pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
     el.addEventListener('pointerdown', (e) => {
+      if (e.isPrimary) p.pts.clear();                       // yeni hareket: kapanışı gelmemiş eski parmak kaydı kalmasın
       p.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (p.pts.size === 2) { const [a, b] = [...p.pts.values()]; p.pinch = Math.hypot(a.x - b.x, a.y - b.y); p.drag = true; return; }
+      if (p.pts.size >= 2) { p.pinch = p.pts.size === 2 ? span() : 0; p.drag = true; return; }
       p.down = true; p.drag = false; p.id = e.pointerId; p.sx = p.x = e.clientX; p.sy = p.y = e.clientY; p.t = performance.now();
       try { el.setPointerCapture(e.pointerId); } catch (err) { /* yoksay */ }
       el.style.cursor = 'grabbing';
     });
     el.addEventListener('pointermove', (e) => {
       const prev = p.pts.get(e.pointerId);
-      if (prev && p.pts.size === 2) {
+      if (prev && p.pts.size >= 2) {
         prev.x = e.clientX; prev.y = e.clientY;
-        const [a, b] = [...p.pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (p.pinch > 0) { const f = d / p.pinch; if (this.state.mode === 'interior') this.rigInt.push((f - 1) * 6); else this.rigExt.zoom(1 / f); }
+        if (p.pts.size > 2) return;                         // üç ve daha çok parmak: yok sayılır
+        const d = span();
+        if (p.pinch > 0 && !this.state.busy) { const f = d / p.pinch; if (this.state.mode === 'interior') this.rigInt.push((f - 1) * 6); else this.rigExt.zoom(1 / f); this.emit('userinput'); }
         p.pinch = d; return;
       }
       const dx = e.clientX - p.x, dy = e.clientY - p.y;
@@ -535,7 +541,14 @@ export class App extends Emitter {
     });
     const up = (e) => {
       p.pts.delete(e.pointerId);
-      if (p.pts.size < 2) p.pinch = 0;
+      p.pinch = p.pts.size === 2 ? span() : 0;
+      if (p.pts.size >= 1 && p.down) {
+        // Parmaklardan biri kalktı, kalan var: sürükleme kalan parmağın şimdiki yerinden sürer (bakış sıçramaz);
+        // ilk parmak kalktıysa sürükleme kalan parmağa geçer
+        const [id, q] = p.pts.entries().next().value;
+        p.x = q.x; p.y = q.y; p.id = id; p.drag = true;
+        return;
+      }
       if (e.pointerId !== p.id || !p.down) return;
       p.down = false; el.style.cursor = 'grab';
       const wasDrag = p.drag; p.drag = false;

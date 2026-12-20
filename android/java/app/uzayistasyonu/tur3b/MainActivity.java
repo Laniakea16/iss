@@ -46,6 +46,8 @@ public final class MainActivity extends Activity {
     private static final int BACKGROUND = 0xFF04060A;
     private static final long EXIT_WINDOW_MS = 2500;
     private static final long BACK_REPLY_TIMEOUT_MS = 700;
+    private static final long RESTART_WINDOW_MS = 60_000;
+    private static final int MAX_RESTARTS = 3;
     @SuppressWarnings("deprecation")
     private static final int LEGACY_IMMERSIVE = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
             | View.SYSTEM_UI_FLAG_FULLSCREEN
@@ -59,7 +61,11 @@ public final class MainActivity extends Activity {
     private WebView web;
     private long lastBackAt;
     private int backSeq;
+    private Toast exitToast;
     private int rendererRestarts;
+    private long lastRestartAt;
+    private boolean resumed;
+    private boolean rebuildOnResume;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -157,13 +163,21 @@ public final class MainActivity extends Activity {
                 root.removeView(view);
                 web = null;
                 view.destroy();
-                if (!isFinishing() && !isDestroyed()) {
-                    if (++rendererRestarts > 3) {
-                        finish();
-                    } else {
-                        Toast.makeText(MainActivity.this, R.string.renderer_restarted, Toast.LENGTH_SHORT).show();
-                        createWebView();
-                    }
+                if (isFinishing() || isDestroyed()) return true;
+                if (!resumed) {
+                    // Arka plandayken sonlandırıldı (bellek baskısı): sayfa, uygulamaya dönülünce yeniden kurulur
+                    rebuildOnResume = true;
+                    return true;
+                }
+                // Yalnızca art arda gelen çökmeler sayılır; aralıklı kayıplar her seferinde kurtarılır
+                long now = SystemClock.elapsedRealtime();
+                if (now - lastRestartAt > RESTART_WINDOW_MS) rendererRestarts = 0;
+                lastRestartAt = now;
+                if (++rendererRestarts > MAX_RESTARTS) {
+                    finish();
+                } else {
+                    Toast.makeText(MainActivity.this, R.string.renderer_restarted, Toast.LENGTH_SHORT).show();
+                    createWebView();
                 }
             }
             return true;
@@ -202,7 +216,11 @@ public final class MainActivity extends Activity {
         view.evaluateJavascript(BACK_SCRIPT, new android.webkit.ValueCallback<String>() {
             @Override
             public void onReceiveValue(String value) {
-                if (answered[0]) return;
+                if (answered[0]) {
+                    // Yanıt zaman aşımından sonra geldi: sayfa yine de bir şey kapattıysa çıkış uyarısı geri alınır
+                    if (seq == backSeq && "true".equals(value)) disarmExit();
+                    return;
+                }
                 answered[0] = true;
                 main.removeCallbacks(fallback);
                 if (!"true".equals(value)) exitOrWarn();
@@ -218,7 +236,16 @@ public final class MainActivity extends Activity {
             return;
         }
         lastBackAt = now;
-        Toast.makeText(this, R.string.back_again, Toast.LENGTH_SHORT).show();
+        exitToast = Toast.makeText(this, R.string.back_again, Toast.LENGTH_SHORT);
+        exitToast.show();
+    }
+
+    private void disarmExit() {
+        lastBackAt = 0;
+        if (exitToast != null) {
+            exitToast.cancel();
+            exitToast = null;
+        }
     }
 
     /** Android 12 ve öncesi (ve geri çağrısının devrede olmadığı durumlar) için. */
@@ -233,12 +260,19 @@ public final class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (web != null) web.onResume();
+        resumed = true;
+        if (web != null) {
+            web.onResume();
+        } else if (rebuildOnResume && !isFinishing()) {
+            rebuildOnResume = false;
+            createWebView();
+        }
         hideSystemBars();
     }
 
     @Override
     protected void onPause() {
+        resumed = false;
         if (web != null) web.onPause();
         super.onPause();
     }

@@ -1,5 +1,6 @@
 // Android paketini (APK) üretir: dist/uzay-istasyonu-3b.apk
-// Kullanım: node tools/build-apk.mjs [--setup] [--out yol.apk] [--code 10000]
+// Kullanım: node tools/build-apk.mjs [--setup] [--new-key] [--out yol.apk] [--code 10000]
+// Linux ya da macOS'ta çalışır (Windows'ta WSL içinde).
 //
 // Gradle ve Android Studio gerekmez; paket şu araçlarla doğrudan derlenir:
 //   aapt2, zipalign, apksigner  → Ubuntu/Debian: apt-get install aapt zipalign apksigner
@@ -10,9 +11,10 @@
 // "--setup" son iki dosyayı indirir, SHA-256 özetlerini denetler (ISS_APK_TOOLCHAIN dizinine; varsayılan ~/.cache/iss-apk-toolchain)
 // ve ardından derlemeye geçer.
 //
-// İmza: paket, ISS_APK_KEYSTORE ile gösterilen anahtarla imzalanır (yoksa araç dizininde bir kez üretilir).
-// Anahtar depoya KONMAZ. Farklı bir anahtarla imzalanmış yeni sürüm, telefondaki eskisinin üzerine kurulamaz;
-// önce eski uygulamayı kaldırmak gerekir.
+// İmza: paket, ISS_APK_KEYSTORE ile gösterilen anahtarla (varsayılan ~/.config/iss-apk/imza.keystore) imzalanır.
+// Anahtar yoksa yalnızca "--setup" ya da "--new-key" ile yenisi üretilir; sessizce üretilmez, çünkü farklı bir
+// anahtarla imzalanmış sürüm telefondaki eskisinin üzerine kurulamaz (önce eski uygulamayı kaldırmak gerekir).
+// Anahtar depoya KONMAZ; anahtar dosyasını ve yanındaki .parola dosyasını yedekleyin.
 import { execFileSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, chmodSync, copyFileSync, utimesSync } from 'node:fs';
@@ -49,6 +51,7 @@ const FILES = {
   },
 };
 const OUT = resolve(ROOT, arg('--out', 'dist/uzay-istasyonu-3b.apk'));
+const KEY_DIR = join(homedir(), '.config', 'iss-apk');   // kalıcı olmalı: önbellek dizinleri temizlenebilir
 const STAGE = join(ROOT, 'build', 'apk');
 const EPOCH = new Date('1980-01-01T00:00:00Z');   // zip girdilerinin en erken tarihi
 
@@ -66,7 +69,12 @@ async function setup() {
   for (const f of Object.values(FILES)) {
     if (existsSync(f.path) && sha256(f.path) === f.sha256) { console.log(`var: ${f.path}`); continue; }
     console.log(`indiriliyor: ${f.url}`);
-    const res = await fetch(f.url);
+    let res;
+    try { res = await fetch(f.url); }
+    catch (e) {
+      throw new Error(`indirilemedi: ${f.url}\n  ${(e.cause && e.cause.code) || e.message}\n  Vekil sunucu arkasındaysanız NODE_USE_ENV_PROXY=1 ile çalıştırın`
+        + ` ya da dosyayı elle indirip şuraya koyun (SHA-256 denetlenir): ${f.path}`);
+    }
     if (!res.ok) throw new Error(`indirilemedi (${res.status}): ${f.url}`);
     await pipeline(Readable.fromWeb(res.body), createWriteStream(f.path + '.part'));
     const sum = sha256(f.path + '.part');
@@ -82,19 +90,24 @@ function checkTools() {
     if (sha256(f.path) !== f.sha256) throw new Error(`SHA-256 uyuşmuyor: ${f.path}`);
   }
 }
-/** İmza anahtarı: ISS_APK_KEYSTORE (+ ISS_APK_KEYSTORE_PASS) verilmişse o, yoksa araç dizininde bir kez üretilen anahtar. */
+/** İmza anahtarı: ISS_APK_KEYSTORE (+ ISS_APK_KEYSTORE_PASS) verilmişse o, yoksa ~/.config/iss-apk altındaki anahtar. */
 function keystore() {
-  const ks = resolve(process.env.ISS_APK_KEYSTORE || join(TOOLCHAIN, 'imza.keystore'));
+  const ks = resolve(process.env.ISS_APK_KEYSTORE || join(KEY_DIR, 'imza.keystore'));
   const passFile = ks + '.parola';
   let pass = process.env.ISS_APK_KEYSTORE_PASS;
   if (!existsSync(ks)) {
     if (process.env.ISS_APK_KEYSTORE) throw new Error(`İmza anahtarı bulunamadı: ${ks}`);
+    if (!argv.includes('--setup') && !argv.includes('--new-key')) {
+      throw new Error(`İmza anahtarı yok: ${ks}\n  İlk derlemeyse "--new-key" ekleyin.\n  Telefonda önceki bir sürüm kuruluysa onu imzalayan anahtarı (ve .parola dosyasını) buraya geri koyun`
+        + ` ya da ISS_APK_KEYSTORE ile gösterin; yeni anahtarla imzalanan paket eskisinin üzerine kurulamaz.`);
+    }
     pass = pass || randomBytes(18).toString('base64url');
-    mkdirSync(dirname(ks), { recursive: true });
+    mkdirSync(dirname(ks), { recursive: true, mode: 0o700 });
     run('keytool', ['-genkeypair', '-keystore', ks, '-storetype', 'PKCS12', '-alias', 'iss3b', '-keyalg', 'RSA', '-keysize', '2048', '-validity', '10950',
       '-dname', 'CN=ISS 3B Tur, O=Uzay Istasyonu 3B', '-storepass:env', 'ISS_KS_PASS'], { env: { ...process.env, ISS_KS_PASS: pass } });   // parola komut satırında görünmesin
-    writeFileSync(passFile, pass + '\n'); chmodSync(passFile, 0o600); chmodSync(ks, 0o600);
-    console.log(`yeni imza anahtarı üretildi: ${ks}`);
+    writeFileSync(passFile, pass + '\n', { mode: 0o600 }); chmodSync(passFile, 0o600); chmodSync(ks, 0o600);
+    console.log(`YENİ imza anahtarı üretildi: ${ks}\n  Bu dosyayı ve ${passFile} dosyasını yedekleyin: sonraki sürümlerin telefondaki uygulamanın üzerine`
+      + ` kurulabilmesi için aynı anahtar gerekir.`);
   }
   if (!pass) { if (!existsSync(passFile)) throw new Error(`Anahtar parolası yok: ISS_APK_KEYSTORE_PASS verin ya da ${passFile} dosyasını koyun`); pass = readFileSync(passFile, 'utf8').trim(); }
   return { ks, pass };
@@ -129,19 +142,20 @@ function build() {
   const aligned = join(STAGE, 'aligned.apk');
   run('zipalign', ['-f', '-p', '4', base, aligned]);
   run('zipalign', ['-c', '4', aligned]);
-  mkdirSync(dirname(OUT), { recursive: true });
+  const signed = join(STAGE, 'signed.apk');
   run('apksigner', ['sign', '--ks', ks, '--ks-key-alias', 'iss3b', '--ks-pass', 'env:ISS_KS_PASS', '--key-pass', 'env:ISS_KS_PASS', '--min-sdk-version', String(APP.minSdk),
-    '--v1-signing-enabled', 'false', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false', '--out', OUT, aligned], { env: { ...process.env, ISS_KS_PASS: pass } });
+    '--v1-signing-enabled', 'false', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false', '--out', signed, aligned], { env: { ...process.env, ISS_KS_PASS: pass } });
 
-  // 5) Denetim
-  const verify = run('apksigner', ['verify', '--verbose', '--print-certs', '--min-sdk-version', String(APP.minSdk), OUT]);
-  const badging = run('aapt2', ['dump', 'badging', OUT]);
+  // 5) Denetim: paket ancak bütün denetimlerden geçerse hedef yola kopyalanır
+  const verify = run('apksigner', ['verify', '--verbose', '--print-certs', '--min-sdk-version', String(APP.minSdk), signed]);
+  const badging = run('aapt2', ['dump', 'badging', signed]);
   const pick = (re, s) => (s.match(re) || [])[0] || '';
-  const listing = run('unzip', ['-v', OUT]);
-  const arsc = listing.split('\n').find((l) => /\sresources\.arsc$/.test(l)) || '';
-  if (!/Stored/.test(arsc)) throw new Error('resources.arsc sıkıştırılmış: Android 11+ kurulumu reddeder');
+  const arsc = run('zipalign', ['-c', '-v', '4', signed]).split('\n').find((l) => /\sresources\.arsc \(/.test(l)) || '';
+  if (!arsc || /compressed/.test(arsc)) throw new Error('resources.arsc sıkıştırılmış ya da bulunamadı: Android 11+ kurulumu reddeder');
   if (!/Verified using v2 scheme \(APK Signature Scheme v2\): true/.test(verify)) throw new Error('v2 imzası doğrulanamadı:\n' + verify);
   if (/uses-permission/.test(badging)) throw new Error('Pakette beklenmeyen izin var:\n' + badging);
+  mkdirSync(dirname(OUT), { recursive: true });
+  rmSync(OUT, { force: true }); copyFileSync(signed, OUT);
   console.log(pick(/package: .*/, badging));
   console.log(pick(/sdkVersion:.*/, badging), pick(/targetSdkVersion:.*/, badging));
   console.log(pick(/application-label:.*/, badging), '· izin: yok');
@@ -149,5 +163,10 @@ function build() {
   console.log(`${OUT} — ${(statSync(OUT).size / 1048576).toFixed(2)} MB · SHA-256 ${sha256(OUT)}`);
 }
 
-if (argv.includes('--setup')) await setup();
-build();
+try {
+  if (argv.includes('--setup')) await setup();
+  build();
+} catch (e) {
+  console.error(`HATA: ${e.message}`);   // beklenen hatalar (eksik araç, eksik anahtar, başarısız denetim) için yığın izi gereksiz
+  process.exit(1);
+}

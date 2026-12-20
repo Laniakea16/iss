@@ -33,12 +33,12 @@ export function createUI(root, app, data) {
         <button data-mode="nurse" class="nurse">${ICON.cross}<span>Uzay Hemşiresi</span></button>
       </nav>
       <div class="tools">
-        <button class="tbtn text" data-act="tour" data-s="Tur" title=""Rehberli tur (T)">${ICON.play}<span>Rehberli Tur</span></button>
-        <button class="tbtn text" data-act="astro" data-s="Astro·Tıp" title=""Astronomi ve tıp arasındaki köprüler">${ICON.star}<span>Astronomi ↔ Tıp</span></button>
-        <button class="tbtn text" data-act="facts" data-s="Künye" title=""İstasyonun künyesi">${ICON.info}<span>Künye</span></button>
-        <button class="tbtn" data-act="markers" data-s="İşaretler" title=""İşaretçileri göster / gizle (H)">${ICON.pin}</button>
-        <button class="tbtn" data-act="help" data-s="Yardım" title=""Yardım ve kısayollar (?)">${ICON.help}</button>
-        <button class="tbtn" data-act="fs" data-s="Tam ekran" title=""Tam ekran (F)">${ICON.full}</button>
+        <button class="tbtn text" data-act="tour" data-s="Tur" title="Rehberli tur (T)">${ICON.play}<span>Rehberli Tur</span></button>
+        <button class="tbtn text" data-act="astro" data-s="Astro·Tıp" title="Astronomi ve tıp arasındaki köprüler">${ICON.star}<span>Astronomi ↔ Tıp</span></button>
+        <button class="tbtn text" data-act="facts" data-s="Künye" title="İstasyonun künyesi">${ICON.info}<span>Künye</span></button>
+        <button class="tbtn" data-act="markers" data-s="İşaretler" title="İşaretçileri göster / gizle (H)">${ICON.pin}</button>
+        <button class="tbtn" data-act="help" data-s="Yardım" title="Yardım ve kısayollar (?)">${ICON.help}</button>
+        <button class="tbtn" data-act="fs" data-s="Tam ekran" title="Tam ekran (F)">${ICON.full}</button>
       </div>
     </header>
 
@@ -178,9 +178,11 @@ export function createUI(root, app, data) {
   }
   /** Kartı kullanıcı kapattığında: görev sahnesi de kapanır (sıkışık ekranda tur sürerken açılan görev kartı hariç). */
   function dismissCard() {
-    const keepTask = st.tour >= 0 && st.tourCard && st.tourCard.type === 'task';
-    closeCard(keepTask);
-    if (app.state.task && !keepTask) app.showTask(null);
+    // Sıkışık turda görev durağı: görev kartı kapanınca sahne sürer; araya açılmış bir nesne kartı ise seçimiyle birlikte kapanır
+    const taskStop = st.tour >= 0 && !!st.tourCard && st.tourCard.type === 'task';
+    const isTaskCard = !!(st.card && st.card.type === 'task');
+    closeCard(taskStop && isTaskCard);
+    if (app.state.task && !taskStop) app.showTask(null);
   }
 
   function showObjectCard(id) {

@@ -52,6 +52,8 @@ ok(env.fs === 'none', 'tam ekran düğmesi uygulamada gizli', env.fs);
 ok(env.map, 'harita başlangıçta katlı');
 ok(env.stick, 'dış görünümde çubuk gizli');
 ok(env.minPR === 1, 'çözünürlük tabanı 1,0', String(env.minPR));
+const titles = await S(() => [...document.querySelectorAll('.tools .tbtn')].map((b) => ({ t: b.getAttribute('title') || '', n: b.attributes.length })));
+ok(titles.length === 6 && titles.every((x) => x.t.length > 3 && x.n === 4), 'üst çubuk düğmelerinin başlıkları sağlam', JSON.stringify(titles));
 
 console.log('Dış görünüm');
 await S(() => window.__iss.setMarkers(false));
@@ -98,6 +100,65 @@ await pinch(ix, iy, 70, 230); await sleep(900);
 let p1 = await pos();
 ok(dist(p0, p1) > 0.08, 'iki parmağı açınca ileri süzülür', `${dist(p0, p1).toFixed(2)} m`);
 ok(!(await S(() => window.__iss.state.selected)), 'kıstırma sonrası istem dışı seçim yok (iç)');
+// kıstırmadan sonra kalan parmak: bakış sıçramaz, sürükleme sürer (önce ikinci, sonra ilk parmak kalkarak)
+const settledYaw = async () => { let y = await S(() => window.__iss.rigInt.yaw); for (let i = 0; i < 12; i++) { await sleep(90); const n = await S(() => window.__iss.rigInt.yaw); if (n === y) return n; y = n; } return y; };
+for (const first of [false, true]) {
+  await S(() => { const app = window.__iss; const m = app.int.modules.get(app.state.module); app.rigInt.set(m.entry.pos, m.entry.look); }); await sleep(300);
+  const A = [ix - 60, iy, 0], B = [ix + 60, iy, 1];
+  await touch('touchStart', [A]); await touch('touchStart', [A, B]);
+  for (let i = 1; i <= 6; i++) { A[0] -= 8; B[0] += 8; await touch('touchMove', [A, B]); await sleep(16); }
+  const lift = first ? A : B, stay = first ? B : A;             // first: ilk parmak (A) kalkar, B kalır
+  await touch('touchEnd', [lift]);                               // touchEnd'de listelenen nokta, kalkan parmaktır
+  const ya = await settledYaw();
+  for (let i = 0; i < 2; i++) { stay[0] += 1; await touch('touchMove', [stay]); await sleep(30); }
+  const yb = await settledYaw();
+  for (let i = 1; i <= 6; i++) { stay[0] += 12; await touch('touchMove', [stay]); await sleep(16); }
+  const yc = await settledYaw();
+  await touch('touchEnd', []); await sleep(250);
+  const tag = first ? 'ilk parmak kalkınca' : 'ikinci parmak kalkınca';
+  // 2 piksellik hareket ≈ 0,008 rad; eski hata, kıstırma boyunca kat edilen yolu (≈ 48 piksel ≈ 0,2 rad) bir anda eklerdi
+  ok(Math.abs(yb - ya) < 0.03, `kıstırma sonrası ${tag} bakış sıçramaz`, `Δyaw=${(yb - ya).toFixed(3)}`);
+  ok(Math.abs(yc - yb) > 0.2, `kıstırma sonrası ${tag} kalan parmak sürüklemeyi sürdürür`, `Δyaw=${(yc - yb).toFixed(3)}`);
+  ok(!(await S(() => window.__iss.state.selected)) && !(await cardOpen()), `kıstırma sonrası ${tag} istem dışı seçim yok`);
+}
+// üç parmak: hareket yok sayılır; parmaklar tek tek kalkınca kalan parmak sıçramadan sürüklemeyi sürdürür
+{
+  await S(() => { const app = window.__iss; const m = app.int.modules.get(app.state.module); app.rigInt.set(m.entry.pos, m.entry.look); }); await sleep(300);
+  const A = [ix - 60, iy, 0], B = [ix + 60, iy, 1], C = [ix, iy + 50, 2];
+  await touch('touchStart', [A]); await touch('touchStart', [A, B]); await touch('touchStart', [A, B, C]);
+  const y0 = await settledYaw(), q0 = await pos();
+  for (let i = 1; i <= 6; i++) { A[0] -= 8; B[0] += 8; C[1] += 6; await touch('touchMove', [A, B, C]); await sleep(16); }
+  const y1 = await settledYaw(), q1 = await pos();
+  ok(Math.abs(y1 - y0) < 0.01 && dist(q0, q1) < 0.02, 'üç parmak hareketi yok sayılır', `Δyaw=${(y1 - y0).toFixed(3)} yol=${dist(q0, q1).toFixed(3)} m`);
+  await touch('touchEnd', [A]); await touch('touchEnd', [B]);    // önce ilk, sonra ikinci parmak kalkar; C kalır
+  const ya = await settledYaw();
+  for (let i = 0; i < 2; i++) { C[0] += 1; await touch('touchMove', [C]); await sleep(30); }
+  const yb = await settledYaw();
+  for (let i = 1; i <= 6; i++) { C[0] += 12; await touch('touchMove', [C]); await sleep(16); }
+  const yc = await settledYaw(), q2 = await pos();
+  await touch('touchEnd', []); await sleep(250);
+  ok(Math.abs(yb - ya) < 0.03 && dist(q1, q2) < 0.05, 'üç parmaktan sonra bakış ve konum sıçramaz', `Δyaw=${(yb - ya).toFixed(3)} yol=${dist(q1, q2).toFixed(3)} m`);
+  ok(Math.abs(yc - yb) > 0.2, 'üç parmaktan sonra kalan parmak sürüklemeyi sürdürür', `Δyaw=${(yc - yb).toFixed(3)}`);
+  ok(!(await S(() => window.__iss.state.selected)) && !(await cardOpen()), 'üç parmaktan sonra istem dışı seçim yok');
+}
+// tek tük uzun ara (arka plandan dönüş, takılma) kalite ölçümüne girmez; art arda süren uzun kareler girer
+const q = await S(async () => {
+  const app = window.__iss, seen = [], orig = app._adaptQuality;
+  app._adaptQuality = (ms) => { seen.push(ms); };
+  const raf = (n) => new Promise((r) => { const step = () => (n-- > 0 ? requestAnimationFrame(step) : r()); step(); });
+  const block = (ms) => { const t = performance.now(); while (performance.now() - t < ms) { /* ana iş parçacığını oyala */ } };
+  await raf(2);
+  app._slow = 40; app._fast = 7; app._long = 0;
+  block(420); await raf(3);
+  const one = { max: Math.max(0, ...seen), n: seen.length, slow: app._slow, fast: app._fast };
+  seen.length = 0; app._long = 3;                    // art arda dördüncü uzun kare: gerçekten yavaş cihaz
+  block(420); await raf(2);
+  const many = { max: Math.max(0, ...seen), n: seen.length };
+  app._adaptQuality = orig;
+  return { one, many };
+});
+ok(q.one.n > 0 && q.one.max < 250 && q.one.slow === 0 && q.one.fast === 0, 'tek uzun ara çözünürlük ölçümünü bozmaz', JSON.stringify(q.one));
+ok(q.many.max === 250, 'art arda uzun kareler ölçüme (sınırlanmış süreyle) girer', JSON.stringify(q.many));
 // sanal çubuk: yukarı it, basılı tut
 await S(() => { const app = window.__iss; const m = app.int.modules.get(app.state.module); app.rigInt.set(m.entry.pos, m.entry.look); }); await sleep(300);
 const sb = await S(() => { const r = document.querySelector('.stick').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 }; });
@@ -170,6 +231,29 @@ await page.setViewportSize({ width: Math.min(W, H) < 400 ? 360 : 412, height: 76
 c = await S(() => { const vw = window.innerWidth; const over = [...document.querySelectorAll('.topbar button')].filter((b) => getComputedStyle(b).display !== 'none').map((b) => b.getBoundingClientRect()).filter((r) => r.right > vw + 1 || r.left < -1).length; return { over, sw: document.documentElement.scrollWidth, vw, size: window.__iss.size }; });
 ok(c.over === 0 && c.sw <= c.vw, 'dikeyde üst çubuk ekrana sığar', JSON.stringify(c));
 ok(Math.abs(c.size.w - c.vw) < 2, 'sahne yeni boyuta uyar', JSON.stringify(c.size));
+await page.locator('[data-mode="nurse"]').tap(); await idle();
+c = await S(() => {
+  const r = (q) => document.querySelector(q).getBoundingClientRect();
+  const a = r('.left'), b = r('.stick'), stick = document.querySelector('.stick');
+  const hit = !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+  return { hit, stick: !stick.hidden && getComputedStyle(stick).display !== 'none', list: !document.querySelector('.nursebox').classList.contains('closed'), a: [a.top, a.bottom].map(Math.round), b: [b.top, b.bottom].map(Math.round) };
+});
+ok(c.list && c.stick && !c.hit, 'dikeyde görev listesi çubuğun altında kalmaz', JSON.stringify(c));
+await page.locator('[data-act="tour"]').tap(); await idle();
+found = false;
+for (let i = 0; i < 6 && !found; i++) { found = await S(() => !!document.querySelector('.tourbar [data-act="tour-card"]')); if (!found) { await page.locator('[data-act="tour-next"]').tap(); await idle(); } }
+if (found) {
+  await page.locator('[data-act="tour-card"]').tap(); await sleep(500);
+  c = await S(() => {
+    const card = document.querySelector('.card'), r = card.getBoundingClientRect();
+    const at = (x, y) => { const e = document.elementFromPoint(x, y); return !!(e && e.closest('.card')); };
+    return { open: !card.hidden, mid: at(r.left + r.width / 2, r.top + r.height / 2), low: at(r.left + r.width / 2, r.bottom - 24), x: at(r.right - 24, r.top + 24) };
+  });
+  ok(c.open && c.mid && c.low && c.x, 'dikeyde tur kartı tur şeridinin üstünde açılır', JSON.stringify(c));
+  r = await S(() => window.__issBack()); await sleep(300);
+  ok(r === true && !(await cardOpen()) && (await S(() => !document.querySelector('.tourbar').hidden)), 'dikeyde geri: kart kapanır, tur şeridi görünür');
+} else notes.push('dikey tur kartı sınanmadı: ilk altı durakta kart yok');
+r = await S(() => window.__issBack()); await sleep(300);
 
 ok(errors.length === 0, 'konsol hatası yok', errors.slice(0, 3).join(' | '));
 await browser.close();

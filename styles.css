@@ -335,6 +335,7 @@ kbd { font-family: var(--font-d); font-weight: 600; font-size: 14px; background:
   .hs.lab { height: 30px; margin: -15px 0 0 -5px; } .hs.lab span { padding: 4px 9px 5px; }
   .x { width: 40px; height: 40px; right: 6px; top: 6px; }
   .tb-x { width: 34px; height: 34px; right: 4px; top: 4px; }
+  .tb-card { min-height: 34px; padding: 6px 12px; }
   .objlist button { padding: 7px 12px; }
   .card-nav button, .cta button, .mini { padding: 9px 13px; }
   .chip.link { padding: 4px 11px; }
@@ -409,4 +410,11 @@ kbd { font-family: var(--font-d); font-weight: 600; font-size: 14px; background:
   .chip-btn span { display: none; } .chip-btn { flex: none; }
   .stick { bottom: 70px; left: 12px; }
   .has-card .stick { display: none; }
+  .tour-on .card { z-index: 7; }                                      /* “Bilgi kartı” tur şeridinin üstünde açılır */
+  .nurse-list .left { max-height: calc(100% - 112px - 184px); }       /* görev listesi çubuğun üstünde biter */
+}
+
+/* ── Dokunmatik tablet (geniş ekran): çubuk görev listesinin yanında durur ── */
+@media (pointer: coarse) and (min-width: 701px) and (min-height: 541px) {
+  .nurse-list .stick { left: 350px; }
 }

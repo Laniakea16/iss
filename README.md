@@ -72,7 +72,7 @@ src/data/                bütün metinler: modüller, nesneler, hemşirelik gör
 src/world/               3B dünya: dış görünüm, modül içleri, sahneler, figürler
 src/ui/                  kartlar, harita, tur çubuğu, pencereler
 src/core/                kamera, ışık ve uygulama durumu
-android/                 Android sarmalayıcısı: bildirim, simge ve tema kaynakları, MainActivity.java
+android/                 Android sarmalayıcısı: bildirim, simge ve tema kaynakları, MainActivity.java, sınamalar
 tools/                   derleme, yerel sunucu ve denetim betikleri
 research/                içerik için derlenen araştırma notları
 dist/                    çevrimdışı tek dosyalık sürüm (.html) ve Android paketi (.apk)
@@ -88,18 +88,20 @@ dist/                    çevrimdışı tek dosyalık sürüm (.html) ve Android
 
 ```bash
 sudo apt-get install aapt zipalign apksigner default-jdk-headless   # Ubuntu / Debian
-node tools/build-apk.mjs --setup   # ilk kez: android.jar ile D8’i indirir, özetlerini denetler, sonra derler
+node tools/build-apk.mjs --setup   # ilk kez: android.jar ile D8’i indirir, özetlerini denetler, imza anahtarı yoksa üretir, sonra derler
 npm run apk                        # sonraki derlemeler
 ```
 
 - Kaynaklar `android/` klasöründedir: `AndroidManifest.xml`, `res/` (simge, tema, metinler) ve tek sınıflık `MainActivity.java`.
-- Paket, `ISS_APK_KEYSTORE` (ve `ISS_APK_KEYSTORE_PASS`) ile gösterilen anahtarla imzalanır; tanımlı değilse `~/.cache/iss-apk-toolchain/` altında bir anahtar üretilir. **Anahtar depoda tutulmaz.** Android bir güncellemeyi ancak aynı anahtarla imzalanmışsa eskisinin üzerine kurar; başka bir bilgisayarda üretilen paketi kurmadan önce telefondaki eski uygulamayı kaldırmak gerekir.
-- Sürüm adı ve sürüm kodu `package.json` içindeki `version` alanından türetilir.
+- Paket, `ISS_APK_KEYSTORE` (ve `ISS_APK_KEYSTORE_PASS`) ile gösterilen anahtarla imzalanır; tanımlı değilse `~/.config/iss-apk/imza.keystore` kullanılır. Anahtar yoksa derleme durur; yenisi yalnızca `--setup` ya da `--new-key` ile üretilir. **Anahtar depoda tutulmaz; anahtar dosyasını ve yanındaki `.parola` dosyasını yedekleyin.** Android bir güncellemeyi ancak aynı anahtarla imzalanmışsa eskisinin üzerine kurar; başka bir anahtarla imzalanan paketi kurmadan önce telefondaki eski uygulamayı kaldırmak gerekir.
+- Betik Linux ve macOS’ta çalışır (Windows’ta WSL içinde). Paket, imza ve içerik denetimlerinden geçmeden `dist/` altına yazılmaz.
+- Sürüm adı ve sürüm kodu `package.json` içindeki `version` alanından türetilir (1.0.1 → 10001). Android, sürüm kodu daha küçük olan paketi kurulu uygulamanın üzerine kurmaz.
+- `android/test/` altındaki sınamalar sarmalayıcıyı Android’in kendi çatı sınıflarıyla (Robolectric; Android 8–16) çalıştırır: açılış, tam ekran, geri tuşu, dış bağlantılar, WebView işleminin çökmesinden kurtulma. Derleme betiği bunları derlemez; çalıştırma notu dosyanın başındadır.
 
 ## Denetimler
 
 ```bash
 node tools/validate-data.mjs   # metinlerin şeması, uzunlukları ve kimlik eşleşmeleri
-node tools/smoke.mjs           # uçtan uca tarayıcı testi (yerel sunucu açıkken; yaklaşık 12 dakika)
-node tools/touch-test.mjs      # telefon boyutunda dokunmatik test: sürükleme, kıstırma, çubuk, geri tuşu (yerel sunucu açıkken)
+node tools/smoke.mjs           # uçtan uca tarayıcı testi (yerel sunucu açıkken; yaklaşık 15 dakika)
+node tools/touch-test.mjs      # telefon boyutunda dokunmatik test: sürükleme, kıstırma, çubuk, geri tuşu, dikey ekran (yerel sunucu açıkken)
 ```
