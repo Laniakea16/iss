@@ -7,10 +7,10 @@ export const module = {
   facts: [
     'PMA-2 de Unity ile birlikte STS-88 görevinde (Aralık 1998) geldi; önce Unity’nin, 2001’den sonra Destiny’nin ileri kapağında mekik bağlantı noktası oldu.',
     'Kasım 2007’de Canadarm2 onu Harmony’nin ileri ucuna taktı; iki gün sonra Harmony ile birlikte Destiny’nin ileri kapağına yerleşti.',
-    'IDA-2, 18 Temmuz 2016’da SpaceX CRS-9 ile fırlatıldı ve 19 Ağustos 2016’da Jeff Williams ile Kate Rubins tarafından uzay yürüyüşüyle monte edildi.',
+    'IDA-2, 18 Temmuz 2016’da SpaceX CRS-9 ile fırlatıldı; 19 Ağustos 2016’da Jeff Williams ile Kate Rubins bir uzay yürüyüşünde onu yerine taktı.',
   ],
-  nurse: 'Tahliye gerekirse hasta bu tür bir geçitten kapsüle taşınır. Taşımadan önce yaşamsal bulguların, ilaçların ve kayıtların devredilmesi, hemşirelikteki hasta nakli sürecine çok benzer.',
-  didYouKnow: 'Crew Dragon, IDA-2’yi ilk kez 3 Mart 2019’da mürettebatsız deneme uçuşunda otomatik yanaşarak kullandı.',
+  nurse: 'Tahliye gerekirse hasta kapsüle bu tür bir geçitten geçer. Geçişten önce yaşamsal bulguların, ilaçların ve kayıtların devredilmesi, hemşirelikteki hasta nakli sürecine benzer.',
+  didYouKnow: 'Crew Dragon, IDA-2’ye ilk kez 3 Mart 2019’da, mürettebatsız deneme uçuşunda otomatik olarak kenetlendi.',
   sources: [
     { t: 'Wikipedia — Pressurized Mating Adapter', u: 'https://en.wikipedia.org/wiki/Pressurized_Mating_Adapter' },
     { t: 'Space.com (2007) — Space Station Astronauts Move Shuttle Docking Port', u: 'https://www.space.com/4625-space-station-astronauts-move-shuttle-docking-port.html' },
@@ -23,13 +23,13 @@ export default {
     name: 'PMA-2 tüneli',
     en: 'PMA-2 transfer tunnel',
     cat: 'sistem',
-    lead: 'Harmony ile Dragon arasındaki kısa, basınçlı tünel. Bir ucunda Harmony’nin kare kapağı, öbür ucunda IDA-2 üzerinden kapsüle açılan yuvarlak kapak var.',
+    lead: 'Harmony ile Dragon arasındaki kısa, basınçlı tünel. Bir ucunda Harmony’nin kare kapağı, öbür ucunda IDA-2 üzerinden kapsüle açılan yuvarlak kapak bulunur.',
     facts: [
       'Kütlesi yaklaşık 1.376 kg (3.033 lb) olarak bildirilmiştir.',
       'Aynı adaptör 1998’den beri üç farklı yerde durdu: Unity’nin ve Destiny’nin ileri kapağında, şimdi de Harmony’nin ileri ucunda.',
-      'Harmony’nin diğer ucu (zenit) için benzer bir geçit vardır: PMA-3 ve IDA-3.',
+      'Harmony’nin uzaya bakan (zenit) kapağında benzer bir geçit vardır: PMA-3 ve IDA-3.',
     ],
-    how: 'Kapsül IDA halkasına yanaşır, mandallar kapanır; sızdırmazlık kontrolü ve basınç eşitlemeden sonra mürettebat kapağı açar.',
+    how: 'Kapsül IDA halkasına kenetlenir ve mandallar kapanır; sızdırmazlık kontrolü ve basınç eşitlemeden sonra mürettebat kapağı açar.',
     nurse: 'Yeni gelen mürettebatın ilk saatleri, hemşirelikteki “kabul ve ilk değerlendirme” anına benzer: kimin neye ihtiyacı var, nelere bakılmalı, hangi bilgi devredilmeli.',
     sources: [
       { t: 'Wikipedia — Pressurized Mating Adapter', u: 'https://en.wikipedia.org/wiki/Pressurized_Mating_Adapter' },
@@ -40,10 +40,10 @@ export default {
     name: 'IDA-2 kenetlenme halkası',
     en: 'International Docking Adapter 2',
     cat: 'sistem',
-    lead: 'PMA-2’nin Dragon ucuna takılan halka. Ticari mürettebat araçlarının otomatik yanaşabilmesi için ortak bir arayüz sağlar.',
+    lead: 'PMA-2’nin Dragon ucuna takılan halka. Ticari mürettebat araçlarının otomatik kenetlenebilmesi için ortak bir arayüz sağlar.',
     facts: [
       'IDA-2, 18 Temmuz 2016’da SpaceX CRS-9 görevinde fırlatıldı.',
-      'İlk IDA’nın kaybı nedeniyle IDA-2, önce planlanan PMA-3 yerine PMA-2’ye takıldı.',
+      'İlk IDA 2015’te bir fırlatma kazasında kaybolduğu için IDA-2, önce planlanan PMA-3 yerine PMA-2’ye takıldı.',
       '19 Ağustos 2016’da Jeff Williams ile Kate Rubins uzay yürüyüşüyle monte etti; yürüyüş yaklaşık 5 saat 58 dakika sürdü. Güç ve veri kabloları da bağlandı.',
       'İkinci IDA (IDA-3) 2019’da Harmony’nin zenit kapısındaki PMA-3’e takıldı.',
     ],

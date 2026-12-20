@@ -9,11 +9,12 @@ export const module = {
     'CRS-21 ile fırlatıldı; Canadarm2 onu Tranquility’nin iskele tarafındaki kapağa bağladı.',
     'Küp uydular ve dış yükler için tasarlandı; Japon JEM hava kilidinin yaklaşık beş katı kapasite sunuyor.',
   ],
-  didYouKnow: 'Temmuz 2022’de Bishop’tan 600 lb’lik (≈ 270 kg) bir konteynerle çöp bırakma denemesi yapıldığı bildirildi; kaynaklar test kütlesinde ayrışıyor.',
+  didYouKnow: '2 Temmuz 2022’de Bishop’tan ilk kez bir çöp torbası bırakıldı. İçinde yaklaşık 78 kg atık vardı ve atmosfere girince yandı; torba yaklaşık 270 kg’a kadar atık alabiliyor.',
   sources: [
     { t: 'NASA — A New Doorway to Space', u: 'https://www.nasa.gov/humans-in-space/a-new-doorway-to-space' },
     { t: 'ISS National Laboratory — Nanoracks (Bishop) Airlock', u: 'https://issnationallab.org/?p=50240' },
     { t: 'eoPortal — ISS: Bishop Airlock Module', u: 'https://www.eoportal.org/satellite-missions/iss-bishop-airlock' },
+    { t: 'Space.com (2022) — Trash bag jettisoned from space station in waste-management first', u: 'https://www.space.com/trash-bag-jettisoned-space-station-nanoracks' },
   ],
 };
 
@@ -43,7 +44,7 @@ export default {
     lead: 'Küp uydular (CubeSat), standart küçük kutulara yerleştirilir ve uzaya bırakılır. Bishop, bu uyduların istasyondan çıkışını kolaylaştırmak için tasarlandı.',
     facts: [
       'Küp uydunun temel birimi “1U”dur: yaklaşık 10 cm’lik bir küp. Bir NanoRacks fırlatıcısı 6U’ya kadar uydu alır.',
-      'Bishop, küp uyduların yanında daha büyük uyduların bırakılmasına ve istasyonun içine/dışına kargo aktarılmasına olanak verir.',
+      'Bishop, küp uyduların yanında daha büyük uyduların bırakılmasına ve istasyonun içine ve dışına kargo aktarılmasına olanak verir.',
       'Modeldeki fırlatıcılar, tabla ve küp uydular temsilîdir; gerçek düzen kaynaklarda ayrıntılı verilmedi.',
     ],
     sources: [

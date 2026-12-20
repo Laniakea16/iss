@@ -12,7 +12,7 @@ export const module = {
     'İlk kenetlenme 28 Haziran 2010’da Soyuz TMA-19 ile yapıldı.',
   ],
   nurse: 'Bir hemşire için burası “lojistik modülü”: araçlarla gelen malzemenin ve numunelerin güvenle saklanması, bakımın sürekliliğinin ön koşuludur.',
-  didYouKnow: 'Rassvet “şafak” demektir. Bağlandığı Zarya’nın adı da “gün doğumu” anlamına gelir: iki modül adıyla gün doğumunu anar.',
+  didYouKnow: 'Rassvet “şafak” demektir. Bağlandığı Zarya’nın adı da “gün doğumu” anlamına gelir: iki modülün adı da günün doğuşunu anlatır.',
   sources: [
     { t: 'NASA — Rassvet Mini-Research Module', u: 'https://www.nasa.gov/international-space-station/rassvet-mini-research-module' },
     { t: 'Wikipedia — Rassvet (ISS module)', u: 'https://en.wikipedia.org/wiki/Rassvet_(ISS_module)' },
@@ -32,7 +32,7 @@ export default {
       'Soyuz ve Progress’in kenetlenebildiği kapı, kargo geçişini kolaylaştırır.',
       'Tek bir kargo transfer çantası (CTB) yaklaşık 50 × 42 × 25 cm’dir; yarım, çift ve üç katlı boyları da vardır.',
     ],
-    how: 'Ağırlıksızlıkta eşya uçar. Çantalar cırt cırt, elastik bağ ve ağlarla duvara bağlanır; etiketler (ГРУЗ kargo, ОТХОДЫ atık) içeriği gösterir.',
+    how: 'Ağırlıksızlıkta eşya süzülür. Çantalar cırt cırt, elastik bağ ve ağlarla duvara bağlanır; etiketler (ГРУЗ kargo, ОТХОДЫ atık) içeriği gösterir.',
     nurse: 'Düzenli stok ve etiketleme, hasta güvenliğinin sessiz bir parçasıdır: doğru malzemeyi çabuk bulmak, kısıtlı bir ortamda bakımın hızını belirler.',
     sources: [
       { t: 'NASA — Rassvet Mini-Research Module', u: 'https://www.nasa.gov/international-space-station/rassvet-mini-research-module' },
@@ -47,10 +47,10 @@ export default {
     facts: [
       'Tasarım açıklamalarına göre sekiz iş istasyonu vardır: eldivenli kabin, iki kuluçka (termostat) birimi (yüksek ve düşük sıcaklık) ve titreşimden korunan platform.',
       'NASA’nın tarifine göre dört iş istasyonu daha, yükleri raflara ve katlanır kızaklara takmak için mekanik adaptörlerle donatılmıştır.',
-      'Rusça kaynaklı bir açıklamaya göre eldivenli kabin steril, tehlikeli veya akışkan maddeler içindir; hava arıtma oranı %99,9’dur (doğrulanmamış).',
+      'Rusça kaynaklı bir açıklamaya göre eldivenli kabin steril, tehlikeli veya akışkan maddelerle çalışmak içindir.',
     ],
     how: 'Araştırmacı ellerini kabinin ön yüzündeki lastik eldivenlere sokar. Deney kabin içinde kalır; maddeler kabin havasına karışmaz, kabin havası da deneye bulaşmaz.',
-    nurse: 'Eldivenli kabin, mikrobiyoloji ve ilaç hazırlığında kullanılan güvenlik kabinlerinin uzaydaki kuzenidir. Temiz alan, kontaminasyondan kaçınma ve eldivenli teknik, hemşirenin aseptik tekniğiyle aynı ilkeye dayanır.',
+    nurse: 'Eldivenli kabin, mikrobiyoloji ve ilaç hazırlığında kullanılan güvenlik kabinlerinin uzaydaki karşılığıdır. Temiz alan, kontaminasyondan kaçınma ve eldivenli teknik, hemşirenin aseptik tekniğiyle aynı ilkeye dayanır.',
     sources: [
       { t: 'Phys.org (2010) — A new “dawn” in space', u: 'https://phys.org/news/2010-05-dawn-space.html' },
       { t: 'Astronomy.com (2010) — Shuttle Atlantis bringing a new “dawn” for space station science', u: 'https://www.astronomy.com/space-exploration/shuttle-atlantis-bringing-a-new-dawn-for-space-station-science/' },
@@ -61,18 +61,19 @@ export default {
     name: 'Nadir kenetlenme noktası',
     en: 'Docking port · Стыковочный узел',
     cat: 'sistem',
-    lead: 'Rassvet’in alt ucundaki kapı: Soyuz ve Progress araçları buraya kenetlenir. Modelde kapak kapalıdır; gerçekte portta bir araç bulunabilir.',
+    lead: 'Rassvet’in alt ucundaki kapı: Soyuz ve Progress araçları buraya kenetlenir. Modelde kapak kapalıdır; gerçekte burada çoğu zaman bir araç kenetlidir.',
     facts: [
       'NASA’ya göre Rassvet, Rus bölümüne Soyuz ve Progress için dördüncü kenetlenme noktasını kazandırdı.',
       'İlk kenetlenme 28 Haziran 2010’da Soyuz TMA-19 ile yapıldı.',
-      'Yaygın uygulamada Soyuz Rassvet ve Prichal’e, Progress ise Zvezda’nın arkasına ve Poisk’e kenetlenir.',
-      'Aralık 2026’da bir izleme sitesi, Rassvet’te Progress MS-36 bulunduğunu bildirdi (tek kaynak; doğrulanmamış).',
+      'Soyuz genellikle Rassvet’e ve Prichal’a, Progress ise Zvezda’nın kıç noktasına ve Poisk’e kenetlenir; istisnalar olur.',
+      'Progress MS-36 kargo aracı 26 Kasım 2026’da Rassvet’e kenetlendi (Roscosmos, Interfax’a göre).',
     ],
     nurse: 'Mürettebat değişimi ve acil tahliye kenetlenme noktalarında başlar. Soyuz, istasyondan ayrıldıktan yaklaşık 3,5 saat sonra yere iner; bu, iniş sonrası bakımın ilk saatlerinin önceden planlanması demektir.',
     sources: [
       { t: 'NASA — Rassvet Mini-Research Module', u: 'https://www.nasa.gov/international-space-station/rassvet-mini-research-module' },
       { t: 'Wikipedia — Russian Orbital Segment', u: 'https://en.wikipedia.org/wiki/Russian_Orbital_Segment' },
-      { t: 'ESA — Dönüş yolculuğu (Proxima)', u: 'https://m.esa.int/Our_Activities/Human_Spaceflight/Proxima/The_return_home' },
+      { t: 'ESA — Proxima: The return home', u: 'https://m.esa.int/Our_Activities/Human_Spaceflight/Proxima/The_return_home' },
+      { t: 'Interfax (2026) — Грузовой корабль «Прогресс МС-36» пристыковался к МКС', u: 'https://www.interfax.ru/world/1131603' },
     ],
   },
 };

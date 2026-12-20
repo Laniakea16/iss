@@ -8,9 +8,9 @@ export const module = {
     'Önce MPLM adlı bir kargo taşıyıcısıydı; kalıcı modüle dönüştürülüp Mart 2011’de Unity’nin nadir kapağına bağlandı.',
     '27 Mayıs 2015’te Canadarm2 ile Tranquility’nin ileri kapağına taşındı; bu hamle Unity’nin nadir kapağını kargo araçlarına açtı.',
     'Taşınmadan önce yedek parça, sarf malzeme ve atık depoluyordu; sonrasında depo ve hijyen için kullanıldığı bildiriliyor.',
-    'Rafların iç düzeni kaynaklarda yayımlanmış değil; modeldeki çanta ve raf yerleşimi temsilîdir.',
+    'Rafların iç düzeni kaynaklarda yayımlanmadı; modeldeki çanta ve raf yerleşimi temsilîdir.',
   ],
-  nurse: 'Duşun olmadığı bir istasyonda hijyen köşesi de bir bakım alanıdır: cilt, ağız ve el bakımı burada yapılır. Depo ise sarf malzeme yönetimidir: ne, nerede, ne kadar kaldı?',
+  nurse: 'Duşun olmadığı bir istasyonda hijyen köşesi de bir bakım alanıdır: cilt, ağız ve el bakımı burada yapılır. Depo ise sarf malzeme yönetimidir: neyin nerede ve ne kadar kaldığını bilmek.',
   didYouKnow: 'Donatello adlı kardeş modül hiç uçmadı; bazı parçaları Leonardo’nun kalıcı modüle dönüştürülmesinde kullanıldı.',
   sources: [
     { t: 'ASI — Permanent Multipurpose Module (PMM)', u: 'https://www.asi.it/en/life-in-space/international-space-station/pmm/' },
@@ -24,14 +24,14 @@ export default {
     name: 'Hijyen köşesi',
     en: 'Personal hygiene area',
     cat: 'yasam',
-    lead: 'ISS’te duş yok. PMM’de yıkanma; durulama gerektirmeyen şampuan, ıslak havlu ve çok az suyla yapılır.',
+    lead: 'ISS’te duş yok. PMM’de yıkanma, durulama gerektirmeyen şampuan, ıslak havlu ve çok az suyla yapılır.',
     facts: [
       'ISS’te duş yok. Yıkanmak için durulamasız sabun, yıkama bezi ve ıslak havlu kullanılır.',
       'Diş macunu yutulabilir ya da havluya tükürülür.',
       'Elektrikli tıraş makineleri kılları yakalar; saç kesme makinesi vakumludur.',
       'Bir mikrobiyom çalışmasına (Cell, 2025) göre vücut ve yüz yıkama ile diş fırçalama PMM’de yapılıyor.',
     ],
-    nurse: 'Cilt ve ağız bakımı temel hemşirelik gözlemidir. Uçuşta döküntü, bildirilen bağışıklıkla ilişkili olayların başında geliyor (Crucian, 2016: yılda 1,12 döküntü). Cildi izlemek, hijyen sorusunun bir parçasıdır.',
+    nurse: 'Cilt ve ağız bakımı temel hemşirelik gözlemidir. Uçuşta döküntü, bildirilen bağışıklıkla ilişkili olayların başında geliyor (Crucian ve ark., 2016: kişi başına uçuş yılında 1,12 döküntü olayı). Cildi izlemek, hijyen sorusunun bir parçasıdır.',
     didYouKnow: 'Durulamasız şampuan başlangıçta yatalak hastalar için üretilmişti: uzay, yatak başı bakım çözümlerinden doğrudan yararlanıyor.',
     sources: [
       { t: 'Kanada Uzay Ajansı — Personal hygiene in space', u: 'https://www.asc-csa.gc.ca/eng/astronauts/living-in-space/personal-hygiene-in-space.asp' },
@@ -60,7 +60,7 @@ export default {
     name: 'Atık torbaları',
     en: 'Trash bags · waste awaiting disposal',
     cat: 'yasam',
-    lead: 'Atık torbalarda saklanır ve ayrılan bir kargo aracıyla gönderilir. Leonardo, Tranquility’ye taşınmadan önce atık da depoluyordu; model bu sahneyi temsilî gösterir.',
+    lead: 'Atıklar torbalarda saklanır ve istasyondan ayrılan bir kargo aracıyla uzaklaştırılır. Leonardo, Tranquility’ye taşınmadan önce atık da depoluyordu; model bu sahneyi temsilî gösterir.',
     facts: [
       'Katı atık tek kullanımlık torbalarda toplanır ve ayrılan kargo araçlarıyla (Progress, Cygnus) atmosferde yakılır; bir kısmı testler için Dünya’ya döner.',
       'Dört kişilik bir mürettebat yılda yaklaşık 2.500–2.600 kg çöp üretir.',
@@ -101,7 +101,7 @@ export default {
       'Rafların tam içeriği yayımlanmış kaynaklarda bulunmuyor; modeldeki kutular ve parçalar temsilîdir.',
       '2024’te idrar işleme ünitesinin iki pompası bozulunca mürettebat, iki arızalı pompadan çalışan bir pompa kurdu.',
     ],
-    nurse: 'Bakım zincirinde “yedek” hayatidir: ilaç, sarf malzeme ve cihaz stoğu, bir olay anında bakımın sürmesini sağlar. Stok sayımı, son kullanma tarihi ve yerine koyma, hemşirelikte de gündelik işlerdir.',
+    nurse: 'Bakım zincirinde “yedek” hayatidir: ilaç, sarf malzeme ve cihaz stoku, bir olay anında bakımın sürmesini sağlar. Stok sayımı, son kullanma tarihi ve yerine koyma, hemşirelikte de gündelik işlerdir.',
     sources: [
       { t: 'Williamson ve Wilson (2026) — UPA purge pump performance recovery (ICES)', u: 'https://doi.org/10.32865/2346/109058' },
       { t: 'ASI — Permanent Multipurpose Module (PMM)', u: 'https://www.asi.it/en/life-in-space/international-space-station/pmm/' },
@@ -111,7 +111,7 @@ export default {
     name: 'Leonardo levhası',
     en: 'Leonardo nameplate',
     cat: 'bilim',
-    lead: 'Modül, İtalyan Rönesans dehası Leonardo da Vinci’nin adını taşır. Duvardaki levha (modelde temsilî) onun “Vitruvius Adamı” çizimine gönderme yapar.',
+    lead: 'Modül, İtalyan Rönesans dehası Leonardo da Vinci’nin adını taşır. Modeldeki levha temsilîdir ve onun “Vitruvius Adamı” çizimine gönderme yapar; gerçek modülde böyle bir levha belgelenmedi.',
     facts: [
       'Leonardo, Raffaello ve Donatello adlı üç Çok Amaçlı Lojistik Modülü (MPLM) İtalya’da üretildi; Donatello hiç uçmadı.',
       'MPLM olarak mekik uçuşlarıyla kargo taşıdı; İtalyan yüklenici Thales Alenia Space’in dönüştürmesiyle kalıcı modül (PMM) oldu.',

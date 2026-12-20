@@ -7,12 +7,12 @@ export const module = {
   lead: 'Rus uzay yürüyüşlerinin kapısı. Zvezda’nın tepesindeki bu küçük modülde Orlan giysileri hazırlanır; yürüyüş sırasında modülün basıncı düşürülür.',
   facts: [
     '10 Kasım 2009’da özel donatılmış bir Progress aracıyla fırlatıldı; 12 Kasım’da Zvezda’nın zenit portuna kenetlendi.',
-    'İlk adı “Kenetlenme Bölmesi 2” idi ve Pirs’e neredeyse aynıdır. Pirs ayrılınca Rus bölümünün hava kilidi oldu.',
+    'İlk adı “Kenetlenme Bölmesi 2” idi; yapısı Pirs’le neredeyse aynıdır. Kasım 2020’den beri Rus bölümünün hava kilidi olarak kullanılıyor; Pirs Temmuz 2021’de ayrıldı.',
     'İki kenetlenme portu ve iki uzay yürüyüşü çıkış kapağı vardır.',
     'Uzay yürüyüşü sırasında modülün basıncı düşürüldüğünden, ona kenetli Soyuz’a geçiş kapanır.',
   ],
-  nurse: 'Uzay yürüyüşü, tıbbi açıdan en riskli iş günlerinden biridir; el yaralanmaları bunun örneğidir. Hemşire gözüyle hava kilidi, bir “işlem öncesi hazırlık odası” gibidir: kontrol, giysi ve ekip hazır olmadan kapı açılmaz.',
-  didYouKnow: 'Poisk, adı “arama, keşif” anlamına gelen modüldür. Hava kilidi olarak ilk kez 18 Kasım 2020’deki Rus uzay yürüyüşünde kullanıldı.',
+  nurse: 'Uzay yürüyüşü, tıbbi açıdan en riskli iş günlerinden biridir; el yaralanmaları bu riskin bilinen bir örneğidir. Hemşire gözüyle hava kilidi, bir “işlem öncesi hazırlık odası” gibidir: kontrol, giysi ve ekip hazır olmadan kapı açılmaz.',
+  didYouKnow: 'Poisk adı Rusçada “arama, keşif” anlamına gelir. Modül hava kilidi olarak ilk kez 18 Kasım 2020’deki Rus uzay yürüyüşünde kullanıldı.',
   sources: [
     { t: 'NASA — Poisk Mini-Research Module 2', u: 'https://www.nasa.gov/mission_pages/station/structure/elements/poisk-mini-research-module-2' },
     { t: 'Wikipedia — Poisk (ISS module)', u: 'https://en.wikipedia.org/wiki/Poisk_(ISS_module)' },
@@ -31,13 +31,13 @@ export default {
     facts: [
       'Sırt ünitesi, taşınabilir yaşam destek sisteminin tamamını barındıran büyük bir kapaktır; giysiye bu kapaktan girilir.',
       'Orlan-MKS’nin bağımsız çalışma süresi yaklaşık 7 saattir; kütlesi yaklaşık 110 kg’dır (kaynaklara göre 110–120 kg).',
-      'Giysi içindeki çalışma basıncı yaklaşık 40 kPa’dır (5,8 psi): deniz seviyesi basıncının yaklaşık %40’ı.',
-      'Mavi ve kırmızı şeritler giyeni ayırt etmeyi kolaylaştırır. Gelenek olarak mavi şeritlilere çift, kırmızılara tek üretim numarası verilir.',
+      'Giysi içindeki çalışma basıncı yaklaşık 40 kPa’dır (5,8 psi): deniz düzeyi basıncının yaklaşık %40’ı.',
+      'Mavi ve kırmızı şeritler giyeni ayırt etmeyi kolaylaştırır. Geleneksel olarak mavi şeritlilere çift, kırmızılara tek üretim numarası verilir.',
       'Bir teknik özet, hizmet ömrünü yaklaşık 6 yıl veya 15–20 uzay yürüyüşü olarak verir.',
     ],
     how: 'Sırt kapağı açıkken giyen giysiye süzülür; kapak kapanınca sırt ünitesi (yaşam destek sistemi) giysiyle tek parça olur. Bir kaynağa göre giyinme yaklaşık beş dakika sürer.',
     nurse: 'Basıncı düşük, kapalı bir giysi içinde saatlerce kalmak; susuzluk, ter, ısı ve basınç noktaları demektir. Hemşire gözüyle el yaralanmaları (uzay yürüyüşünde kas-iskelet yaralanmaları en sık elde görülür), cilt bütünlüğü ve sıvı dengesi izlenir.',
-    didYouKnow: 'NASA arşivinde, Mir’deki Mir-23 görevinde mavi şeritli (Jerry Linenger) ve kırmızı şeritli (Vasily Tsibliev) Orlan giysileriyle çekilmiş uzay yürüyüşü fotoğrafları var.',
+    didYouKnow: 'NASA arşivinde, Mir’deki Mir-23 görevinde mavi şeritli (Jerry Linenger) ve kırmızı şeritli (Vasili Tsibliyev) Orlan giysileriyle çekilmiş uzay yürüyüşü fotoğrafları bulunur.',
     sources: [
       { t: 'Wikipedia — Orlan space suit', u: 'https://en.wikipedia.org/wiki/Orlan_space_suit' },
       { t: 'RussianSpaceWeb — Orlan-MKS', u: 'https://www.russianspaceweb.com/orlan_mks.html' },
@@ -50,12 +50,12 @@ export default {
     cat: 'guvenlik',
     lead: 'Poisk’in iki yan kapağı. Uzay yürüyüşüne çıkanlar buradan dışarı süzülür. Kapaklar yaklaşık 1 m çapındadır ve içeri doğru açılır; modelde kapalıdır.',
     facts: [
-      'Poisk’te iki çıkış kapağı vardır; her biri yaklaşık 1 m çapındadır ve içeriye doğru açılır.',
+      'Poisk’te iki çıkış kapağı vardır; her biri yaklaşık 1 m çapındadır ve içeri doğru açılır.',
       'Bu kapaklar, modülün iki kenetlenme portundan ayrıdır.',
       'Modül Kasım 2020’den beri Rus bölümünün hava kilidi olarak kullanılıyor; öncesinde yalnızca Soyuz ve Progress için bir kenetlenme noktasıydı.',
       'Uzay yürüyüşü sırasında Poisk’in basıncı düşürülür; bu süre boyunca ona kenetli Soyuz’a geçilemez.',
     ],
-    nurse: 'Hava kilidi bir geçiş alanıdır: basınç, giysi ve ekip hazır olmadan kapak açılmaz. Hemşire gözüyle bu, işlem öncesi “zaman aşımı” (time-out) kontrolüne benzetilebilir: işe başlamadan önce herkes aynı noktada buluşur.',
+    nurse: 'Hava kilidi bir geçiş alanıdır: basınç, giysi ve ekip hazır olmadan kapak açılmaz. Hemşire gözüyle bu, ameliyat öncesi “time-out” (cerrahi mola) kontrolüne benzetilebilir: işe başlamadan önce herkes aynı noktada buluşur.',
     sources: [
       { t: 'Wikipedia — Poisk (ISS module)', u: 'https://en.wikipedia.org/wiki/Poisk_(ISS_module)' },
       { t: 'NASA — Poisk Mini-Research Module 2', u: 'https://www.nasa.gov/mission_pages/station/structure/elements/poisk-mini-research-module-2' },
@@ -72,7 +72,7 @@ export default {
       'Orlan-MKS’nin çalışma basıncı yaklaşık 40 kPa olduğundan, giysinin sızdırmazlığı ve basıncı çıkıştan önce kontrol edilir.',
       'Giysiler modülde hazırlanır; uzay yürüyüşlerinde Poisk’in basıncı düşürülür.',
     ],
-    nurse: 'Giysi hazırlığı, cerrahi el yıkama ve önlük giyme törenine benzer: sıra, kontrol ve ekip desteği. Panel, işlem öncesi donanım doğrulamasının uzaydaki karşılığıdır.',
+    nurse: 'Giysi hazırlığı, cerrahi el yıkama ve önlük giyme sürecine benzer: sıra, kontrol ve ekip desteği. Panel, işlem öncesi donanım doğrulamasının uzaydaki karşılığıdır.',
     sources: [
       { t: 'NASA — Expedition 68 uçuş mühendisi Anna Kikina (Orlan giysisi fotoğrafı)', u: 'https://www.nasa.gov/image-article/expedition-68-flight-engineer-anna-kikina-2' },
       { t: 'RussianSpaceWeb — Orlan-MKS', u: 'https://www.russianspaceweb.com/orlan_mks.html' },
@@ -86,14 +86,14 @@ export default {
     lead: 'Poisk’in tepesindeki kapı: Progress ve Soyuz araçlarının kenetlenme yeri. Modelde kapak kapalıdır.',
     facts: [
       'Poisk, Zvezda’nın zenit (Dünya’dan uzağa bakan) portundadır. Yaygın uygulamada Progress buraya ve Zvezda’nın arkasına kenetlenir.',
-      'Modül başlangıçta Pirs’in ikizi olarak bir kenetlenme bölmesi olarak tasarlandı.',
-      'Eylül 2026’dan beri portta Progress MS-35 bulunduğu bildirildi (tek izleme sitesi; doğrulanmamış).',
+      'Modül başlangıçta Pirs’in ikizi, bir kenetlenme bölmesi olarak tasarlandı.',
+      '19 Eylül 2026’da Progress MS-35 (NASA adıyla Progress 96) bu porta kenetlendi; yaklaşık beş ay kalması planlanıyordu.',
     ],
-    nurse: 'Kargo araçları, ilaç ve sarf malzemesinin istasyona ulaştığı kapıdır. Tıbbi kitlerin Progress gibi araçlarla yenilenmesi, hemşirelik lojistiğinin uzaydaki karşılığıdır.',
+    nurse: 'Kargo araçları yiyecek, su, ilaç ve sarf malzemesini istasyona taşır. Malzemenin zamanında ve eksiksiz ulaşmasını planlamak, hastanedeki ilaç ve malzeme lojistiğine benzer.',
     sources: [
       { t: 'Wikipedia — Russian Orbital Segment', u: 'https://en.wikipedia.org/wiki/Russian_Orbital_Segment' },
       { t: 'Wikipedia — Poisk (ISS module)', u: 'https://en.wikipedia.org/wiki/Poisk_(ISS_module)' },
-      { t: 'Hailey ve ark. (2011, NASA) — Evaluating the Medical Kit System for the ISS', u: 'https://ntrs.nasa.gov/api/citations/20110010924/downloads/20110010924.pdf' },
+      { t: 'Spaceflight Now (2026) — Russian Progress cargo ship arrives at International Space Station', u: 'https://spaceflightnow.com/2026/09/19/russian-progress-cargo-ship-arrives-at-international-space-station/' },
     ],
   },
 };

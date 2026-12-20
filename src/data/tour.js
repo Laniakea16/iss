@@ -58,7 +58,7 @@ export const TOUR = [
   },
   {
     kicker: 'Hemşirelik gözüyle', title: 'Kemiğin ve kasın ilacı: egzersiz',
-    text: 'Ağırlık taşıyan kemikler yükten kurtulunca, önlem alınmazsa ayda yaklaşık %1–1,5 oranında mineral yoğunluğu kaybedebilir. Karşı önlem, haftada altı gün ve günde yaklaşık iki saat egzersizdir: ARED ile direnç egzersizi, T2 koşu bandında koşu, CEVIS ile bisiklet.',
+    text: 'Ağırlık taşıyan kemikler yükten kurtulunca, önlem alınmazsa ayda yaklaşık %1–1,5 oranında mineral yoğunluğu kaybedebilir. Karşı önlem, haftada altı gün, hazırlık dâhil günde 2,5 saate varan egzersizdir: ARED ile direnç egzersizi, T2 koşu bandında koşu, CEVIS ile bisiklet.',
     go: { nurse: true, task: 'egzersiz' },
   },
   {

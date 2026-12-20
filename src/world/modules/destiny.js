@@ -29,7 +29,7 @@ export function build(ctx) {
   ctx.rack('S', 1, { style: 'stowage', seed: 1, label: false });
   ctx.rack('S', 5, { style: 'stowage', seed: 2, label: false });
 
-  // ── MSG: Mikro Yerçekimi Bilim Eldiven Kutusu (LAB1S2) ──
+  // ── MSG: Mikro Yer Çekimi Bilim Eldiven Kutusu (LAB1S2) ──
   {
     const g = ctx.rack('S', 2, { style: 'blank', seed: 1, label: 'LAB1S2' });
     const yc = 0.3, gl = C(0x2b5aa0, 0.9);

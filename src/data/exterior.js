@@ -8,10 +8,10 @@ export const PARTS = {
     lead: 'İstasyonun omurgası: modüllere dik uzanan uzun kafes yapı. Güneş kanatlarını, radyatörleri, robot kolun rayını ve dış deneyleri taşır.',
     facts: [
       '11 segmentten oluşur: sancak tarafında S0, S1, S3, S4, S5, S6; iskele tarafında P1, P3, P4, P5, P6.',
-      'Uzunluğu kaynağa göre 94 ile 109 m arasında verilir; fark, neyin ölçüme katıldığından kaynaklanıyor.',
+      'İstasyon uçtan uca yaklaşık 109 m’dir. NASA’nın güncel sayfası kafes kirişin boyunu yaklaşık 94 m verir; eski NASA belgelerinde 109 m geçer.',
       'Merkezdeki S0, 11 Nisan 2002’de (STS-110) Destiny’nin üstüne yerleştirildi; kirişin elektrik ve soğutma hatları modüllere buradan bağlanır.',
       'İlk parça Z1, Ekim 2000’de geldi. P6 önce Z1’in üstüne kuruldu, Ekim 2007’de kirişin iskele ucuna taşındı.',
-      'Kirişteki dört ExPRESS lojistik taşıyıcısı (ELC) toplam 8 dış yük yeri sunar: yedek parçalar ve deneyler uzayın açık ortamında durur.',
+      'Kirişteki dört EXPRESS lojistik taşıyıcısı (ELC) toplam 8 dış yük yeri sunar: yedek parçalar ve deneyler uzayın açık ortamında durur.',
     ],
     didYouKnow: 'Kozmik ışın dedektörü AMS-02, sancak tarafındaki S3 segmentinin üstünde durur.',
     sources: [
@@ -32,17 +32,17 @@ export const PARTS = {
       'Güneş paneli segmentlerinde ayrıca güç sistemini soğutan daha küçük fotovoltaik radyatörler vardır.',
       'NASA’ya göre 2008’de yüzey kaplaması soyulan bir radyatör sistemden ayrılmıştı; Ocak 2025’te yeniden devreye alındı.',
     ],
-    nurse: 'Amonyak, istasyonun üç büyük acil durumundan biri olan zehirli atmosferin tipik örneğidir: dış soğutma hattından kabine sızması, maskeli acil durum prosedürlerini başlatır. Isı kontrolü konforu da belirler; kabinde hedeflenen bağıl nem %40–75’tir.',
+    nurse: 'Amonyak, istasyonun üç büyük acil durumundan biri olan zehirli atmosferin tipik örneğidir: dış soğutma hattından kabine sızması, maskeli acil durum prosedürlerini başlatır. Isı ve nem kontrolü konforu da belirler; kabinde hedeflenen bağıl nem %40–75’tir.',
     sources: [
       { t: 'NASA — ISS Active Thermal Control System overview', u: 'https://www.nasa.gov/wp-content/uploads/2021/02/473486main_iss_atcs_overview.pdf' },
-      { t: 'Wikipedia — External Active Thermal Control System', u: 'https://en.wikipedia.com/wiki/External_Active_Thermal_Control_System' },
+      { t: 'Wikipedia — External Active Thermal Control System', u: 'https://en.wikipedia.org/wiki/External_Active_Thermal_Control_System' },
       { t: 'NASA NTRS (2026) — ISS radiator face sheet (ICES)', u: 'https://ntrs.nasa.gov/citations/20260002946' },
     ],
   },
   solar: {
     name: 'Güneş kanatları ve iROSA',
     en: 'Solar Array Wings · ISS Roll-Out Solar Arrays',
-    lead: 'İstasyonun ana enerji kaynağı. Kirişin iki ucundaki dört çift büyük kanadın önüne 2021’den beri adı gibi rulo hâlinde açılan iROSA panelleri ekleniyor.',
+    lead: 'İstasyonun ana enerji kaynağı. Kirişin iki ucundaki dört çift büyük kanadın önüne 2021–2026 arasında, adından da anlaşılacağı gibi rulo hâlinde açılan iROSA panelleri eklendi.',
     facts: [
       'Sekiz büyük kanadın her biri yaklaşık 35 m uzunluğunda; kanatların uçtan uca açıklığı yaklaşık 73 m.',
       'Sekiz iROSA eski kanatların önüne takıldı: ilk çift Haziran 2021’de, sekizincisi ve sonuncusu 5 Kasım 2026’daki uzay yürüyüşünde.',
@@ -84,12 +84,12 @@ export const PARTS = {
     lead: 'Kafes kirişin üstünde duran bir parçacık fiziği dedektörü. Kozmik ışınları tek tek kaydeder; karşı madde ve karanlık madde izi arar.',
     facts: [
       '16 Mayıs 2011’de Endeavour’un son uçuşu STS-134 ile fırlatıldı, 19 Mayıs’ta S3 segmentine yerleştirildi.',
-      'Kütlesi yaklaşık 8,5 ton (NASA: 18.739 lb). Samuel Ting önderliğindeki işbirliğinde 16 ülkeden 600’ü aşkın kişi çalışıyor.',
+      'Kütlesi kaynağa göre yaklaşık 6,7–7,5 ton. Samuel Ting önderliğindeki uluslararası işbirliğinde yaklaşık 600 fizikçi çalışıyor.',
       '2025’e kadar 250 milyardan fazla kozmik ışın olayı kaydetti.',
       'Soğutma pompaları yıpranınca Luca Parmitano ve Andrew Morgan, Kasım 2019–Ocak 2020’de dört uzay yürüyüşüyle yeni bir soğutma sistemi taktı.',
       'Yeni silikon izleyici katmanı (Layer-0) algılama kabulünü yaklaşık %300 artıracak; INFN’ye göre fırlatma 2027’de.',
     ],
-    nurse: 'AMS’nin saydığı yüksek enerjili çekirdekler, zırhlanması en zor doz bileşeni olan galaktik kozmik ışınların parçasıdır. Retinadan geçen tek bir çekirdek, astronotların gözleri kapalıyken gördüğü ışık çakmalarının en güçlü açıklamasıdır.',
+    nurse: 'AMS’nin saydığı yüksek enerjili çekirdekler, zırhlanması en zor doz bileşeni olan galaktik kozmik ışınların parçasıdır. Astronotların gözleri kapalıyken gördüğü ışık çakmalarının bu parçacıklardan kaynaklandığı düşünülür; gözde nasıl oluştukları ise hâlâ tartışmalıdır.',
     didYouKnow: 'Kozmik ışınlardaki pozitron oranı 10 GeV’in üzerinde beklenmedik biçimde artıyor; kaynağı karanlık madde mi pulsarlar mı, henüz bilinmiyor.',
     sources: [
       { t: 'NASA — Alpha Magnetic Spectrometer (AMS-02)', u: 'https://www.nasa.gov/international-space-station/alpha-magnetic-spectrometer-ams-02/' },
@@ -97,6 +97,7 @@ export const PARTS = {
       { t: 'ESA (2020) — Cosmic records', u: 'https://www.esa.int/media/cosmic-records' },
       { t: 'INFN (Temmuz 2026) — AMS Upgrade ready for space', u: 'https://www.infn.it/en/international-space-station-ams-upgrade-ready-for-space/' },
       { t: 'Physics World — AMS confirms positron excess', u: 'https://physicsworld.com/a/ams-confirms-positron-excess/' },
+      { t: 'Wikipedia — Alpha Magnetic Spectrometer', u: 'https://en.wikipedia.org/wiki/Alpha_Magnetic_Spectrometer' },
     ],
   },
   'kibo-ef': {
@@ -134,7 +135,7 @@ export const PARTS = {
       { t: 'ESA — The return home (Soyuz iniş zaman çizelgesi)', u: 'https://m.esa.int/Our_Activities/Human_Spaceflight/Proxima/The_return_home' },
       { t: 'ESA — The Russian Soyuz spacecraft', u: 'https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/The_Russian_Soyuz_spacecraft' },
       { t: 'Smithsonian NASM — Soyuz Kazbek koltuk astarı', u: 'https://airandspace.si.edu/es/collection-objects/couch-liner-anti-gravity-kazbek-u-norman-thagard/nasm_A19970070000' },
-      { t: 'Lee ve ark. (2025) J Appl Physiol — İniş sonrası kompresyon giysileri (PMID 40338620)', u: 'https://doi.org/10.1152/japplphysiol.00646.2024' },
+      { t: 'Lee ve ark. (2025) J Appl Physiol — Cardiovascular responses to standing with and without lower body compression garments after long-duration spaceflight', u: 'https://doi.org/10.1152/japplphysiol.00646.2024' },
       { t: 'Wikipedia — Soyuz MS-28', u: 'https://en.wikipedia.org/wiki/Soyuz_MS-28' },
     ],
   },
@@ -165,13 +166,14 @@ export const PARTS = {
       'Cygnus XL sürümünün kargo modülü 1,6 m daha uzundur ve yaklaşık %33 daha fazla yük taşır.',
       'Ayrıldıktan sonra mürettebatın doldurduğu çöple birlikte kontrollü biçimde atmosfere girer ve yanar.',
       'Yeni nesil UWMS tuvaleti (NG-14, 2020), Astrobee robotları (NG-11) ve Columbus’taki CASA uyku kabini (NG-15) Cygnus’la geldi.',
-      'NASA, istasyonu Cygnus’un motoruyla yükseltmeyi de denedi; bu iş için resmî olarak onaylı araç Progress’tir.',
+      'Cygnus da istasyonu yükseltebilir: ilk tam yükseltmeyi Haziran 2022’de NG-17 göreviyle yaptı. Kargo Dragon da 2024’ten beri bu işi yapabiliyor.',
     ],
     sources: [
       { t: 'NASA blog (13 Nisan 2026) — Canadarm2 installs Cygnus XL to Unity', u: 'https://www.nasa.gov/blogs/spacestation/2026/04/13/canadarm2-installs-cygnus-xl-cargo-craft-to-unity-module/' },
       { t: 'NASA blog (2023) — Robotic arm releases Cygnus from station', u: 'https://www.nasa.gov/blogs/spacestation/2023/12/22/robotic-arm-releases-cygnus-from-station-2' },
       { t: 'Wikipedia — Cygnus (spacecraft)', u: 'https://en.wikipedia.org/wiki/Cygnus_(spacecraft)' },
       { t: 'Universe Today — Cygnus boosts the ISS for the first time', u: 'https://www.universetoday.com/articles/cygnus-boosts-the-international-space-station-for-the-first-time-nasa-can-now-potentially-keep-the-station-aloft-without-russias-progress-spacecraft' },
+      { t: 'NASA blog (8 Kasım 2024) — Dragon spacecraft boosts station for first time', u: 'https://www.nasa.gov/blogs/spacestation/2024/11/08/dragon-spacecraft-boosts-station-for-first-time' },
     ],
   },
   pma3: {
