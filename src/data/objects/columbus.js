@@ -1,2 +1,230 @@
-// columbus modülündeki nesnelerin bilgi kartları.
-export default {};
+// Columbus (ESA laboratuvarı): modül kartı + modüldeki nesnelerin bilgi kartları.
+// Modül kartı alanları: name, en, meta [[etiket, değer]], lead, facts[], nurse, didYouKnow, sources[{t,u}]
+export const module = {
+  name: 'Columbus',
+  en: 'ESA’nın istasyon laboratuvarı — insan fizyolojisi, biyoloji, akışkanlar',
+  meta: [['Fırlatma', '7 Şubat 2008 · STS-122 (Atlantis)'], ['Boy × çap', '≈ 6,9 m × 4,5 m'], ['İç hacim', '≈ 75 m³'], ['Bağlı olduğu yer', 'Harmony’nin sancak kapağı (11 Şubat 2008)']],
+  lead: 'Avrupa Uzay Ajansı’nın (ESA) laboratuvarı. Beden uzayda nasıl değişir? Bu sorunun cevabını arayan fizyoloji rafları, biyoloji ve akışkan deneyleriyle birlikte buradadır.',
+  facts: [
+    'Atlantis mekiğiyle 7 Şubat 2008’de fırlatıldı; 11 Şubat’ta Harmony’ye bağlandı.',
+    'İç hacmi yaklaşık 75 m³, bunun yaklaşık 25 m³’ü deney rafları içindir. 10 iç raf yeri ve 4 dış yük noktası vardır.',
+    'İlk Avrupa rafları Biolab, Fluid Science Laboratory (FSL), European Physiology Modules (EPM) ve European Drawer Rack (EDR) idi.',
+    'NASA’nın İnsan Araştırma Tesisi (HRF) rafı, solunum fonksiyon sistemiyle birlikte 1 Ekim 2008’de Destiny’den buraya taşındı.',
+  ],
+  nurse: 'Bir hemşire için Columbus, “ölçerek bakım” modülü: kan örneği, ultrason, solunum ve kalp ölçümleri burada toplanır. Bugüne dek istasyona hemşire sıfatıyla giden olmadı; bu işleri eğitimli mürettebat, yerdeki hekimlerin yönlendirmesiyle yapar.',
+  didYouKnow: 'Columbus’un dış yüzünde, ileri bakan tarafta, 12 yuvalı Bartolomeo adlı ticari yük platformu bulunur. Platform 2020’de robot kolla yerleştirildi.',
+  sources: [
+    { t: 'ESA — European Columbus laboratory', u: 'https://www.esa.int/esaHS/ESAFRG0VMOC_iss_0.html' },
+    { t: 'ESA — ISS Science and System Operations Status Report 67 (Increment 23)', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Columbus/ESA_ISS_Science_System_-_Operations_Status_Report_67_br_Increment_23' },
+    { t: 'ESA — Unpacking Bartolomeo (2020)', u: 'https://www.esa.int/ESA_Multimedia/Images/2020/03/Unpacking_Bartolomeo' },
+  ],
+};
+
+// Nesne kartları.
+// Alanlar: name, en, cat (yasam|saglik|egzersiz|bilim|sistem|guvenlik|gozlem), code, lead, facts[], how, nurse, didYouKnow, sources[{t,u}]
+export default {
+  hrf: {
+    name: 'İnsan Araştırma Tesisi (HRF)',
+    en: 'Human Research Facility — HRF-1 ve HRF-2',
+    cat: 'saglik',
+    lead: 'NASA’nın astronot sağlığı için kurduğu araştırma rafları. Ultrason, solunum ve kalp-damar ölçüm cihazları ile soğutmalı santrifüj bu raflarda toplanır.',
+    facts: [
+      'HRF-2 rafı, Solunum Fonksiyon Sistemi (PFS) ile birlikte 1 Ekim 2008’de Destiny’den Columbus’a taşındı.',
+      'NASA broşürüne göre HRF-1’de klinik ultrason, kütle ölçer (SLAMMD), tansiyon ve kalp işlevi cihazları ile soğutmalı santrifüj bulunur; yerleri zamanla değişir.',
+      'Ultrason 2, HRF çekmecesinde saklanır; raftan güç alır ve görüntüyü canlı olarak yere aktarır.',
+      '25 astronotluk bir çalışmada SLAMMD ile Rus BMMD cihazı arasında ortalama 1,1 kg fark çıktı; kütle kaybı ilk 30 günden sonra sabitlendi.',
+    ],
+    how: 'Ağırlıksız ortamda terazi çalışmaz. SLAMMD, bilinen bir yay kuvvetinin kişiye verdiği ivmeyi ölçer; Newton’un ikinci yasasıyla kütleyi hesaplar. Doğruluğu yaklaşık 0,2 kg’dır.',
+    nurse: 'Burası fizik muayenenin “alet çantası”: tansiyon, solunum, kütle, ultrason. Hemşirelikteki veri toplama aynen geçerli; fark, cihazın da hastanın da yüzmesidir. Bu yüzden ölçüm yöntemi standartlaştırılır ve her şey sabitlenir.',
+    didYouKnow: 'Astronotun kilosu “tartılmaz”, ivmeyle hesaplanır: aynı kişi için iki cihaz birbirinden ortalama 1,1 kg farklı sonuç verdi.',
+    sources: [
+      { t: 'ESA — ISS Science and System Operations Status Report 67 (Increment 23)', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Columbus/ESA_ISS_Science_System_-_Operations_Status_Report_67_br_Increment_23' },
+      { t: 'NASA — HRP ISS Facilities Overview (2021)', u: 'https://www.nasa.gov/wp-content/uploads/2018/09/roi_iss_facilities_april2021.pdf' },
+      { t: 'Space.com — How do astronauts weigh themselves in space?', u: 'https://www.space.com/space-exploration/human-spaceflight/how-do-astronauts-weigh-themselves-in-space' },
+    ],
+  },
+  ultrason: {
+    name: 'Ultrason 2',
+    en: 'Ultrasound 2 — uzaktan yönlendirmeli ultrason',
+    cat: 'saglik',
+    lead: 'Kol üzerindeki dizüstü boyutunda görüntüleme cihazı. Muayeneyi mürettebat yapar, görüntüyü yerdeki uzman canlı izler ve sesle yönlendirir.',
+    facts: [
+      'Ultrason 2, GE Vivid q cihazının uyarlanmış hâlidir; STS-135 ile gönderildi. Faz dizili, doğrusal ve kıvrık dizi probları vardır.',
+      'Yerdeki uzman ekranı ve cihazı kullananı video bağlantısıyla izler; iki yönlü ses vardır.',
+      'Yöntem (ADUM) 2003’te Expedition 8’de başladı. Hekim olmayan mürettebat kısa eğitimle FAST, omuz ve kalp ultrasonu yaptı.',
+      'Bir görevin ikinci ayında bir astronotta sol iç juguler vende tıkanıklık (tromboz) şüphesi ultrasonla saptandı; görüntüler yerdeki iki radyolog tarafından okundu.',
+      'Marshall-Goebel (2019): 11 astronotta iç juguler ven kesiti uçuşta 9,8 mm²’den 70,3 mm²’ye çıktı; bazılarında kan akışı durgunlaştı.',
+    ],
+    how: 'Prob, cihazın kablosuna bağlı. Uzman “biraz sola, daha yavaş” diye yönlendirir; görüntü ekrandan yere akar. Operatör ve cihaz bantla sabitlenir, yoksa ikisi de yüzer.',
+    nurse: 'Tarayan el ile yorumlayan göz farklı yerlerde. Bu, net iletişimi, hastanın hazırlanmasını ve rahat konumlandırılmasını öne çıkarır. Hemşirelikte de kısa eğitimle, uzaktan yönlendirmeyle güvenli uygulama giderek önem kazanıyor.',
+    didYouKnow: 'NASA’ya göre bu yöntemle WINFOCUS, 60’tan fazla ülkede 45.000’den fazla hekim ve yardımcı sağlık personelini eğitti.',
+    sources: [
+      { t: 'NASA — Ultrasound scans in space transform medicine on Earth', u: 'https://www.nasa.gov/missions/station/ultrasound-scans-in-space-transform-medicine-on-earth/' },
+      { t: 'DiCardiology — Echoes From Space', u: 'https://www.dicardiology.com/article/echoes-space' },
+      { t: 'Auñón-Chancellor ve ark. (2020) NEJM — Venous Thrombosis during Spaceflight (PMID 31893522)', u: 'https://www.nejm.org/doi/full/10.1056/NEJMc1905875' },
+    ],
+  },
+  santrifuj: {
+    name: 'Soğutmalı santrifüj',
+    en: 'Refrigerated Centrifuge',
+    cat: 'saglik',
+    lead: 'Kan tüplerini döndürerek hücreleri plazmadan ayırır. Mikro yerçekiminde hücreler kendiliğinden çökmez; ayırmak için merkezkaç gerekir.',
+    facts: [
+      'HRF-2 ile birlikte anılan bir soğutmalı santrifüj, kan örneklerinin işlenmesinde kullanılır. Cihazın yeri zamanla değişebilir.',
+      'Bir uçuş mühendisi kendi kanını aldı, tüpü santrifüjde döndürdü ve −80 °C’lik laboratuvar dondurucusu MELFI’de sakladı.',
+      'MELFI’de saklanan bazı örneklerin yaklaşık 48 saat içinde Dünya’ya dönmesi gerekebilir.',
+      'Bugün kan ve diğer örnekler analiz için Dünya’ya getirilir; keşif görevleri için uçuş sırasında analiz gerekecek.',
+      'Parmak ucu kanıyla çalışan i-STAT, sodyum, potasyum, glukoz, iyonize kalsiyum, pH ve hematokriti iki dakikadan kısa sürede ölçer.',
+    ],
+    how: 'Tüpler dengeli yerleştirilir, kapak kapanır, cihaz soğutarak döner. Dönme hızı, Dünya’da yerçekiminin yavaşça yapacağı çökeltmeyi kısa sürede sağlar.',
+    nurse: 'Örnek alma ve işleme, hasta güvenliği zincirinin parçasıdır: doğru hasta, doğru tüp, doğru etiket, doğru sıcaklık. Burada her adım (alma, döndürme, dondurma, Dünya’ya gönderme) kayıt altında olmalı; örnek değeri bu zincire bağlı.',
+    sources: [
+      { t: 'NASA — ISS Daily Summary Report (23 Ekim 2013)', u: 'https://www.nasa.gov/blogs/stationreport/2013/10/23/iss-daily-summary-report-10-23-13' },
+      { t: 'Lewandowski ve ark. (2024) Front. Space Technol. — Future spaceflight medical systems', u: 'https://doi.org/10.3389/frspt.2024.1384457' },
+      { t: 'ESA — ISS Science and System Operations Status Report 67 (Increment 23)', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Columbus/ESA_ISS_Science_System_-_Operations_Status_Report_67_br_Increment_23' },
+    ],
+  },
+  'kan-seti': {
+    name: 'Kan alma seti',
+    en: 'Blood sampling kit',
+    cat: 'saglik',
+    lead: 'Toplardamardan kan almak için tipik malzemeler: turnike, kelebek iğne, renkli kapaklı tüpler, pamuk ve keskin atık kabı. Modeldeki içerik örnek niteliğindedir.',
+    facts: [
+      'İstasyon mürettebatı kan örneklerini kendisi alabiliyor: bir uçuş mühendisi kendi kanını alıp işledi.',
+      'ABD tarafının tıbbi malzemesi renk kodlu paketlere ayrılmıştır; 2016 kılavuzunda tanı paketi mavi, sarf malzeme paketi yeşildir.',
+      'Her araçta en az iki mürettebat üyesi “Crew Medical Officer” olarak eğitilir; çoğu hekim değildir. Yerdeki uçuş cerrahları destek verir.',
+      'Ağırlıksızlıkta yalnızca hasta değil, ekipmanın da sabitlenmesi gerekir.',
+    ],
+    how: 'Dünya’daki standart sıra: kolu sabitle, turnikeyi bağla, damarı seç ve antisepsi uygula, kelebek iğneyi sığ açıyla gir, tüpü tak, turnikeyi çöz, iğneyi çıkar ve hemen keskin atık kabına at.',
+    nurse: 'Flebotomi hemşirelikte temel bir beceridir. Ağırlıksızlıkta fark şu: hasta, uygulayıcı, tüpler ve atık kabı yüzer. Kolun açıkta sabitlenmesi ve iğne yaralanmasından kaçınma planı, hastaya bilgi vermek kadar bakımın parçasıdır.',
+    sources: [
+      { t: 'NASA — ISS Daily Summary Report (23 Ekim 2013)', u: 'https://www.nasa.gov/blogs/stationreport/2013/10/23/iss-daily-summary-report-10-23-13' },
+      { t: 'NASA — ISS Medical Emergency Manual (2016)', u: 'https://www.governmentattic.org/19docs/NASA-ISSmedicalEmergManual_2016.pdf' },
+      { t: 'NASA/TM-2014-217384 — Identification of Medical Training Methods for Exploration Missions', u: 'https://ntrs.nasa.gov/api/citations/20130013532/downloads/20130013532_Final.pdf' },
+    ],
+  },
+  epm: {
+    name: 'Avrupa Fizyoloji Modülleri (EPM)',
+    en: 'European Physiology Modules',
+    cat: 'saglik',
+    lead: 'ESA’nın insan fizyolojisi laboratuvarı: kalp-damar, solunum, kemik ve sinir sistemi için ölçüm modülleri. Amaç, uzun uçuşta bedenin nasıl uyum sağladığını anlamak.',
+    facts: [
+      'EPM, Columbus ile birlikte 7 Şubat 2008’de Atlantis mekiğiyle fırlatıldı.',
+      'Solunum ve kalp-damar durumu, hormonlar ve vücut sıvılarının kayması, kemik mineral kaybı ve nörobilim araştırmalarını destekler.',
+      'Bilim modüllerinden ikisi CARDIOLAB ve MEEMM’dir; bir de örnek toplama kiti bulunur.',
+      'Raftan sorumlu merkez, Fransa’nın Toulouse kentindeki CADMOS’tur.',
+    ],
+    nurse: 'Kalp atımı, tansiyon ve solunumu standart yöntemle ve tekrarlanabilir biçimde ölçmek hemşirelik izleminin temelidir. EPM bu ölçümlerin bir deney protokolü içinde, tam olarak nasıl yapılması gerektiğini gösteren bir örnektir.',
+    sources: [
+      { t: 'ESA — European Physiology Modules', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Columbus/European_Physiology_Modules' },
+      { t: 'DLR — The European Columbus laboratory', u: 'https://www.dlr.de/en/research-and-transfer/projects-and-missions/iss/the-european-columbus-laboratory' },
+    ],
+  },
+  biolab: {
+    name: 'Biolab',
+    en: 'Biolab — kuluçka makinesi ve eldiven kutusu',
+    cat: 'bilim',
+    lead: 'Mikroorganizma, hücre kültürü, doku ve küçük bitki ya da omurgasızlarla yapılan deneyler için ESA’nın biyoloji laboratuvarı.',
+    facts: [
+      'Deneyler ağırlıksızlıkta yürür; aynı anda bir santrifüjde “1 g” kontrol grubu da yetiştirilir ve sonuçlar karşılaştırılır.',
+      'Tipik bir deney bir günden üç aya kadar sürer.',
+      'Robotik bir mekanizma örnekleri kuluçka bölmesi ile analiz cihazları arasında taşır.',
+      'Eldiven kutusundaki hazırlama ünitesinde donmuş örnekler çözülür ve yüklemeye hazırlanır.',
+      'Biolab, Columbus ile 7 Şubat 2008’de fırlatıldı.',
+    ],
+    how: 'Eldiven kutusu bir bariyerdir: örnek ile kullanıcı arasında kapalı bir çalışma hacmi sağlar, hem örneği hem insanı korur.',
+    nurse: 'Hücre kültürü, hemşirelikteki aseptik tekniği hatırlatır: bariyer, eldiven ve temiz alan ilkesi. Enfeksiyon kontrolü uzayda da aynıdır: kabin havasındaki ve sudaki mikroplar düzenli izlenir.',
+    sources: [
+      { t: 'ESA — Biolab', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Columbus/Biolab' },
+      { t: 'DLR — The European Columbus laboratory', u: 'https://www.dlr.de/en/research-and-transfer/projects-and-missions/iss/the-european-columbus-laboratory' },
+    ],
+  },
+  fsl: {
+    name: 'Akışkan Bilimi Laboratuvarı (FSL)',
+    en: 'Fluid Science Laboratory',
+    cat: 'bilim',
+    lead: 'Sıvı ve gazların yerçekimsiz davranışını inceleyen çok kullanıcılı tesis. Dünya’da yerçekimi konveksiyonu ve çökelmeyi gizler; burada görünür olur.',
+    facts: [
+      'Bir standart raf yerini tamamen doldurur.',
+      'Çekirdeğinde Optik Tanı Modülü ve Merkezi Deney Modülü vardır; deney kapları Merkezi Modül’e takılır.',
+      'Bir deney kabı tipik olarak yaklaşık 25 kg (en çok 40 kg) gelir; boyutu 400 × 270 × 280 mm’dir.',
+      'Çalışma tam otomatik, yarı otomatik ya da etkileşimli olabilir; mürettebat veya yer kontrolü başlatır.',
+      'Deney kapları ATV ya da Progress gibi kargo araçlarıyla taşınır.',
+    ],
+    nurse: 'Sıvıların yerçekimsiz davranışı hemşirelikte de önemli: mikro yerçekiminde damar içi sıvı torbaları köpürebilir, hatlara hava girebilir. Uzay uyumlu infüzyon sistemleri hâlâ geliştirme aşamasındadır.',
+    sources: [
+      { t: 'ESA — Fluid Science Laboratory', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Columbus/Fluid_Science_Laboratory' },
+      { t: 'ESA — European Columbus laboratory', u: 'https://www.esa.int/esaHS/ESAFRG0VMOC_iss_0.html' },
+      { t: 'Fluid management in space: safe IV therapy on Mars and beyond (2024)', u: 'https://www.researchgate.net/publication/385209811' },
+    ],
+  },
+  casa: {
+    name: 'Mürettebat kabini (CASA)',
+    en: 'Crew Alternate Sleep Accommodation',
+    cat: 'yasam',
+    lead: 'Raf boyutunda uyku kabini. Ticari mürettebat döneminde artan ekip sayısı için fazladan uyku yeri sağlar; Avrupalı astronotlar burada uyuyup dinlenir.',
+    facts: [
+      'Cygnus NG-15 ile geldi; NASA fotoğraf altyazısına göre kurulumu 7 Nisan 2021’dedir.',
+      'Kargo depolama rafına dönüştürülebilir.',
+      'Matthias Maurer, 175 günlük görevinde CASA’yı kullandı.',
+      'Temmuz 2026’da ESA, kabinin ışıklandırmasının, yan panellerinin, iç kaplamasının ve hava akışının yenilendiğini duyurdu.',
+    ],
+    how: 'Astronot uyku tulumunun içinde yüzerek uyur. Kabin; kişisel eşya koymaya ve dizüstü kullanmaya da elverir.',
+    nurse: 'Uyku temel bir bakım gereksinimidir. Yörüngedeki uyku ilacı kullanımı yerdekinin yaklaşık 10 katıdır (Wotring, 2015). Kabinin hava akışı, ışık ve gürültü denetimi bu yüzden sağlık meselesidir, konfor lüksü değil.',
+    didYouKnow: 'Mekik mürettebatı uçuşta gecede ortalama 5,96 saat uyudu; uyku ilacı kullanımı sıktı (Barger ve ark., 2014).',
+    sources: [
+      { t: 'ESA — Sleeping crew quarters in Columbus (2021)', u: 'https://www.esa.int/ESA_Multimedia/Images/2021/12/Sleeping_crew_quarters_in_Columbus' },
+      { t: 'NASA — Astronauts install sleeping quarters (iss064e053521)', u: 'https://www.nasa.gov/image-article/astronauts-shannon-walker-michael-hopkins-install-sleeping-quarters-2/' },
+      { t: 'ESA — CASA Upgrade (2026)', u: 'https://www.esa.int/ESA_Multimedia/Images/2026/07/CASA_Upgrade' },
+    ],
+  },
+  'columbus-mares': {
+    name: 'MARES (kas ölçüm sistemi)',
+    en: 'Muscle Atrophy Research and Exercise System',
+    cat: 'egzersiz',
+    lead: 'ESA’nın kas kaybını (atrofi) ölçmek için geliştirdiği tezgâh. Dirsek ya da diz eklemi bükülürken kuvveti, hızı ve torku kaydeder.',
+    facts: [
+      'Kurulduğunda, Columbus’taki bir standart rafın koltuk raylarına tutturulur.',
+      'Üç işlevli bir kas ölçüm makinesi olarak tanıtılır; eklem bükülürken kuvvet, hız ve torku kaydeder.',
+      'English ve ark. (2012), MARES ölçümlerini bir yer dinamometresiyle karşılaştırdı.',
+    ],
+    nurse: 'Kas gücü ve eklem hareketini nesnel ölçmek, hemşirelikte mobilite ve düşme riski değerlendirmesinin uzay karşılığıdır. Yatağa bağımlı hastada da kas kaybı hızla başlar; burası bu sürecin “hızlandırılmış” modelidir.',
+    sources: [
+      { t: 'ESA — Muscle Atrophy Research and Exercise System', u: 'https://esa.int/Our_Activities/Human_Spaceflight/Columbus/Muscle_Atrophy_Research_and_Exercise_System' },
+      { t: 'English ve ark. (2012) Acta Astronautica — MARES ve dinamometre karşılaştırması', u: 'https://doi.org/10.1016/j.actaastro.2012.06.015' },
+    ],
+  },
+  'columbus-edr': {
+    name: 'Avrupa Çekmece Rafı (EDR)',
+    en: 'European Drawer Rack',
+    cat: 'bilim',
+    lead: 'Bir rafın tamamına ihtiyaç duymayan deneyler için esnek taşıyıcı: çekmeceler ve dolaplar. Böylece daha fazla araştırmacı uçuş fırsatı bulur.',
+    facts: [
+      'Üç çekmece (her biri 72 litre) ve dört dolap (her biri 57 litre) içerir.',
+      'Columbus’un 120 voltluk gücünü 28 volta çevirir ve havayla soğutma sağlar.',
+      'İlk deneyi, Protein Crystallisation Diagnostics Facility idi.',
+      'İkinci raf EDR-2, 20 Mayıs 2020’de HTV-9 ile geldi ve Avrupa Taşıma Taşıyıcısı’nın yerini aldı; ilk rafın yerine geçmedi, paralel çalışır.',
+    ],
+    sources: [
+      { t: 'ESA — European Drawer Rack', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Columbus/European_Drawer_Rack' },
+      { t: 'ESA — New European Drawer Rack set for Space Station', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/New_European_Drawer_Rack_set_for_Space_Station' },
+    ],
+  },
+  'columbus-acil': {
+    name: 'Acil durum donanımı',
+    en: 'Portable Fire Extinguisher · Portable Breathing Apparatus',
+    cat: 'guvenlik',
+    lead: 'Her modülde bulunan iki şey: taşınabilir yangın söndürücü ve taşınabilir solunum cihazı (PBA). İstasyonun üç büyük acil durumu yangın, basınç kaybı ve zehirli atmosferdir.',
+    facts: [
+      'PBA yaklaşık 15 dakikalık oksijen şişesiyle gelir; uzun bir hortumu vardır.',
+      'NASA’nın 2011 tarihli bir kaynağına göre ABD tarafında (Columbus ve Kibo dâhil) karbondioksitli söndürücüler kullanılır.',
+      '2020 tarihli bir çalışmaya göre kabin yangınlarında su sisi, raf içi yangınlarda CO₂ kullanılır.',
+    ],
+    nurse: 'Duman soluma, kimyasal maruziyet ve dekompresyon, uzay hemşiresinin acil bakım senaryolarıdır. Tatbikatlar düzenli yapılır; herkes maskesinin ve söndürücünün yerini ezbere bilmelidir.',
+    sources: [
+      { t: 'Clements (2011) NASA — ISS Fine Water Mist Portable Fire Extinguisher', u: 'https://ntrs.nasa.gov/citations/20110012300' },
+      { t: 'NASA (2020) — ISS fire response', u: 'https://ntrs.nasa.gov/api/citations/20200011599/downloads/20200011599.pdf' },
+      { t: 'Whitaker (2003) NASA — Overview of ISS US Fire Detection and Suppression', u: 'https://ntrs.nasa.gov/api/citations/20030053429/downloads/20030053429.pdf' },
+    ],
+  },
+};

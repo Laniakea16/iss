@@ -73,7 +73,7 @@ export function createKit() {
   }
   /** Kapsül (uçları yuvarlak silindir). len = düz kısmın uzunluğu. p.axis: 'x'|'y'|'z'. */
   function capsule(r, len, m, p = {}) {
-    const g = new THREE.CapsuleGeometry(r, len, 6, p.seg || 14);
+    const g = new THREE.CapsuleGeometry(r, len, p.cap || 3, p.seg || 12);   // uç yayları 3 dilim: üçgen sayısı ~1/3'e iner, görünüm aynı kalır
     if (p.axis === 'x') g.rotateZ(-Math.PI / 2); else if (p.axis === 'z') g.rotateX(Math.PI / 2);
     return mesh(g, m, p);
   }
@@ -255,7 +255,7 @@ export function createKit() {
   function handrail(len = 0.55, opts = {}) {
     const m = opts.mat || mat.blue;
     const g = new THREE.Group();
-    g.add(capsule(0.016, len - 0.03, m, { axis: 'x', z: 0.06 }));
+    g.add(capsule(0.016, len - 0.03, m, { axis: 'x', z: 0.06, seg: 8 }));
     g.add(cyl(0.014, 0.06, mat.alu, { axis: 'z', x: -len / 2 + 0.04, z: 0.03, seg: 8 }));
     g.add(cyl(0.014, 0.06, mat.alu, { axis: 'z', x: len / 2 - 0.04, z: 0.03, seg: 8 }));
     return place(g, opts);
