@@ -302,6 +302,7 @@ export function createUI(root, app, data) {
     tourBusy = true;
     try {
       closeModal();
+      if (!g.task && app.state.task) app.showTask(null);   // önceki görevin figürlerini ve ışığını bırak
       if (g.nurse !== undefined && g.nurse !== nurseOn) setNurse(g.nurse);
       if (g.light) app.setLight(g.light);
       if (g.rate !== undefined) app.setOrbitRate(g.rate); else if (app.state.orbitRate !== 1) app.setOrbitRate(1);
@@ -388,7 +389,7 @@ export function createUI(root, app, data) {
     if (app.state.mode === 'interior') {
       const m = MOD[app.state.module]; const d = data.modules[m.id] || {};
       el.plCode.textContent = m.code; el.plB.textContent = d.name || m.label; el.plS.textContent = d.role || SEG_LABEL[m.group] || '';
-    } else { el.plCode.textContent = 'LEO'; el.plB.textContent = 'Alçak Dünya yörüngesi'; el.plS.textContent = '≈ 400 km · ≈ 28.000 km/sa · günde ≈ 16 tur'; }
+    } else { el.plCode.textContent = 'LEO'; el.plB.textContent = 'Alçak Dünya yörüngesi'; el.plS.textContent = '≈ 400 km · ≈ 27.700 km/sa'; }
   }
   function hint() {
     el.hint.textContent = app.state.mode === 'interior'
@@ -466,6 +467,7 @@ export function createUI(root, app, data) {
   el.modal.addEventListener('pointerdown', (e) => { if (e.target === el.modal) closeModal(); });
   async function runGo(g) {
     closeModal();
+    if (!g.task && app.state.task) app.showTask(null);
     if (g.nurse) { if (!nurseOn) setNurse(true); }
     if (g.light) app.setLight(g.light);
     if (g.phase) app.setPhase(g.phase);
