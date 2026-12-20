@@ -641,6 +641,19 @@ export function createKit() {
     return new THREE.Matrix4().makeBasis(X, Y, n);
   }
   function orientToFace(obj, face) { obj.quaternion.setFromRotationMatrix(faceBasis(face)); return obj; }
+  /**
+   * Bir nesneyi (özellikle figürü) yönlendirir: nesnenin +Z'si `facing` yönüne, +Y'si olabildiğince `up` yönüne bakar.
+   * Vektörler nesnenin EBEVEYN çerçevesindedir ([x,y,z] dizisi ya da Vector3). Figürde: facing = yüzün baktığı yön, up = baş yönü.
+   */
+  function aim(obj, facing = [0, 0, 1], up = [0, 1, 0]) {
+    const v = (a) => (a && a.isVector3 ? a.clone() : new THREE.Vector3(...a));
+    const Z = v(facing).normalize(); let Y = v(up).normalize();
+    let X = new THREE.Vector3().crossVectors(Y, Z);
+    if (X.lengthSq() < 1e-6) X = new THREE.Vector3().crossVectors(Math.abs(Z.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0), Z);
+    X.normalize(); Y = new THREE.Vector3().crossVectors(Z, X).normalize();
+    obj.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
+    return obj;
+  }
 
   // ───────────────────────── Birleştirme (bake) ─────────────────────────
   /**
@@ -717,6 +730,6 @@ export function createKit() {
     THREE, mat, color, glowMat, place, mesh, box, cyl, sphere, torus, capsule, plane, rbox, tube, group,
     text, decal, screen, laptop, handrail, ctb, velcro, led, camera, fireExt, vent, strap, lightFixture, porthole, windowPort,
     rackFront, rackTexture, panelGeo, hatchFrame, hatchDoor, roundHatchRing, roundHatchDoor, shell, vestibule,
-    faceBasis, orientToFace, FACE_N, bake,
+    faceBasis, orientToFace, aim, FACE_N, bake,
   };
 }

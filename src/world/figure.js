@@ -47,6 +47,8 @@ export function installFigure(kit) {
     const skull = sphere(0.099, skin, { y: 0.1, seg: 18, seg2: 14 }); skull.scale.set(0.9, 1.12, 1.0); head.add(skull);
     const hr = sphere(0.104, hair, { y: 0.122, z: -0.016, seg: 18, seg2: 14 }); hr.scale.set(0.93, 1.02, 1.0); head.add(hr);
     head.add(sphere(0.016, skin, { y: 0.085, z: 0.098, seg: 8, seg2: 6 })); // burun
+    const eye = color(0x1c1a1a, 0.4);
+    for (const s of [1, -1]) { const e = sphere(0.0125, eye, { x: s * 0.036, y: 0.118, z: 0.086, seg: 8, seg2: 6 }); e.scale.set(1, 1.15, 0.6); head.add(e); }
     if (opts.emblem === 'nurse') {
       const em = kit.decal(0.075, 0.075, (g, W, H) => { g.fillStyle = '#1fa99b'; g.beginPath(); g.arc(W / 2, H / 2, W / 2, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillRect(W * 0.42, H * 0.2, W * 0.16, H * 0.6); g.fillRect(W * 0.2, H * 0.42, W * 0.6, H * 0.16); }, { transparent: true, res: 900 });
       em.position.set(0.085, 0.41, 0.113); em.rotation.x = -0.08; torso.add(em);

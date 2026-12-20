@@ -1,7 +1,7 @@
 // Giriş noktası: yazı tiplerini bekler, sahneyi kurar, arayüzü bağlar.
 import { App } from './core/app.js';
 import { createUI } from './ui/ui.js';
-import { DATA } from './data/index.js';
+import { loadData } from './data/index.js';
 
 const bar = document.getElementById('ld-bar'), status = document.getElementById('ld-status'), loading = document.getElementById('loading');
 const progress = (k, msg) => { bar.style.width = `${Math.round(k * 100)}%`; if (msg) status.textContent = msg; };
@@ -25,6 +25,7 @@ async function start() {
   if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return fail('Bu tarayıcıda WebGL (3B grafik) kullanılamıyor. Lütfen güncel bir Chrome, Edge veya Firefox ile açın ve donanım hızlandırmanın açık olduğundan emin olun.');
   progress(0.02, 'Yazı tipleri');
   await fonts();
+  const DATA = await loadData();
   const app = new App(canvas, DATA);
   window.__iss = app;
   try { await app.init(progress); }

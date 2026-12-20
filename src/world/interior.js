@@ -126,6 +126,14 @@ function makeCtx(kit, mod, work, shell, rec) {
     clearShell() { work.remove(shell); ctx.shell = null; },
     /** Adlandırılmış konum (hemşire modu figürleri vb. için): yerel pos [x,y,z] ve isteğe bağlı bakış yönü. */
     anchor(name, pos, look) { rec.anchors[name] = { pos, look }; },
+    /**
+     * Hemşire modu sahnesi kaydeder: figürler ve o göreve özgü eşyalar. Sahne varsayılan olarak GİZLİDİR,
+     * yalnızca ilgili görev (src/data/nurse.js içindeki id) seçilince görünür. Grup modülün yerel çerçevesindedir
+     * (ctx.add / ctx.mount ile eklenmiş ya da hiç eklenmemiş olabilir).
+     * opts.view = { pos:[x,y,z], look:[x,y,z] } (yerel) görev seçilince kameranın duracağı yer.
+     * opts.tick = (t, dt) => {} canlandırma; hareket edecek alt gruplara userData.dynamic = true verin.
+     */
+    scene(id, group, opts = {}) { rec.scenePending.push({ id, group, opts }); return group; },
     /** Bu modülün kapak açıklıkları (yerel): [{face, c:Vector3, size, shape, to}] */
     openings: openings(mod),
   };
@@ -138,18 +146,26 @@ function autoView(mod, box) {
   const seg = segAt(mod, c.x);
   const r = Math.max(size.x, size.y, size.z);
   const dist = clamp(r * 1.25 + 0.55, 0.95, 2.2);
+  const xm = (modX0(mod) + modX1(mod)) / 2;
+  const sx = c.x > xm ? -1 : 1;                       // modülün ortasına doğru
   const toAxis = new THREE.Vector3(0, -c.y, -c.z);
   let pos;
   if (toAxis.length() < 0.25) {
-    pos = c.clone().add(new THREE.Vector3(c.x > (modX0(mod) + modX1(mod)) / 2 ? -dist : dist, 0, 0));
+    pos = c.clone().add(new THREE.Vector3(sx * dist, 0, 0));
   } else {
-    pos = c.clone().add(toAxis.normalize().multiplyScalar(dist));
+    toAxis.normalize();
+    // tavan/zemindeki nesnelere dik bakılmaz (kamera 'yukarı' yönü belirsizleşir): eksen boyunca kaydır
+    const vertical = Math.abs(toAxis.y) > 0.8;
+    pos = c.clone().addScaledVector(toAxis, dist * (vertical ? 0.78 : 1));
+    if (vertical) pos.x += sx * dist * 0.75;
   }
   const m = 0.3;
   pos.x = clamp(pos.x, modX0(mod) + m, modX1(mod) - m);
   pos.y = clamp(pos.y, -seg.hy + m, seg.hy - m);
   pos.z = clamp(pos.z, -seg.hz + m, seg.hz - m);
-  if (pos.distanceTo(c) < 0.5) pos.x = clamp(c.x + (c.x > 0 ? -1 : 1) * 0.9, modX0(mod) + m, modX1(mod) - m);
+  if (pos.distanceTo(c) < 0.5) pos.x = clamp(c.x + sx * 0.9, modX0(mod) + m, modX1(mod) - m);
+  const d = pos.clone().sub(c);
+  if (Math.hypot(d.x, d.z) < 0.3) pos.x = clamp(pos.x + sx * 0.6, modX0(mod) + m, modX1(mod) - m);
   return { pos, look: c };
 }
 
@@ -161,6 +177,7 @@ export async function buildInterior(kit, onProgress) {
   const root = new THREE.Group(); root.name = 'interior';
   const objects = new Map();
   const modules = new Map();
+  const scenes = new Map();
   const errors = [];
   let done = 0;
   for (const mod of MODULES) {
@@ -171,7 +188,7 @@ export async function buildInterior(kit, onProgress) {
     mg.add(work); root.add(mg); root.updateMatrixWorld(true);
     const shell = kit.shell(mod, openings(mod));
     work.add(shell);
-    const rec = { id: mod.id, mod, group: mg, pending: [], anims: [], anchors: {}, objects: [], lights: [] };
+    const rec = { id: mod.id, mod, group: mg, pending: [], scenePending: [], anims: [], anchors: {}, objects: [], scenes: [], lights: [] };
     const ctx = makeCtx(kit, mod, work, shell, rec);
     const loader = BUILDERS[mod.id];
     if (loader) {
@@ -200,6 +217,19 @@ export async function buildInterior(kit, onProgress) {
         view: { pos: localToWorld(mod, view.pos), look: localToWorld(mod, view.look) },
       });
       rec.objects.push(id);
+    }
+    // 1b) hemşire sahneleri: modül geometrisinden ayrı, gizli gruplar
+    for (const { id, group, opts } of rec.scenePending) {
+      if (scenes.has(id)) { console.warn(`[iç mekân] yinelenen sahne kimliği: ${id}`); if (group.parent) group.parent.remove(group); continue; }
+      if (!group.parent) work.add(group);
+      mg.updateMatrixWorld(true);
+      mg.attach(group);
+      const baked = kit.bake(group, { sceneId: id });
+      mg.add(baked); mg.remove(group);
+      baked.visible = false; baked.userData.keep = true; baked.userData.sceneId = id;
+      const view = opts.view ? { pos: localToWorld(mod, new THREE.Vector3(...opts.view.pos)), look: localToWorld(mod, new THREE.Vector3(...opts.view.look)) } : null;
+      scenes.set(id, { id, module: mod.id, group: baked, view, tick: typeof opts.tick === 'function' ? opts.tick : null });
+      rec.scenes.push(id);
     }
     // 2) geri kalan sabit geometriyi malzemeye göre birleştir
     mg.updateMatrixWorld(true);
@@ -236,5 +266,5 @@ export async function buildInterior(kit, onProgress) {
   }
   root.updateMatrixWorld(true);
   const nav = buildNav(0.3);
-  return { root, objects, modules, tunnels, nav, errors };
+  return { root, objects, modules, scenes, tunnels, nav, errors };
 }

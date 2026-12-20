@@ -1,6 +1,6 @@
 // Uygulama çekirdeği: sahneler, üç geçişli çizim (uzay → istasyon dışı → iç mekân), kamera, seçim, ışık modları.
 import * as THREE from 'three';
-import { Tweens, Emitter, clamp, easeInOut, smooth } from './util.js';
+import { Tweens, Emitter, clamp, easeInOut, smooth, canvasTexture } from './util.js';
 import { MODULES, MOD, LINKS, openings, localToWorld, dirToWorld, modX0, modX1, segAt } from '../world/layout.js';
 import { createKit } from '../world/kit.js';
 import { buildInterior } from '../world/interior.js';
@@ -12,10 +12,10 @@ import { installFigure } from '../world/figure.js';
 
 /** İç aydınlatma modları. Renk sıcaklıkları ISS'in katı hal aydınlatma düzeneğinin (SSLA) üç ayarıdır. */
 export const LIGHT_MODES = {
-  genel: { key: 'genel', label: 'Genel', kelvin: '4500 K', color: 0xfff1de, hemi: 1.25, pt: 5.2, lamp: 2.0 },
-  uyanik: { key: 'uyanik', label: 'Uyanıklık', kelvin: '6500 K', color: 0xdfeaff, hemi: 1.5, pt: 6.4, lamp: 2.6 },
-  uyku: { key: 'uyku', label: 'Uyku öncesi', kelvin: '2700 K', color: 0xffc388, hemi: 0.5, pt: 2.3, lamp: 1.1 },
-  kapali: { key: 'kapali', label: 'Kapalı', kelvin: '', color: 0x8fa8ff, hemi: 0.02, pt: 0.0, lamp: 0.0 },
+  genel: { key: 'genel', label: 'Genel', kelvin: '4500 K', color: 0xfff1de, hemi: 0.95, pt: 5.0, lamp: 2.0, env: 0.6 },
+  uyanik: { key: 'uyanik', label: 'Uyanıklık', kelvin: '6500 K', color: 0xdfeaff, hemi: 1.15, pt: 6.2, lamp: 2.6, env: 0.75 },
+  uyku: { key: 'uyku', label: 'Uyku öncesi', kelvin: '2700 K', color: 0xffc388, hemi: 0.4, pt: 2.2, lamp: 1.1, env: 0.22 },
+  kapali: { key: 'kapali', label: 'Kapalı', kelvin: '', color: 0x8fa8ff, hemi: 0.02, pt: 0.0, lamp: 0.0, env: 0.0 },
 };
 const N_POOL = 5;
 const FOV_INT = 70, FOV_EXT = 40;
@@ -81,6 +81,24 @@ export class App extends Emitter {
     this.int = await buildInterior(this.kit, (d, t, id) => onProgress(0.16 + 0.74 * (d / t), `Modül: ${MOD[id].label}`));
     this.intScene = new THREE.Scene();
     this.intScene.add(this.int.root);
+    // Yansıma ortamları: metaller (tutamak, alüminyum gövde) kapkara görünmesin diye basit, çizimle üretilen ortam haritaları
+    try {
+      const pm = new THREE.PMREMGenerator(renderer);
+      const mk = (draw) => { const t = canvasTexture(512, 256, draw); t.mapping = THREE.EquirectangularReflectionMapping; const rt = pm.fromEquirectangular(t); t.dispose(); return rt.texture; };
+      this.intScene.environment = mk((g, W, H) => {
+        const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#fffaf0'); gr.addColorStop(0.28, '#e9e4d8'); gr.addColorStop(0.62, '#c9c3b4'); gr.addColorStop(1, '#8e897c');
+        g.fillStyle = gr; g.fillRect(0, 0, W, H);
+        g.fillStyle = '#ffffff'; for (let i = 0; i < 8; i++) g.fillRect(W * (0.03 + i * 0.125), H * 0.2, W * 0.07, H * 0.045);   // ışık armatürleri
+        g.fillStyle = '#4a4d52'; g.fillRect(W * 0.2, H * 0.4, W * 0.05, H * 0.22); g.fillRect(W * 0.7, H * 0.4, W * 0.05, H * 0.22); // kapak açıklıkları
+      });
+      this.intScene.environmentIntensity = LIGHT_MODES.genel.env;
+      this.extScene.environment = mk((g, W, H) => {
+        const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#020308'); gr.addColorStop(0.5, '#05070d'); gr.addColorStop(0.56, '#6fa4e6'); gr.addColorStop(0.75, '#3f73c2'); gr.addColorStop(1, '#2a5aa8');
+        g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      });
+      this.extScene.environmentIntensity = 0.5;
+      pm.dispose();
+    } catch (e) { console.warn('[ortam haritası]', e); }
     this.hemi = new THREE.HemisphereLight(0xffffff, 0xcfc8b4, 1.25); this.intScene.add(this.hemi);
     this.pool = [];
     for (let i = 0; i < N_POOL; i++) { const l = new THREE.PointLight(0xffffff, 0, 0, 2); l.userData = { key: null, fade: 0 }; this.intScene.add(l); this.pool.push(l); }
@@ -160,7 +178,9 @@ export class App extends Emitter {
     const sd = this.space.state.sunDir, sv = this.space.state.sunVisible;
     this.sun.position.copy(sd).multiplyScalar(300); this.sun.target.position.set(0, 0, 0);
     this.sun.intensity = 3.3 * sv;
-    this.earthshine.intensity = 0.05 + 0.75 * smooth(clamp((sd.y + 0.12) / 0.5, 0, 1));
+    const dayK = smooth(clamp((sd.y + 0.12) / 0.5, 0, 1));
+    this.earthshine.intensity = 0.05 + 0.75 * dayK;
+    this.extScene.environmentIntensity = 0.04 + 0.5 * dayK;
     for (const fn of this.ext.anims) fn(now / 1000, dt, sd);
     if (inside) this._updateInteriorLights(dt);
     for (const rec of this.int.modules.values()) if (rec.group.visible) for (const fn of rec.anims) { try { fn(now / 1000, dt); } catch (e) { /* canlandırma hatası sahneyi durdurmasın */ } }
@@ -181,7 +201,8 @@ export class App extends Emitter {
 
   _updateInteriorLights(dt) {
     const t = LIGHT_MODES[this.state.light], c = this.lightCur, k = 1 - Math.exp(-dt * 5);
-    c.hemi += (t.hemi - c.hemi) * k; c.pt += (t.pt - c.pt) * k; c.lamp += (t.lamp - c.lamp) * k;
+    c.hemi += (t.hemi - c.hemi) * k; c.pt += (t.pt - c.pt) * k; c.lamp += (t.lamp - c.lamp) * k; c.env += (t.env - c.env) * k;
+    this.intScene.environmentIntensity = c.env + 0.12 * c.flash * (1 - Math.min(1, c.env * 3));
     c.color.lerp(this._tmpColor || (this._tmpColor = new THREE.Color()).set(t.color), k); this._tmpColor.set(t.color);
     c.flash += ((this.state.flashlight ? 1 : 0) - c.flash) * (1 - Math.exp(-dt * 9));
     this.hemi.intensity = c.hemi; this.hemi.color.copy(c.color); this.hemi.groundColor.copy(c.color).multiplyScalar(0.55);

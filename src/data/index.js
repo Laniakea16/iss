@@ -1,30 +1,35 @@
-// Tüm içerik verilerini tek nesnede toplar.
+// Tüm içerik verilerini tek nesnede toplar. Her modülün kartları kendi dosyasındadır (src/data/objects/<id>.js):
+//   export const module = { ...modül kartı... };   export default { nesneKimliği: { ...nesne kartı... }, ... };
+// Bir dosya hatalıysa yalnızca o modülün kartları eksik kalır; sahne yine açılır.
 import { MODULE_INFO } from './modules.js';
 import { PARTS } from './exterior.js';
 import { NURSE } from './nurse.js';
 import { TOUR } from './tour.js';
 import { FACTS, ASTROMED, ABOUT } from './facts.js';
-import destiny from './objects/destiny.js';
-import harmony from './objects/harmony.js';
-import unity from './objects/unity.js';
-import tranquility from './objects/tranquility.js';
-import cupola from './objects/cupola.js';
-import leonardo from './objects/leonardo.js';
-import beam from './objects/beam.js';
-import bishop from './objects/bishop.js';
-import quest from './objects/quest.js';
-import pma2 from './objects/pma2.js';
-import dragon from './objects/dragon.js';
-import columbus from './objects/columbus.js';
-import kibo from './objects/kibo.js';
-import elm from './objects/elm.js';
-import pma1 from './objects/pma1.js';
-import zarya from './objects/zarya.js';
-import zvezda from './objects/zvezda.js';
-import poisk from './objects/poisk.js';
-import nauka from './objects/nauka.js';
-import prichal from './objects/prichal.js';
-import rassvet from './objects/rassvet.js';
+
+const LOADERS = {
+  destiny: () => import('./objects/destiny.js'),
+  harmony: () => import('./objects/harmony.js'),
+  unity: () => import('./objects/unity.js'),
+  tranquility: () => import('./objects/tranquility.js'),
+  cupola: () => import('./objects/cupola.js'),
+  leonardo: () => import('./objects/leonardo.js'),
+  beam: () => import('./objects/beam.js'),
+  bishop: () => import('./objects/bishop.js'),
+  quest: () => import('./objects/quest.js'),
+  pma2: () => import('./objects/pma2.js'),
+  dragon: () => import('./objects/dragon.js'),
+  columbus: () => import('./objects/columbus.js'),
+  kibo: () => import('./objects/kibo.js'),
+  elm: () => import('./objects/elm.js'),
+  pma1: () => import('./objects/pma1.js'),
+  zarya: () => import('./objects/zarya.js'),
+  zvezda: () => import('./objects/zvezda.js'),
+  poisk: () => import('./objects/poisk.js'),
+  nauka: () => import('./objects/nauka.js'),
+  prichal: () => import('./objects/prichal.js'),
+  rassvet: () => import('./objects/rassvet.js'),
+};
 
 /** Nesne kategorileri (işaretçi renkleri). */
 export const CATS = {
@@ -37,8 +42,14 @@ export const CATS = {
   gozlem: { label: 'Gözlem', color: '#5ee0d0' },
 };
 
-const byModule = { destiny, harmony, unity, tranquility, cupola, leonardo, beam, bishop, quest, pma2, dragon, columbus, kibo, elm, pma1, zarya, zvezda, poisk, nauka, prichal, rassvet };
-const objects = {};
-for (const [mod, set] of Object.entries(byModule)) for (const [id, d] of Object.entries(set || {})) objects[id] = { module: mod, ...d };
-
-export const DATA = { cats: CATS, modules: MODULE_INFO, parts: PARTS, objects, nurse: NURSE, tour: TOUR, facts: FACTS, astromed: ASTROMED, about: ABOUT };
+export async function loadData() {
+  const objects = {}, modules = { ...MODULE_INFO }, errors = [];
+  await Promise.all(Object.entries(LOADERS).map(async ([mod, load]) => {
+    try {
+      const m = await load();
+      for (const [id, d] of Object.entries(m.default || {})) objects[id] = { module: mod, ...d };
+      if (m.module) modules[mod] = { ...(modules[mod] || {}), ...m.module };
+    } catch (e) { errors.push({ module: mod, error: String(e && e.message || e) }); console.error(`[veri] ${mod} kartları yüklenemedi:`, e); }
+  }));
+  return { cats: CATS, modules, parts: PARTS, objects, nurse: NURSE, tour: TOUR, facts: FACTS, astromed: ASTROMED, about: ABOUT, errors };
+}

@@ -1,4 +1,24 @@
-// Tranquility (Node 3) modülündeki nesnelerin bilgi kartları.
+// Tranquility (Node 3): modül kartı + modüldeki nesnelerin bilgi kartları.
+// Modül kartı alanları: name, en, meta [[etiket, değer]], lead, facts[], nurse, didYouKnow, sources[{t,u}]
+export const module = {
+  name: 'Tranquility (Node 3)',
+  en: 'Node 3 — yaşam destek, hijyen ve egzersiz düğümü',
+  meta: [['Fırlatma', '8 Şubat 2010 · STS-130'], ['Boy × çap', '≈ 6,7 m × 4,5 m'], ['Kütle', '≈ 19 ton'], ['Bağlı olduğu yer', 'Unity’nin iskele kapağı']],
+  lead: 'İstasyonun “hizmet katı”. İçilen suyu, solunan havayı ve kas–kemik sağlığını ayakta tutan donanımın büyük bölümü bu modülde toplanır.',
+  facts: [
+    'Su geri kazanımı, oksijen üretimi ve karbondioksit giderme rafları buradadır.',
+    'ABD tarafının iki tuvaleti (WHC ve yeni nesil UWMS) ile T2 koşu bandı ve ARED direnç cihazı da bu modüldedir.',
+    'Dört yan kapağına Cupola (nadir), Leonardo (ileri), BEAM (kıç) ve Bishop hava kilidi (uç) bağlıdır.',
+  ],
+  nurse: 'Bir hemşire için burası hem “tesisat dairesi” hem “spor salonu”: sıvı dengesi, boşaltım, hijyen ve egzersiz gibi temel bakım alanlarının donanımı aynı koridorda.',
+  didYouKnow: 'NASA’nın 2009’daki adlandırma anketinde en çok oyu sunucu Stephen Colbert’in adı aldı. Modüle, Apollo 11’in indiği Sükûnet Denizi’nin adı verildi; Colbert’in adı ise koşu bandında (COLBERT) yaşıyor.',
+  sources: [
+    { t: 'NASA — Tranquility (Node 3) modülü', u: 'https://www.nasa.gov/international-space-station/tranquility-module/' },
+    { t: 'ESA — Node 3 Tranquility', u: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Node-3_Tranquility' },
+  ],
+};
+
+// Nesne kartları.
 // Alanlar: name, en, cat (yasam|saglik|egzersiz|bilim|sistem|guvenlik|gozlem), code, lead, facts[], how, nurse, didYouKnow, sources[{t,u}]
 export default {
   whc: {

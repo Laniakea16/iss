@@ -124,11 +124,11 @@ export function build(ctx) {
     ar.add(kit.cyl(0.103, 0.03, mat.dark, { axis: 'z', x: s * 0.27, y: 0.3, z: 0.22, seg: 24 }));
     ar.add(kit.cyl(0.02, 0.3, mat.chrome, { axis: 'z', x: s * 0.27, y: 0.3, z: 0.86 }));         // piston kolu
     ar.add(kit.cyl(0.13, 0.04, mat.dark, { axis: 'x', x: s * 0.5, y: 0.3, z: 0.3, seg: 24 }));   // volanlar
-    ar.add(kit.strap([s * 0.44, 0.28, 1.0], [s * 0.44, -0.2, 0.86], { r: 0.028, mat: mat.steel })); // kaldırma kolları
+    ar.add(kit.strap([s * 0.44, 0.28, 1.0], [s * 0.44, -0.2, 1.06], { r: 0.028, mat: mat.steel })); // kaldırma kolları
   }
   ar.add(kit.box(0.94, 0.06, 0.06, mat.steel, { y: 0.28, z: 1.0 }));
-  ar.add(kit.cyl(0.017, 1.15, mat.chrome, { axis: 'x', y: -0.2, z: 0.86 }));                   // halter çubuğu
-  for (const s of [-1, 1]) ar.add(kit.cyl(0.021, 0.2, mat.rubber, { axis: 'x', x: s * 0.33, y: -0.2, z: 0.86 }));
+  ar.add(kit.cyl(0.017, 1.15, mat.chrome, { axis: 'x', y: -0.2, z: 1.06 }));                   // halter çubuğu
+  for (const s of [-1, 1]) ar.add(kit.cyl(0.021, 0.2, mat.rubber, { axis: 'x', x: s * 0.33, y: -0.2, z: 1.06 }));
   ar.add(kit.box(0.2, 0.13, 0.03, mat.dark, { x: 0.25, y: 0.33, z: 1.08 })); ar.add(kit.screen(0.17, 0.1, 'data', { x: 0.25, y: 0.33, z: 1.097, seed: 21 }));
   ar.add(kit.text('ARED', { h: 0.05, x: -0.2, y: 0.33, z: 1.07, bg: '#f4f2ea' }));
   ctx.object('ared', ar, { view: { pos: [2.3, -0.25, -0.1], look: [0.86, 0.55, -0.2] } });
@@ -150,4 +150,34 @@ export function build(ctx) {
   const endA = ctx.mountEnd('x-', 0.84, 0, 0.012); endA.add(kit.text('NODE 1 · UNITY', { h: 0.045, bg: '#f4f2ea' }));
   const endB = ctx.mountEnd('x+', 0.84, 0, 0.012); endB.add(kit.text('NRAL · BISHOP', { h: 0.045, bg: '#f4f2ea' }));
   const cam = ctx.mount('A', 0.95, 0.72, 0.02); cam.add(kit.strap([0, 0, 0], [0, 0, 0.12], { r: 0.012, mat: mat.dark })); cam.add(kit.camera({ z: 0.16, rx: 0.3 }));
+
+  // ══ Hemşire modu sahneleri (varsayılan olarak gizli; görev seçilince görünür) ══
+  const NURSE = { shirt: 0x1fa99b, pants: 0x27324a, emblem: 'nurse' };
+  // 1) Egzersiz izlemi: ARED'de squat yapan astronot (tavana göre "ayakta") + tabletle izleyen hemşire
+  {
+    const g = new THREE.Group();
+    const lifter = kit.figure({ pose: 'squat', shirt: 0x5b5f66, shorts: true, pants: 0x1d1f24, x: 0.86, y: 0.36, z: -0.60 });
+    kit.aim(lifter, [0, 0, 1], [0, -1, 0]);            // yüzü ileri duvara, başı aşağı (ARED tavanda)
+    g.add(lifter);
+    const nurse = kit.figure({ ...NURSE, pose: 'hold', x: -0.35, y: -0.12, z: -0.5 });
+    kit.aim(nurse, [1, 0.25, -0.1], [0, 1, 0]);
+    g.add(nurse);
+    const tab = kit.group([kit.box(0.24, 0.17, 0.012, mat.dark), kit.screen(0.22, 0.15, 'ecg', { z: 0.007, seed: 5 })], { x: -0.02, y: 0.16, z: -0.52 });
+    kit.aim(tab, [-1, 0.5, 0], [0.4, 1, 0]); g.add(tab);
+    ctx.scene('egzersiz', g, { view: { pos: [2.25, -0.2, 0.55], look: [0.55, 0.2, -0.45] } });
+  }
+  // 2) Çevre izlemi: zemindeki su sisteminden örnek alan hemşire + su analiz cihazı
+  {
+    const g = new THREE.Group();
+    const nurse = kit.figure({ ...NURSE, pose: 'reach', x: B4 + 0.75, y: -0.2, z: 0.05 });
+    kit.aim(nurse, [-0.35, -1, 0], [-1, 0.35, 0]);     // yüzü zemine, başı Unity yönüne: zemin rafının üstünde süzülüyor
+    g.add(nurse);
+    const bag = kit.group([kit.rbox(0.1, 0.14, 0.03, 0.02, mat.glass), kit.cyl(0.008, 0.05, mat.white, { y: 0.09 })], { x: B4 - 0.12, y: -0.72, z: 0.1, rx: 0.5 });
+    g.add(bag);
+    const toca = ctx.mount('A', B4 + 0.62, -0.35, 0.02);
+    toca.add(kit.rbox(0.42, 0.3, 0.22, 0.03, mat.lightgrey, { z: 0.11 })); toca.add(kit.screen(0.16, 0.1, 'data', { x: -0.1, y: 0.05, z: 0.222, seed: 9 }));
+    toca.add(kit.text('TOCA · SU ANALİZİ', { h: 0.028, y: -0.1, z: 0.222, bg: '#f4f2ea' })); toca.add(kit.led('green', { x: 0.14, y: 0.08, z: 0.222 }));
+    g.add(toca);
+    ctx.scene('cevre-izlemi', g, { view: { pos: [B5 - 1.05, 0.3, -0.45], look: [B4 + 0.1, -0.55, 0.1] } });
+  }
 }
