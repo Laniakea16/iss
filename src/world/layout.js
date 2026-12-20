@@ -76,6 +76,7 @@ export const MODULES = [
     axis: 'z', dir: -1, up: 'y', origin: [-7.6, 0, -10.75],
     segs: [{ x0: -0.8, x1: 0.8, hy: 0.85, hz: 0.85, round: true }],
     ext: { r: 1.0, x0: -0.8, x1: 0.9 },
+    entry: { pos: [-0.72, 0.18, 0], look: [0.5, -0.32, 0] },
   },
   {
     id: 'quest', label: 'Quest', group: 'usos', style: 'usos', code: 'A/L',

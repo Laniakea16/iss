@@ -240,7 +240,9 @@ export async function buildInterior(kit, onProgress) {
     const seg = segAt(mod, xm);
     rec.lights = [localToWorld(mod, new THREE.Vector3(xm - L * 0.25, seg.hy * 0.45, 0)), localToWorld(mod, new THREE.Vector3(xm + L * 0.25, seg.hy * 0.45, 0))];
     rec.center = localToWorld(mod, new THREE.Vector3(xm, 0, 0));
-    rec.entry = { pos: localToWorld(mod, new THREE.Vector3(...(mod.entry?.pos || [xm, 0, 0]))), look: localToWorld(mod, new THREE.Vector3(...(mod.entry?.look || [modX1(mod), 0, 0]))) };
+    // Varsayılan giriş bakışı: kısa modüllerde kapağın hemen içinden boydan boya; uzunlarda ortadan ileriye
+    const defPos = L <= 4.0 ? [modX0(mod) + 0.35, 0, 0] : [xm, 0, 0];
+    rec.entry = { pos: localToWorld(mod, new THREE.Vector3(...(mod.entry?.pos || defPos))), look: localToWorld(mod, new THREE.Vector3(...(mod.entry?.look || [modX1(mod), 0, 0]))) };
     modules.set(mod.id, rec);
     done++;
     if (onProgress) onProgress(done, MODULES.length, mod.id);

@@ -362,6 +362,10 @@ export function createUI(root, app, data) {
         const w = it.b.offsetWidth || 90, r = { x0: it.x - 8, x1: it.x + w, y0: it.y - 11, y1: it.y + 11 };
         if (placed.some((q) => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0)) vis = false; else placed.push(r);
       }
+      if (vis && inside && it.hs.kind === 'object') { // aynı yere düşen noktaları yan yana aç (tıklanabilir kalsınlar)
+        for (let k = 0; k < 6 && placed.some((q) => Math.abs(q.x - it.x) < 24 && Math.abs(q.y - it.y) < 24); k++) it.y += 26;
+        placed.push({ x: it.x, y: it.y });
+      }
       if (vis) {
         it.b.style.transform = `translate3d(${it.x.toFixed(1)}px,${it.y.toFixed(1)}px,0)`;
         if (inside) it.b.style.opacity = it.d < 0.55 ? '0.25' : '';
@@ -392,7 +396,7 @@ export function createUI(root, app, data) {
     if (app.state.mode === 'interior') {
       const m = MOD[app.state.module]; const d = data.modules[m.id] || {};
       el.plCode.textContent = m.code; el.plB.textContent = d.name || m.label; el.plS.textContent = d.role || SEG_LABEL[m.group] || '';
-    } else { el.plCode.textContent = 'LEO'; el.plB.textContent = 'Alçak Dünya yörüngesi'; el.plS.textContent = '≈ 400 km · ≈ 27.700 km/sa'; }
+    } else { el.plCode.textContent = 'LEO'; el.plB.textContent = 'Alçak Dünya yörüngesi'; el.plS.textContent = '≈ 400 km · ≈ 27.600 km/sa'; }
   }
   function hint() {
     el.hint.textContent = app.state.mode === 'interior'

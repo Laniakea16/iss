@@ -1,7 +1,7 @@
 // Uçtan uca duman testi (Playwright + başsız Chromium): sunumda kullanılacak her yolu gerçek arayüzden geçirir.
 // Dış görünüm etiketleri, haritadan modül gezme, her nesnenin kartı, fareyle nesne seçme, 17 hemşire görevi,
 // rehberli turun bütün durakları, pencereler, ışık modları ve Astronomi ↔ Tıp köprü düğmeleri denenir.
-// Kullanım: node tools/smoke.mjs [--url http://127.0.0.1:8765/index.html] [--w 1280 --h 720] [--quick]
+// Kullanım: node tools/smoke.mjs [--url http://127.0.0.1:8765/index.html] [--w 1280 --h 720] [--quick] [--only dis,ic,isik,hemsire,pencere,tur,boyut]
 // Çıkış kodu: hata varsa 1.
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -9,6 +9,7 @@ const { chromium } = require('playwright');
 const a = process.argv.slice(2);
 const opt = (k, d) => { const i = a.indexOf(`--${k}`); return i >= 0 ? a[i + 1] : d; };
 const W = +opt('w', 1280), H = +opt('h', 720), quick = a.includes('--quick');
+const only = opt('only', '').split(',').filter(Boolean); const run = (k) => !only.length || only.includes(k);
 const url = opt('url', 'http://127.0.0.1:8765/index.html');
 
 const fails = [], notes = [];
@@ -61,7 +62,7 @@ newErrors(0, 'yükleme');
 
 log('yüklendi; dış görünüm etiketleri');
 // ── 1) Dış görünüm: her etiket (modül + parça) bir kart açmalı ──────────────────────────
-{
+if (run('dis')) {
   const m = errMark();
   await key('Digit1'); await settle();
   const targets = [...info.labels.filter((l) => l.type === 'module'), ...Object.keys(info.parts).map((id) => ({ type: 'part', id }))];
@@ -76,7 +77,8 @@ log('yüklendi; dış görünüm etiketleri');
     else if (!want) fail('dış etiket', `${l.type}:${l.id} için içerik yok`);
   }
   // etiket düğmesine gerçek tıklama
-  const btn = page.locator('.hs.lab.part').first();
+  await page.evaluate(() => window.__iss.clearSelection()); await page.waitForTimeout(500);
+  const btn = page.locator('.hs.lab.part:not([hidden])').first();
   if (await btn.count()) { await page.evaluate(() => window.__iss.clearSelection()); await btn.click({ timeout: 5000 }).catch((e) => fail('dış etiket', 'parça etiketine tıklanamadı: ' + e.message.split('\n')[0])); await settle(8000); if (!(await cardTitle())) fail('dış etiket', 'parça etiketine tıklayınca kart açılmadı'); }
   await key('Escape');
   newErrors(m, 'dış görünüm');
@@ -85,7 +87,7 @@ log('yüklendi; dış görünüm etiketleri');
 log('iç tur: modüller ve nesneler');
 // ── 2) İç tur: haritadan her modüle git; her nesnenin kartını aç ────────────────────────
 const stats = { maxCalls: 0, maxTris: 0, at: '' };
-{
+if (run('ic')) {
   const m = errMark();
   await key('Digit2'); await settle();
   if (await page.evaluate(() => window.__iss.state.mode) !== 'interior') fail('iç tur', '2 tuşu iç tura geçirmedi');
@@ -110,11 +112,13 @@ const stats = { maxCalls: 0, maxTris: 0, at: '' };
       await key('Escape');
       await page.evaluate((x) => { const p = window.__iss; const e = p.int.modules.get(x).entry; p.rigInt.cancelGlide && p.rigInt.cancelGlide(); p.rigInt.set(e.pos, e.look); }, id);
       await page.waitForTimeout(400);
-      const hs = await page.evaluate(() => [...document.querySelectorAll('.hs.obj')].filter((b) => !b.hidden && b.offsetParent !== null && getComputedStyle(b).visibility !== 'hidden' && +getComputedStyle(b).opacity > 0.5).map((b) => b.dataset.obj));
+      const hs = await page.evaluate(() => [...document.querySelectorAll('.hs.obj')].filter((b) => { if (b.hidden || b.offsetParent === null || +getComputedStyle(b).opacity <= 0.5) return false; const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + 11, r.top + 11); return !!e && e.closest('.hs') === b; }).map((b) => b.dataset.obj));
+      const covered = await page.evaluate(() => [...document.querySelectorAll('.hs.obj')].filter((b) => !b.hidden).map((b) => { const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + 11, r.top + 11); const o = e && e.closest('.hs'); return { id: b.dataset.obj, ok: o === b, by: o ? 'işaretçi:' + (o.dataset.obj || o.dataset.hatch) : 'panel' }; }).filter((x) => !x.ok));
+      for (const c of covered) if (c.by.startsWith('işaretçi:')) fail('işaretçi', `${id}: ${c.id} noktası başka bir işaretçinin altında (${c.by})`);
       if (!hs.length) notes.push(`${id}: giriş görünümünde görünür nesne işaretçisi yok`);
       else {
         try { await page.locator(`.hs.obj[data-obj="${hs[0]}"]`).click({ timeout: 4000 }); await settle(12000); const sel = await page.evaluate(() => window.__iss.state.selected); if (sel !== hs[0]) fail('işaretçi', `${id}: ${hs[0]} işaretçisine tıklandı, seçilen ${sel}`); }
-        catch (e) { notes.push(`${id}: ${hs[0]} işaretçisine tıklanamadı (${e.message.split('\n')[0].slice(0, 80)})`); }
+        catch (e) { fail('işaretçi', `${id}: ${hs[0]} işaretçisine tıklanamadı (${e.message.split('\n')[0].slice(0, 80)})`); }
       }
     }
     const s = await page.evaluate(() => window.__iss.stats());
@@ -128,7 +132,7 @@ const stats = { maxCalls: 0, maxTris: 0, at: '' };
 
 log('ışık modları');
 // ── 3) Işık: L dört modu dolaşmalı; K el feneri; H işaretçiler ──────────────────────────
-{
+if (run('isik')) {
   const m = errMark();
   const seen = new Set();
   for (let i = 0; i < 4; i++) { await key('KeyL'); await page.waitForTimeout(150); seen.add(await page.evaluate(() => window.__iss.state.light)); }
@@ -147,7 +151,7 @@ log('ışık modları');
 
 log('hemşire görevleri');
 // ── 4) Uzay hemşiresi: listedeki her göreve tıkla; sahne ve kart açılmalı ───────────────
-{
+if (run('hemsire')) {
   const m = errMark();
   await key('Digit3'); await settle();
   const n = await page.locator('.nurse-task').count();
@@ -181,9 +185,9 @@ log('hemşire görevleri');
 
 log('pencereler ve köprüler');
 // ── 5) Pencereler: künye, astronomi ↔ tıp (her “istasyonda göster” düğmesi), kaynaklar, yardım ──
-{
+if (run('pencere')) {
   const m = errMark();
-  for (const act of ['facts', 'astro', 'sources', 'help']) {
+  for (const act of ['facts', 'astro', 'help']) {
     const b = page.locator(`[data-act="${act}"]`).first();
     if (!(await b.count())) { fail('pencere', `${act} düğmesi yok`); continue; }
     try { await b.click({ timeout: 5000 }); } catch (e) { fail('pencere', `${act} düğmesine tıklanamadı: ${e.message.split('\n')[0]}`); continue; }
@@ -194,6 +198,12 @@ log('pencereler ve köprüler');
     await key('Escape');
     if (!(await page.evaluate(() => document.querySelector('.modal').hidden))) fail('pencere', `${act}: Esc kapatmadı`);
   }
+  // kaynakça: yardım penceresindeki düğmeden açılır
+  await page.locator('[data-act="help"]').first().click({ timeout: 5000 }).catch(() => {}); await page.waitForTimeout(200);
+  const sb = page.locator('.modal [data-act="sources"]');
+  if (!(await sb.count())) fail('pencere', 'yardım penceresinde kaynakça düğmesi yok');
+  else { await sb.click({ timeout: 5000 }).catch((e) => fail('pencere', 'kaynakça düğmesi: ' + e.message.split('\n')[0])); await page.waitForTimeout(250); const len = await page.evaluate(() => document.querySelector('.modal-content').textContent.length); if (len < 400) fail('pencere', `kaynakça boş görünüyor (${len} karakter)`); }
+  await key('Escape');
   const nGo = await (async () => { await page.locator('[data-act="astro"]').first().click({ timeout: 5000 }); await page.waitForTimeout(200); const k = await page.locator('.modal [data-go]').count(); await key('Escape'); return k; })();
   for (let i = 0; i < (quick ? Math.min(3, nGo) : nGo); i++) {
     const m2 = errMark();
@@ -210,7 +220,7 @@ log('pencereler ve köprüler');
 
 log('rehberli tur');
 // ── 6) Rehberli tur: T ile başlat, sağ okla bütün durakları gez, sol okla geri dön, Esc ile çık ──
-{
+if (run('tur')) {
   const m = errMark();
   await key('Digit1'); await settle();
   await key('KeyT');
@@ -237,7 +247,7 @@ log('rehberli tur');
 
 log('pencere boyutları');
 // ── 7) Pencere boyutu değişimi: yaygın projeksiyon çözünürlükleri ───────────────────────
-{
+if (run('boyut')) {
   const m = errMark();
   for (const [w, h] of [[1024, 768], [1366, 768], [1920, 1080], [W, H]]) {
     await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(350);

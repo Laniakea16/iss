@@ -9,7 +9,7 @@ import * as THREE from 'three';
  *  el: dirsek bükme [sol, sağ]; hip: kalça [öne bükme, yana açma] — [sol, sağ]; kn: diz bükme [sol, sağ]; foot: ayak bileği
  */
 export const POSES = {
-  // Mikro yerçekiminde kasların gevşek hâli: "nötr vücut duruşu" (NASA NBP)
+  // Mikro yer çekiminde kasların gevşek hâli: "nötr vücut duruşu" (NASA NBP)
   neutral: { spine: 0.2, head: [0.22, 0], sh: [[0.75, 0.38, 0], [0.75, 0.38, 0]], el: [1.2, 1.2], hip: [[0.72, 0.16], [0.72, 0.16]], kn: [0.95, 0.95], foot: [0.45, 0.45] },
   stand: { spine: 0, head: [0, 0], sh: [[0.05, 0.1, 0], [0.05, 0.1, 0]], el: [0.15, 0.15], hip: [[0, 0.04], [0, 0.04]], kn: [0, 0], foot: [0, 0] },
   lie: { spine: 0, head: [0, 0], sh: [[0, 0.12, 0], [0, 0.12, 0]], el: [0.1, 0.1], hip: [[0, 0.05], [0, 0.05]], kn: [0.05, 0.05], foot: [0.5, 0.5] },

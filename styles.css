@@ -212,11 +212,13 @@ kbd { font-family: var(--font-d); font-weight: 600; font-size: 14px; background:
 .hs.obj i::after { content: ""; position: absolute; inset: 1px; border-radius: 50%; border: 1px solid var(--c); opacity: 0; animation: ping 2.6s ease-out infinite; }
 @keyframes ping { 0% { transform: scale(0.5); opacity: 0.7; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
 .hs span { font-family: var(--font-d); font-weight: 600; font-size: 15px; letter-spacing: 0.03em; white-space: nowrap; padding: 1px 9px 2px; border-radius: 6px; background: rgba(4, 8, 16, 0.86); border: 1px solid var(--line-2); color: var(--ink); }
-.hs.obj span { opacity: 0; transform: translateX(-4px); transition: opacity 0.15s, transform 0.15s; pointer-events: none; }
-.hs.obj:hover span, .hs.obj:focus-visible span, .hs.obj.sel span { opacity: 1; transform: none; }
+/* Tıklama alanı yalnızca nokta: etiket kutuyu genişletmez, komşu işaretçinin tıklamasını kesmez */
+.hs.obj { width: 22px; z-index: 2; }
+.hs.obj span { position: absolute; left: 28px; top: 50%; opacity: 0; transform: translate(-4px, -50%); transition: opacity 0.15s, transform 0.15s; pointer-events: none; }
+.hs.obj:hover span, .hs.obj:focus-visible span, .hs.obj.sel span { opacity: 1; transform: translate(0, -50%); }
 .hs.obj:hover i::before, .hs.obj.sel i::before { transform: scale(1.35); background: var(--c); }
 .hs.obj:hover { z-index: 3; }
-.hs.hatch { margin: -14px 0 0 -14px; height: 28px; }
+.hs.hatch { margin: -14px 0 0 -14px; height: 28px; z-index: 1; }
 .hs.hatch i { width: 28px; height: 28px; border-radius: 50%; background: rgba(4, 8, 16, 0.8); border: 1.5px solid var(--amber); color: var(--amber); }
 .hs.hatch span { border-color: rgba(255, 176, 32, 0.5); color: #ffe2a6; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
 .hs.hatch:hover i { background: var(--amber); color: var(--amber-ink); }
@@ -290,6 +292,7 @@ kbd { font-family: var(--font-d); font-weight: 600; font-size: 14px; background:
   .tbtn.text { padding: 0 10px 0 8px; font-size: 14px; }
   .modes button { padding: 7px 13px 7px 10px; font-size: 16px; }
 }
+@media (min-width: 1181px) and (max-width: 1240px) { .brand-text b { font-size: 17px; letter-spacing: 0.02em; } }
 /* ── Dar ekranlar ── */
 @media (max-width: 1180px) {
   .tbtn.text span { display: none; } .tbtn.text { padding: 0 9px; }
