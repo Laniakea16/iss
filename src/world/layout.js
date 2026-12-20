@@ -49,7 +49,7 @@ export const MODULES = [
     bays: { 3: 0.2, 4: -0.85, 5: -1.9 },
     radialX: 1.9,
     ext: { r: R_HULL, x0: -3.35, x1: 3.35 },
-    entry: { pos: [-2.3, -0.1, 0], look: [3.35, 0, 0] },   // Unity ucundan: ARED'in içine düşmesin
+    entry: { pos: [-2.5, -0.05, -0.4], look: [3.35, 0, 0.25] },   // Unity ucundan: ARED'in içine düşmesin
   },
   {
     id: 'cupola', label: 'Cupola', group: 'usos', style: 'custom', code: 'CUP',

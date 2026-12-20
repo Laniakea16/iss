@@ -58,8 +58,8 @@ export function build(ctx) {
   t2.add(kit.box(0.07, 0.035, 0.03, mat.red, { x: 0.24, y: 0.79, z: 0.195 }));                // acil durdurma
   t2.add(kit.handrail(0.6, { x: -0.47, y: 0.1, z: 0.13, rz: Math.PI / 2 })); t2.add(kit.handrail(0.6, { x: 0.47, y: 0.1, z: 0.13, rz: Math.PI / 2 }));
   // koşucuyu banda bastıran koşum takımı: bel kemeri + iki yanda lastik (bungee) kordon
-  t2.add(kit.torus(0.17, 0.022, mat.black, { y: -0.1, z: 0.98, axis: 'z' }));
-  for (const s of [-1, 1]) { t2.add(kit.strap([s * 0.3, -0.1, 0.17], [s * 0.17, -0.1, 0.98], { mat: mat.yellow, r: 0.008 })); t2.add(kit.box(0.05, 0.05, 0.04, mat.steel, { x: s * 0.3, y: -0.1, z: 0.18 })); }
+  t2.add(kit.torus(0.15, 0.02, mat.black, { y: -0.1, z: 0.36, axis: 'z' }));                  // bel koşumu (kullanılmadığında bandın önünde asılı)
+  for (const s of [-1, 1]) { t2.add(kit.strap([s * 0.3, -0.1, 0.17], [s * 0.15, -0.1, 0.36], { mat: mat.yellow, r: 0.008 })); t2.add(kit.box(0.05, 0.05, 0.04, mat.steel, { x: s * 0.3, y: -0.1, z: 0.18 })); }
   t2.add(kit.text('T2 · COLBERT', { h: 0.038, y: -0.86, z: 0.14, bg: '#f4f2ea' }));
   ctx.object('t2', t2, { view: { pos: [B5 + 1.1, 0.25, -0.6], look: [B5, 0, 0.9] } });
   // egzersiz reçetesini gösteren dizüstü
@@ -159,12 +159,12 @@ export function build(ctx) {
     const lifter = kit.figure({ pose: 'squat', shirt: 0x5b5f66, shorts: true, pants: 0x1d1f24, x: 0.86, y: 0.36, z: -0.60 });
     kit.aim(lifter, [0, 0, 1], [0, -1, 0]);            // yüzü ileri duvara, başı aşağı (ARED tavanda)
     g.add(lifter);
-    const nurse = kit.figure({ ...NURSE, pose: 'hold', x: -0.35, y: -0.12, z: -0.5 });
-    kit.aim(nurse, [1, 0.25, -0.1], [0, 1, 0]);
+    const nurse = kit.figure({ ...NURSE, pose: 'hold', x: 1.6, y: -0.2, z: -0.74 });
+    kit.aim(nurse, [-0.25, 0.4, 0.75], [0, 1, 0]);     // BEAM kapağının önünde, kameraya yarı dönük: tabletten EKG'yi izliyor
     g.add(nurse);
-    const tab = kit.group([kit.box(0.24, 0.17, 0.012, mat.dark), kit.screen(0.22, 0.15, 'ecg', { z: 0.007, seed: 5 })], { x: -0.02, y: 0.16, z: -0.52 });
-    kit.aim(tab, [-1, 0.5, 0], [0.4, 1, 0]); g.add(tab);
-    ctx.scene('egzersiz', g, { view: { pos: [2.25, -0.2, 0.55], look: [0.55, 0.2, -0.45] } });
+    const tab = kit.group([kit.box(0.24, 0.17, 0.012, mat.dark), kit.screen(0.22, 0.15, 'ecg', { z: 0.007, seed: 5 })], { x: 1.5, y: 0.2, z: -0.44 });
+    kit.aim(tab, [0.7, 0.5, 0.2], [-0.3, 1, 0.1]); g.add(tab);
+    ctx.scene('egzersiz', g, { view: { pos: [2.35, -0.15, 0.5], look: [0.9, 0.15, -0.5] } });
   }
   // 2) Çevre izlemi: zemindeki su sisteminden örnek alan hemşire + su analiz cihazı
   {
