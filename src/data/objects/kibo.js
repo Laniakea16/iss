@@ -1,2 +1,231 @@
-// kibo modülündeki nesnelerin bilgi kartları.
-export default {};
+// Kibō (JEM Basınçlı Modül): modül kartı + modüldeki nesnelerin bilgi kartları.
+// Modül kartı alanları: name, en, meta [[etiket, değer]], lead, facts[], nurse, didYouKnow, sources[{t,u}]
+export const module = {
+  name: 'Kibō (JEM-PM)',
+  en: 'Japanese Experiment Module — Pressurized Module · JAXA',
+  meta: [['Fırlatma', '31 Mayıs 2008 · STS-124'], ['Boy × çap', '11,2 m × 4,4 m (dış)'], ['Kütle', '≈ 15 ton'], ['Bağlı olduğu yer', 'Harmony’nin iskele kapağı']],
+  lead: 'Japonya’nın istasyondaki laboratuvarı. “Kibō” Japonca’da “umut” demektir. İçeride hücre biyolojisi, akışkan ve malzeme rafları, dışarıda açık bir deney platformu ve robot kol çalışır.',
+  facts: [
+    'Basınçlı modül 31 Mayıs 2008’de STS-124 ile fırlatıldı ve 3 Haziran 2008’de Harmony’ye bağlandı.',
+    'Yaklaşık 23–24 raf yeri vardır; JAXA kaynakları sistem ve deney raflarının sayısında farklı rakamlar verir.',
+    'Uzak ucundaki bilim hava kilidi, yükleri ve küçük uyduları dışarıdaki açık platforma taşır; iki pencere de bu uçtadır.',
+    'Dış platformda MAXI (X-ışını) ve CALET (kozmik ışın) gibi gök bilimi aletleri çalışır.',
+  ],
+  nurse: 'Kibō, hemşire gözüyle bir “ölçüm ve örnek” koridoru: radyasyon dozimetreleri, hücre kültürü ve derin dondurucu aynı yerde. Doğru ölçmek, kaydetmek ve örneği korumak, bakımın da temel alışkanlıklarıdır.',
+  didYouKnow: 'Robot kol modülün içindeki bir konsoldan yönetilir. Ana kol 10 m uzunluğundadır ve 7.000 kg’a kadar yükü taşıyabilir.',
+  sources: [
+    { t: 'JAXA — Kibo Pressurized Module (JPM)', u: 'https://iss.jaxa.jp/en/about/kibo/jpm' },
+    { t: 'JAXA — Kibo structure', u: 'https://humans-in-space.jaxa.jp/en/kibo/structure/' },
+    { t: 'NASA — STS-124 Press Kit: Kibo, Hope for a New Era', u: 'https://www.nasa.gov/wp-content/uploads/2023/05/228145main-sts124-presskit2.pdf?emrc=b9d18a' },
+  ],
+};
+
+// Nesne kartları.
+// Alanlar: name, en, cat (yasam|saglik|egzersiz|bilim|sistem|guvenlik|gozlem), code, lead, facts[], how, nurse, didYouKnow, sources[{t,u}]
+export default {
+  'kibo-hava-kilidi': {
+    name: 'Bilim hava kilidi (JEM Airlock)',
+    en: 'JEM Airlock · slide table',
+    cat: 'bilim',
+    lead: 'Modülün uzak ucundaki küçük hava kilidi. Astronotlar için değil, yük için tasarlandı: deney düzenekleri ve küçük uydular kayar bir tabla üzerinde dışarı taşınır.',
+    facts: [
+      'Silindir biçimli odanın iki ucunda birer kapak vardır; biri kapalı değilse diğeri açılamaz. İç kapak elle, dış kapak elektrikle çalışır.',
+      'Yük kayar tablaya bağlanır; tabla modülün içi ile dışarıdaki Açık Platform arasında gidip gelir. Elektrik kesilirse elle de çalıştırılabilir.',
+      'Dış kapak açılmadan önce odadaki hava modüle geri alınır; böylece hava boşa gitmez.',
+      'Dışarı uzanan tablayı Kibō’nun robot kolu alır ve yükü platforma ya da uzaya bırakır.',
+      'Ekim 2012’den beri 10 cm’lik küp uydular (CubeSat) bu yoldan uzaya bırakılıyor.',
+    ],
+    how: 'İç kapak açılır, tabla uzatılır, yük bağlanır ve tabla geri çekilir. Kapak kapanınca oda boşaltılır; dış kapak açılır, tabla dışarı kayar ve robot kol yükü alır.',
+    nurse: 'Çift kapılı geçit, enfeksiyon kontrolündeki “geçiş kutusu” (pass box) mantığını anımsatır: iki kapı aynı anda açılmaz, böylece iki ortam birbirine karışmaz. Örnek ve malzeme akışının kurallı olması bakımın güvenliğini de belirler.',
+    didYouKnow: 'Ekim 2012’deki ilk bırakışta WE WISH ve RAIKO adlı küçük uydular bu hava kilidinden çıkıp uzaya gönderildi.',
+    sources: [
+      { t: 'JAXA — Airlock (Kibo)', u: 'https://iss.jaxa.jp/iss/kibo/al_e.html' },
+      { t: 'JAXA — J-SSOD (küçük uydu bırakma düzeneği)', u: 'https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/ef/jssod/' },
+      { t: 'JAXA — Kibo structure', u: 'https://humans-in-space.jaxa.jp/en/kibo/structure/' },
+    ],
+  },
+  'kibo-pencereler': {
+    name: 'Pencereler',
+    en: 'Kibo windows',
+    cat: 'gozlem',
+    lead: 'Hava kilidinin hemen üstündeki iki küçük pencere. Modülün dışındaki platforma ve robot kolun çalışmasına bakmak için kullanılır.',
+    facts: [
+      'JAXA’ya göre iki pencere de modülün uzak ucundaki koni bölümünde, hava kilidinin yakınındadır.',
+      'Pencerelerin arkasında Dünya, istasyonun gövdesi ve dış platform görünür; bu sahnedeki görüntü uygulamanın çizdiği modeldir.',
+      'İstasyon Dünya’yı yaklaşık 92 dakikada bir dolanır; pencere önündeki manzara bu hızla değişir.',
+    ],
+    nurse: 'Dışarıya bakabilmek, kapalı ve dar bir yaşam alanında ruhsal iyilik hâli için önemlidir. Astronot anlatımlarında Dünya’yı izlemenin duygusal etkisi sık geçer; bu etkiye “genel bakış etkisi” (overview effect) denir. Bütünsel bakım anlayışı için güçlü bir örnektir.',
+    sources: [
+      { t: 'JAXA — Kibo Pressurized Module (JPM)', u: 'https://iss.jaxa.jp/en/about/kibo/jpm' },
+      { t: 'JAXA — Kibo structure', u: 'https://humans-in-space.jaxa.jp/en/kibo/structure/' },
+      { t: 'Yaden ve ark. (2016) — The Overview Effect (ScienceDaily özeti)', u: 'https://www.sciencedaily.com/releases/2016/04/160419120055.htm' },
+    ],
+  },
+  'jemrms-konsol': {
+    name: 'Robot kol konsolu (JEMRMS)',
+    en: 'JEM Remote Manipulator System console',
+    cat: 'sistem',
+    lead: 'Kibō’nun robot kolunun kumanda masası. Operatör modülün içinden, ekranlara bakarak ve iki el kumandasıyla dışarıdaki kolu yönetir.',
+    facts: [
+      'Sistem iki koldan oluşur: büyük yükleri taşıyan Ana Kol (10 m, yaklaşık 780 kg) ve ince işler için Küçük İnce Kol.',
+      'JAXA, Ana Kol’un en çok 7.000 kg’lık yükü taşıyabileceğini belirtir. Küçük İnce Kol’un uzunluğu kaynaklarda 1,5–2,2 m arasında değişir.',
+      'Konsol Mart 2008’de (STS-123), Ana Kol Haziran 2008’de, Küçük İnce Kol Eylül 2009’da fırlatıldı.',
+      'Kol, Açık Platform’daki yükleri ve yedek parçaları değiştirir; hava kilidinden çıkan tablayı da o alır.',
+    ],
+    how: 'Biri öteleme, diğeri dönme hareketini veren iki el kumandası kolun ucunu üç boyutta yönlendirir. Operatör, kameraların görüntüsünden ve kolun durumunu gösteren ekrandan hareketi izler.',
+    nurse: 'Uzun süre dikkatle uzaktan işlem yapmak göz ve zihin yorgunluğu doğurur. Hemşirelikte de vardiya yorgunluğu, iş yükü ve hata önleme aynı soruyu sorar: İnsan, hassas bir işi güvenle ne kadar süre sürdürebilir?',
+    didYouKnow: 'Uzay robotiği tıbba da geçti: Canadarm’ın yapımcısı MDA’nın mühendisliğiyle geliştirilen neuroArm, MR uyumlu bir beyin cerrahisi robotudur (ilk klinik kullanım 2008).',
+    sources: [
+      { t: 'JAXA — JEM Remote Manipulator System', u: 'https://iss.jaxa.jp/en/about/kibo/rms' },
+      { t: 'JAXA — Kibo structure', u: 'https://humans-in-space.jaxa.jp/en/kibo/structure/' },
+      { t: 'JAXA — neuroArm (ISS’in sağlığa katkıları)', u: 'https://iss.jaxa.jp/en/iss/benefits/health/1neuroarm/' },
+    ],
+  },
+  saibo: {
+    name: 'Hücre biyolojisi rafı (SAIBO)',
+    en: 'Cell Biology Experiment Facility · Clean Bench · Mouse Habitat Unit',
+    cat: 'bilim',
+    lead: 'Hücre ve küçük hayvan deneylerinin rafı. Ağırlıksızlıkta hücre yetiştiren bir kuluçka makinesi (CBEF), steril bir tezgâh ve fare yaşam ünitesi içerir.',
+    facts: [
+      'Raf; CBEF kuluçka makinesini, Temiz Tezgâh’ı (Clean Bench) ve Fare Yaşam Ünitesi’ni (Mouse Habitat Unit) barındırır. “Saibō” Japonca’da “hücre” demektir.',
+      'CBEF’in ortam denetim sistemi sıcaklığı ve nemi düzenler; içindeki santrifüj, 1 g gibi yapay yerçekimi ivmesi uygulayabilir.',
+      'Raf STS-123 ile ELM-PS içinde geldi, ana modül yerleştirildikten sonra Kibō’ya taşındı.',
+      'JAXA’nın yaklaşık 2016 tarihli bir sayfası Temiz Tezgâh’ın o sırada kullanılmadığını belirtir; güncel durum doğrulanmadı.',
+    ],
+    how: 'Santrifüj dönerken numuneler Dünya’dakine benzer bir ivme görür. Yanındaki ağırlıksız grupla karşılaştırınca, görülen farkın nedeninin yerçekimi olduğu söylenebilir.',
+    nurse: 'Kontrol grubu mantığı hemşirelik araştırmasının da temelidir: etkiyi görmek için karşılaştırma gerekir. Steril tezgâh ve eldiven portları ise aseptik tekniğin uzaydaki karşılığıdır: temiz alan, tek yönlü akış, kontamine etmeme.',
+    sources: [
+      { t: 'JAXA — Experiment payloads for Kibo PM', u: 'https://iss.jaxa.jp/en/kiboexp/pm/' },
+      { t: 'Shimbo ve ark. (2016) Exp Anim — Kibo’daki fare yaşam ünitesi', u: 'https://doi.org/10.1538/expanim.15-0077' },
+      { t: 'Shiba ve ark. (2017) Sci Rep — Uzayda yapay yerçekimiyle yetiştirilen fareler', u: 'https://doi.org/10.1038/s41598-017-10998-4' },
+    ],
+  },
+  ryutai: {
+    name: 'Akışkan ve kristal rafı (RYUTAI)',
+    en: 'Fluid Physics · Solution Crystallization · Protein Crystallization · Image Processing',
+    cat: 'bilim',
+    lead: 'Sıvıların ve kristallerin ağırlıksızlıkta nasıl davrandığını inceleyen raf. “Ryūtai” Japonca’da “akışkan” demektir.',
+    facts: [
+      'Raf dört tesis içerir: Akışkan Fiziği (FPEF), Çözelti Kristalleşme Gözlem (SCOF), Protein Kristalleşme (PCRF) ve Görüntü İşleme Birimi (IPU).',
+      'STS-123 ile ELM-PS içinde geldi; ana modül yerleştirildikten sonra Kibō’ya taşındı.',
+      'JAXA’nın yaklaşık 2016 tarihli bir sayfası akışkan fiziği tesisi ile görüntü işleme biriminin o sırada kullanılmadığını belirtir; güncel durum doğrulanmadı.',
+      'Ağırlıksızlıkta çökelme ve konveksiyon azaldığı için kristaller Dünya’dakinden daha düzenli büyüyebilir.',
+    ],
+    nurse: 'Proteinlerin üç boyutlu yapısını kristalden çözmek, ilaç tasarımının temelidir; hemşirenin uyguladığı birçok ilacın etki mekanizması böyle anlaşılır. Uzaydaki kristal deneyleri, bakımın dayandığı bilginin laboratuvar tarafını gösterir.',
+    didYouKnow: 'İstasyondaki (başka bir düzenekle yapılan) kristalleştirme deneyi, Merck’in pembrolizumab ilacının deri altı formunun Dünya’daki üretimine ışık tuttu; ilaç uzayda üretilmedi.',
+    sources: [
+      { t: 'JAXA — Experiment payloads for Kibo PM', u: 'https://iss.jaxa.jp/en/kiboexp/pm/' },
+      { t: 'JAXA — Experiment payloads for Kibo’s PM (güncel sayfa)', u: 'https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/pm/' },
+      { t: 'Pembrolizumab kristalleştirme deneyi — npj Microgravity (2019), PMID 31815178', u: 'https://pubmed.ncbi.nlm.nih.gov/31815178/' },
+    ],
+  },
+  kobairo: {
+    name: 'Gradyan ısıtma fırını (KOBAIRO)',
+    en: 'Gradient Heating Furnace (GHF)',
+    cat: 'bilim',
+    lead: 'Vakumlu bir fırın. Metal ve yarı iletken numuneleri eritip yavaşça katılaştırarak ağırlıksızlıkta kristal büyümesini inceler.',
+    facts: [
+      'JAXA, GHF’yi üç ısıtma bloğu olan bir vakum fırını olarak tanımlar; sıcaklık 1.600 °C’ye kadar denetlenebilir.',
+      'Raf, HTV’nin (Japon kargo aracı) ikinci uçuşuyla istasyona getirildi.',
+      'Isıtma blokları arasındaki sıcaklık farkı (gradyan), numunenin bir ucundan öbür ucuna doğru kontrollü katılaşmayı sağlar.',
+      'Kibō’daki elektrostatik havada tutma fırınında (ELF) Axiom-3 görevinde (2024) TÜBİTAK MAM’ın UYNA alaşım deneyi yürütüldü.',
+    ],
+    sources: [
+      { t: 'JAXA — Gradient Heating Furnace (GHF)', u: 'https://iss.jaxa.jp/en/kiboexp/pm/ghf/' },
+      { t: 'JAXA — Experiment payloads for Kibo PM', u: 'https://iss.jaxa.jp/en/kiboexp/pm/' },
+      { t: 'TÜBA — Last Hours for Türkiye’s First Space Journey', u: 'https://tuba.gov.tr/en/news/about-academy/last-hours-for-turkiyes-first-space-journey' },
+    ],
+  },
+  'kibo-melfi': {
+    name: 'Derin dondurucu (MELFI)',
+    en: 'Minus Eighty-Degree Laboratory Freezer for ISS',
+    cat: 'bilim',
+    lead: 'İstasyonun derin dondurucusu. Biyolojik deney numuneleri, Dünya’ya dönene kadar dört ayrı sıcaklık bölmesinde saklanır.',
+    facts: [
+      'Raf ESA tarafından sağlandı; dört bağımsız sıcaklık denetimli kap (dewar) içerir.',
+      'JAXA’ya göre kaplar −80 °C, −26 °C ya da +4 °C’ye ayarlanabilir; toplam hacim 300 litredir. Bir NASA belgesi biraz farklı ayar noktaları verir.',
+      'ESA’ya göre istasyonda üç MELFI vardır: biri ABD Laboratuvarı’nda, ikisi Kibō’da.',
+      'Kibō’daki MELFI’nin ana modülde kurulu olduğu JAXA kaynaklarında belirtilir.',
+    ],
+    nurse: 'Soğuk zincir hemşireliğin tanıdık bir konusudur: aşı, kan ürünü ve numune ısı aralığının dışına çıkarsa değeri kaybolur. Uzayda numunenin dönüş yolculuğuna kadar bozulmadan saklanması da aynı titizliği ister.',
+    sources: [
+      { t: 'JAXA — MELFI', u: 'https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/pm/melfi/' },
+      { t: 'ESA — Space freezer', u: 'https://esa.int/ESA_Multimedia/Images/2017/08/Space_freezer' },
+      { t: 'NASA (NTRS) — MELFI teknik belgesi', u: 'https://ntrs.nasa.gov/api/citations/20110010968/downloads/20110010968.pdf' },
+    ],
+  },
+  astrobee: {
+    name: 'Astrobee uçan robotları',
+    en: 'Astrobee free-flying robots + docking station',
+    cat: 'sistem',
+    lead: 'Küp biçimli, serbest uçan üç robot ve onları şarj eden dok. Astronotların rutin işlerini üstlenmek ve kameralı bir “ikinci göz” olmak için geliştirildi.',
+    facts: [
+      'Her biri yaklaşık 32 cm (12,5 inç) kenarlı küp biçimindedir; adları Honey, Queen ve Bumble’dır.',
+      'Bumble ve Honey 17 Nisan 2019’da Northrop Grumman’ın CRS-11 görevi ile, Queen 25 Temmuz 2019’da SpaceX CRS-18 ile istasyona geldi.',
+      'Lityum iyon pilleri, Kibō’daki dokta şarj edilir.',
+      'Robotlar tutunma kollarıyla tutamaklara asılabilir; kameralarıyla istasyonu gezip kayıt alabilir.',
+      '7 Nisan 2022’de Bumble ve Queen, istasyonun ayrı modüllerinde astronotlarla yan yana ve birbirinden bağımsız çalışarak bir ilke imza attı.',
+    ],
+    nurse: 'Astrobee tıbbi bir cihaz değildir. Ancak kamerayla uzaktan gözlem ve rutin kayıtları robota devretme fikri, hemşirelikte telesağlık ve iş yükü yönetimiyle yakından ilişkilidir.',
+    sources: [
+      { t: 'NASA — Astrobee', u: 'https://www.nasa.gov/ames/astrobee/' },
+      { t: 'NASA — NASA’s new flying robots bee-ing in space for the first time', u: 'https://www.nasa.gov/general/nasas-new-flying-robots-bee-ing-in-space-for-the-first-time/' },
+    ],
+  },
+  padles: {
+    name: 'Radyasyon dozimetreleri (PADLES)',
+    en: 'Passive Dosimeter for Lifescience Experiments in Space · Area PADLES',
+    cat: 'saglik',
+    lead: 'Pil gerektirmeyen küçük radyasyon ölçerler. Kibō’nun duvarlarına cırt cırtla tutturulur; içlerindeki plastik ve kristal dedektörler birikmiş dozu kaydeder.',
+    facts: [
+      'PADLES’i JAXA geliştirdi: CR-39 plastik iz dedektörleri ve termolüminesans dozimetreler (TLD) alüminyum poşetlerde kapalıdır.',
+      'Üç türü vardır: modülün genel dozunu ölçen Area PADLES, biyolojik numunelerin yanındaki Bio PADLES ve Japon astronotların taşıdığı Crew PADLES.',
+      'İlk Area PADLES 12 Haziran 2008’de Kibō’ya yerleştirildi.',
+      'Pasif oldukları için ölçüm sırasında mürettebat zamanı gerekmez. Yer ekibi dedektörleri Dünya’da okur.',
+      'İstasyonda günlük etkin doz kabaca 0,2–0,5 mSv’dir; NASA, bir astronotun kariyer boyunca alacağı dozu 600 mSv’in altında tutmayı hedefler.',
+    ],
+    how: 'Yüklü bir parçacık plastiğe çarpınca mikroskobik bir iz bırakır; kristal ise aldığı enerjiyi saklar ve ısıtılınca ışık olarak verir. İki işaret birlikte dozu hesaplatır.',
+    nurse: 'Radyolojide de kişisel dozimetre rozeti taşınır; ilke aynıdır: ölç, kaydet, dozu makul olarak ulaşılabilecek en düşük düzeyde tut (ALARA). Uzayda hasta ve bakım veren aynı ışınlama ortamını paylaşır.',
+    didYouKnow: 'Astronotlar bazen kapalı gözlerinin önünde kısa ışık çakmaları (fosfen) görür. Bu olay kozmik ışınlarla ilişkilendirilir, ama mekanizma kesin değildir.',
+    sources: [
+      { t: 'JAXA — PADLES', u: 'https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/pm/padles/' },
+      { t: 'NASA — NASA-STD-3001 radyasyon korunma teknik özeti', u: 'https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-020-radiation-protection.pdf' },
+      { t: 'Straube ve ark. (2023) Z Med Phys — ESA Active Dosimeter sistemi', u: 'https://doi.org/10.1016/j.zemedi.2023.03.001' },
+    ],
+  },
+  'kibo-ef-gozlem': {
+    name: 'Dış platformun gök bilimi aletleri (MAXI · CALET)',
+    en: 'Kibo Exposed Facility — MAXI X-ray monitor and CALET cosmic-ray detector',
+    cat: 'gozlem',
+    lead: 'Kibō’nun dışındaki açık platformda çalışan iki alet: MAXI gökyüzünü X-ışınlarıyla tarar, CALET kozmik ışınları ölçer. Bu pano onları anlatan temsilî bir ekrandır.',
+    facts: [
+      'MAXI 3 Ağustos 2009’da etkinleştirildi; istasyonun yaklaşık 92 dakikalık her yörüngesinde gökyüzünün neredeyse tamamını tarar.',
+      'CALET 26 Ağustos 2015’te platforma bağlandı ve Ekim 2015’ten beri kozmik ışın ve elektron gözlemi yapıyor.',
+      'Her ikisi de 2026’da çalışmaya devam ediyordu; istasyonun ömrü şimdilik 2030’a kadar öngörülüyor.',
+      'Açık Platform’da 12’ye kadar yük konumu bulunur; yükler hava kilidi ve robot kolla yerleştirilir.',
+    ],
+    nurse: 'Kozmik ışınlar, astronotların aldığı radyasyon dozunun başlıca kaynaklarından biridir. Uzay bilimcilerin ölçtüğü bu parçacıklar, dozimetre rozetleriyle izlenen kişisel dozun “kaynağıdır”.',
+    didYouKnow: 'Ağustos 2026’da MAXI, GK Persei’nin altıncı patlamasını izledi; haberlere göre amatör gökbilimciler patlamayı daha önce fark etmişti.',
+    sources: [
+      { t: 'NASA HEASARC — MAXI', u: 'https://heasarc.gsfc.nasa.gov/docs/heasarc/missions/maxi.html' },
+      { t: 'Università di Siena (2026) — CALET', u: 'https://research.unisi.it/2026/06/05/calet/' },
+      { t: 'CERN Courier — In defiance of cosmic-ray power laws', u: 'https://cerncourier.com/a/in-defiance-of-cosmic-ray-power-laws/' },
+    ],
+  },
+  'kibo-jssod': {
+    name: 'Küçük uydu bırakma düzeneği (J-SSOD)',
+    en: 'JEM Small Satellite Orbital Deployer',
+    cat: 'bilim',
+    lead: 'Kibō’dan küçük uydu fırlatma yöntemi. 10 cm’lik küp uydular (CubeSat) kutulara yerleştirilir, hava kilidinden çıkarılır ve robot kolla bırakılır.',
+    facts: [
+      'Uydular, “Satellite Install Case” adlı kutulara konur; kutular hava kilidinin kayar tablasındaki deney platformuna monte edilir.',
+      'Robot kol platformu kavrar, dışarı çıkarır ve uyduları serbest bırakır.',
+      'İlk bırakış Ekim 2012’de yapıldı: WE WISH, RAIKO, FITSAT-1 ve diğerleri.',
+      'JAXA’nın listesinde birçok görev vardır; Şubat 2026’da J-SSOD#35 ile altı CubeSat bırakılması planlanmıştı.',
+    ],
+    sources: [
+      { t: 'JAXA — J-SSOD', u: 'https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/ef/jssod/' },
+      { t: 'JAXA — 6 CubeSats to be deployed from Kibo (3 Şubat 2026)', u: 'https://humans-in-space.jaxa.jp/en/biz-lab/news/detail/005242.html' },
+    ],
+  },
+};
